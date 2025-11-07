@@ -1,6 +1,6 @@
 <div align="center">
 
-![CyberSecToolKit Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberSecToolkit/main/cybermentor-platform-logo.png)
+![CyberSecToolKit Logo](https://github.com/shadowdevnotreal/CyberSecToolkit/blob/main/cybermentor-platform-logo.png)
 
 # 🛡️ CyberSecToolKit
 
