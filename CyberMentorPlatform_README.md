@@ -1,40 +1,40 @@
 <div align="center">
 
-![CyberMentor Platform Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberMentorPlatform/main/cybermentor-platform-logo.png)
+![CyberSecToolKit Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberSecToolKit/main/cybermentor-platform-logo.png)
 
-# 🛡️ CyberMentor Platform
+# 🛡️ CyberSecToolKit
 
 ### ✨ Student-Safe Educational Blue Team Training Platform - Empowering the Next Generation of Cybersecurity Professionals
 
-[![Version](https://img.shields.io/badge/version-2.0-blue.svg)](https://github.com/shadowdevnotreal/CyberMentorPlatform)
+[![Version](https://img.shields.io/badge/version-2.0-blue.svg)](https://github.com/shadowdevnotreal/CyberSecToolKit)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Made with Love](https://img.shields.io/badge/made%20with-❤️-red.svg)](https://github.com/shadowdevnotreal/CyberMentorPlatform)
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://shadowdevnotreal.github.io/CyberMentorPlatform)
+[![Made with Love](https://img.shields.io/badge/made%20with-❤️-red.svg)](https://github.com/shadowdevnotreal/CyberSecToolKit)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://shadowdevnotreal.github.io/CyberSecToolKit)
 [![Python](https://img.shields.io/badge/python-3.9+-yellow.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
 [![NIST CSF](https://img.shields.io/badge/NIST-CSF%20Mapped-purple.svg)](https://www.nist.gov/cyberframework)
-[![Educational](https://img.shields.io/badge/educational-safe-lightgreen.svg)](https://github.com/yourusername/CyberMentorPlatform)
+[![Educational](https://img.shields.io/badge/educational-safe-lightgreen.svg)](https://github.com/shadowdevnotreal/CyberSecToolKit)
 [![Accessibility](https://img.shields.io/badge/a11y-WCAG%20AA-purple.svg)](https://www.w3.org/WAI/WCAG21/quickref/)
 
-[![GitHub Stars](https://img.shields.io/github/stars/yourusername/CyberMentorPlatform?style=social)](https://github.com/yourusername/CyberMentorPlatform/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/yourusername/CyberMentorPlatform?style=social)](https://github.com/yourusername/CyberMentorPlatform/network)
-[![GitHub Watchers](https://img.shields.io/github/watchers/yourusername/CyberMentorPlatform?style=social)](https://github.com/yourusername/CyberMentorPlatform/watchers)
+[![GitHub Stars](https://img.shields.io/github/stars/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/network)
+[![GitHub Watchers](https://img.shields.io/github/watchers/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/watchers)
 
-**🚀 [Live Demo](https://yourusername.github.io/CyberMentorPlatform) | 📚 [Documentation](https://github.com/yourusername/CyberMentorPlatform/wiki) | 🎓 [Student Guide](https://github.com/yourusername/CyberMentorPlatform/blob/main/docs/student-handbook.md) | 💬 [Community](https://github.com/yourusername/CyberMentorPlatform/discussions)**
+**🚀 [Live Demo](https://shadowdevnotreal.github.io/CyberSecToolKit) | 📚 [Documentation](https://github.com/shadowdevnotreal/CyberSecToolKit/wiki) | 🎓 [Student Guide](https://github.com/shadowdevnotreal/CyberSecToolKit/blob/main/docs/student-handbook.md) | 💬 [Community](https://github.com/shadowdevnotreal/CyberSecToolKit/discussions)**
 
 *A comprehensive, student-safe toolkit for teaching core blue-team cybersecurity skills through hands-on exercises without exposing dangerous offensive capabilities. Built for educational environments with instructor oversight.*
 
-[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/yourusername/CyberMentorPlatform)
-[![Run in Gitpod](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/yourusername/CyberMentorPlatform)
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/yourusername/CyberMentorPlatform)
+[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/shadowdevnotreal/CyberSecToolKit)
+[![Run in Gitpod](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/shadowdevnotreal/CyberSecToolKit)
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/shadowdevnotreal/CyberSecToolKit)
 
 </div>
 
 ---
 
-## 🎯 **What is the CyberMentor Platform?**
+## 🎯 **What is the CyberSecToolKit?**
 
-The CyberMentor Platform is a revolutionary educational platform that transforms cybersecurity learning from theoretical study into practical, hands-on experience. Built with Python, Docker, and modern web technologies, it provides safe, controlled environments for students to learn blue-team defensive skills without risk of harmful activities.
+The CyberSecToolKit is a revolutionary educational platform that transforms cybersecurity learning from theoretical study into practical, hands-on experience. Built with Python, Docker, and modern web technologies, it provides safe, controlled environments for students to learn blue-team defensive skills without risk of harmful activities.
 
 ### 🌟 **Key Highlights**
 
@@ -243,8 +243,8 @@ graph LR
 #### Option 1: Docker Deployment (Recommended for Classrooms)
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/CyberMentorPlatform.git
-cd CyberMentorPlatform
+git clone https://github.com/shadowdevnotreal/CyberSecToolKit.git
+cd CyberSecToolKit
 
 # Deploy with Docker Compose for full classroom environment
 docker-compose -f docker-compose.educational.yml up -d
@@ -257,8 +257,8 @@ docker-compose -f docker-compose.educational.yml up -d
 #### Option 2: Local Development Setup
 ```bash
 # Clone and set up local environment
-git clone https://github.com/yourusername/CyberMentorPlatform.git
-cd CyberMentorPlatform
+git clone https://github.com/shadowdevnotreal/CyberSecToolKit.git
+cd CyberSecToolKit
 
 # Create and activate virtual environment
 python3 -m venv .venv
@@ -275,13 +275,13 @@ python -m toolkit web --port 5000
 ```
 
 #### Option 3: Cloud Development Environment
-[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/yourusername/CyberMentorPlatform)
+[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/shadowdevnotreal/CyberSecToolKit)
 
 **Cloud Shell Setup:**
 ```bash
 # In Cloud Shell (browser-based, no local GUI)
-git clone https://github.com/yourusername/CyberMentorPlatform.git
-cd CyberMentorPlatform
+git clone https://github.com/shadowdevnotreal/CyberSecToolKit.git
+cd CyberSecToolKit
 
 # Install dependencies
 pip install -r requirements.txt --break-system-packages
@@ -291,8 +291,8 @@ python -m toolkit web --cloud-mode --port 8080
 ```
 
 #### Option 4: One-Click Development Environments
-- [![Run in Gitpod](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/yourusername/CyberMentorPlatform)
-- [![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/yourusername/CyberMentorPlatform)
+- [![Run in Gitpod](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/shadowdevnotreal/CyberSecToolKit)
+- [![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/shadowdevnotreal/CyberSecToolKit)
 
 ### 🎮 **Educational Usage Workflow**
 
@@ -541,7 +541,7 @@ We welcome contributions from educators, security professionals, and developers 
 
 ### 🎯 **Ways to Contribute**
 
-- **🐛 Bug Reports** - Found an issue? [Report it here](https://github.com/yourusername/CyberMentorPlatform/issues)
+- **🐛 Bug Reports** - Found an issue? [Report it here](https://github.com/shadowdevnotreal/CyberSecToolKit/issues)
 - **💡 Educational Content** - Contribute learning modules, exercises, or assessment materials
 - **🔧 Feature Development** - Add new tools, improve existing functionality, or enhance UI/UX
 - **📚 Documentation** - Improve guides, create tutorials, or translate content
@@ -554,9 +554,9 @@ We welcome contributions from educators, security professionals, and developers 
 
 ```bash
 # Fork and set up development environment
-git fork https://github.com/yourusername/CyberMentorPlatform
-git clone https://github.com/YOUR_USERNAME/CyberMentorPlatform
-cd CyberMentorPlatform
+git fork https://github.com/shadowdevnotreal/CyberSecToolKit
+git clone https://github.com/YOUR_USERNAME/CyberSecToolKit
+cd CyberSecToolKit
 
 # Create educational feature branch
 git checkout -b edu-feature/new-learning-module
@@ -605,7 +605,7 @@ git push origin edu-feature/new-learning-module
 |--------------|-------------|-------------|
 | 🎓 **Instructor Guide** | Complete teaching methodology and classroom management | [View Guide](docs/instructor-guide.md) |
 | 📖 **Student Handbook** | Comprehensive learning resources and safety guidelines | [Student Resources](docs/student-handbook.md) |
-| 🔧 **Technical Documentation** | API reference and system administration | [Technical Docs](https://yourusername.github.io/CyberMentorPlatform/docs/) |
+| 🔧 **Technical Documentation** | API reference and system administration | [Technical Docs](https://shadowdevnotreal.github.io/CyberSecToolKit/docs/) |
 | 🎥 **Video Tutorials** | Step-by-step learning modules and demonstrations | [Watch Tutorials](https://youtube.com/playlist?list=YOUR_EDUCATIONAL_PLAYLIST) |
 | 📋 **Assessment Materials** | Rubrics, tests, and evaluation criteria | [Assessment Tools](docs/assessment-materials/) |
 | 🏫 **Curriculum Integration** | Semester planning and course integration guides | [Curriculum Guides](docs/curriculum/) |
@@ -618,9 +618,9 @@ git push origin edu-feature/new-learning-module
 
 <div align="center">
 
-[![GitHub Stars](https://img.shields.io/github/stars/yourusername/CyberMentorPlatform?style=social)](https://github.com/yourusername/CyberMentorPlatform/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/yourusername/CyberMentorPlatform?style=social)](https://github.com/yourusername/CyberMentorPlatform/network)
-[![Institutional Adoption](https://img.shields.io/badge/institutions-25+-brightgreen.svg)](https://github.com/yourusername/CyberMentorPlatform)
+[![GitHub Stars](https://img.shields.io/github/stars/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/network)
+[![Institutional Adoption](https://img.shields.io/badge/institutions-25+-brightgreen.svg)](https://github.com/shadowdevnotreal/CyberSecToolKit)
 
 **🏆 Excellence in Cybersecurity Education Award 2024** - *National Cyber League*
 **🌟 Best Educational Technology** - *CyberEducation Conference 2024*
@@ -646,7 +646,7 @@ git push origin edu-feature/new-learning-module
 
 ### 💬 **Join Our Educational Community**
 
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Educational_Discussions-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yourusername/CyberMentorPlatform/discussions)
+[![GitHub Discussions](https://img.shields.io/badge/GitHub-Educational_Discussions-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shadowdevnotreal/CyberSecToolKit/discussions)
 [![Discord](https://img.shields.io/badge/Discord-Educator_Community-7289DA?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/YOUR_EDUCATOR_INVITE)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Professional_Network-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/company/YOUR_EDUCATIONAL_PROFILE)
 
@@ -654,7 +654,7 @@ git push origin edu-feature/new-learning-module
 
 - **👨‍🏫 Instructor Training**: [Free Training Program](https://training.yoursite.com)
 - **📚 Curriculum Support**: [Integration Guidelines](docs/curriculum-integration.md)
-- **🤝 Peer Network**: [Educator Community](https://github.com/yourusername/CyberMentorPlatform/discussions)
+- **🤝 Peer Network**: [Educator Community](https://github.com/shadowdevnotreal/CyberSecToolKit/discussions)
 - **📞 Technical Support**: [Educational Helpdesk](mailto:education-support@yoursite.com)
 - **🎯 Custom Training**: [Institutional Programs](mailto:custom-training@yoursite.com)
 
@@ -726,7 +726,7 @@ This toolkit is specifically designed for **educational purposes** and maintains
 This project is licensed under the [MIT License](LICENSE) - free for educational and non-commercial use.
 
 ```
-CyberMentor Platform - Educational Edition
+CyberSecToolKit - Educational Edition
 Copyright (C) 2024 [Your Name/Organization]
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -772,7 +772,7 @@ Special recognition to the cybersecurity education community and contributors wh
 
 <div align="center">
 
-![Educational Excellence Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberMentorPlatform/main/cybermentor-platform-logo.png)
+![Educational Excellence Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberSecToolKit/main/cybermentor-platform-logo.png)
 
 **🛡️ A Project Dedicated to Cybersecurity Education Excellence**
 
@@ -784,8 +784,8 @@ Special recognition to the cybersecurity education community and contributors wh
 
 **Made with ❤️ for Educators and Students Worldwide**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Educational_Projects-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yourusername)
-[![Website](https://img.shields.io/badge/Educational-Resources-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://yourusername.github.io)
+[![GitHub](https://img.shields.io/badge/GitHub-Educational_Projects-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shadowdevnotreal)
+[![Website](https://img.shields.io/badge/Educational-Resources-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://shadowdevnotreal.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Education_Network-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/YOUR_PROFILE)
 
 <a href="https://www.buymeacoffee.com/cybereducation" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Support Cybersecurity Education" style="height: 60px !important;width: 217px !important;" ></a>
