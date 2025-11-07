@@ -4,6 +4,9 @@ rich>=13.7
 requests>=2.31
 psutil>=5.9
 
+# Optional: Terminal effects (install with gem or apt)
+# lolcat (install via: sudo apt-get install lolcat OR gem install lolcat)
+
 # Web Interface dependencies
 Flask>=2.3.0
 Flask-Login>=0.6.2
