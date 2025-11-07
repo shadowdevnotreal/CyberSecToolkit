@@ -37,6 +37,48 @@ CURRENT_USER=""
 # UTILITY FUNCTIONS
 # ============================================================================
 
+# Calculate visible length (strip ANSI codes)
+visible_len() {
+    local text="$1"
+    # Remove ANSI escape sequences
+    local stripped=$(echo -e "$text" | sed 's/\x1b\[[0-9;]*[A-Za-z]//g')
+    echo "${#stripped}"
+}
+
+# Pad string to width (accounting for ANSI codes)
+pad_string() {
+    local text="$1"
+    local width="$2"
+    local align="${3:-left}"
+
+    local vis_len=$(visible_len "$text")
+    local padding=$((width - vis_len))
+
+    if [ $padding -le 0 ]; then
+        echo "$text"
+        return
+    fi
+
+    if [ "$align" = "center" ]; then
+        local left=$((padding / 2))
+        local right=$((padding - left))
+        printf "%*s%s%*s" $left "" "$text" $right ""
+    elif [ "$align" = "right" ]; then
+        printf "%*s%s" $padding "" "$text"
+    else
+        printf "%s%*s" "$text" $padding ""
+    fi
+}
+
+# Draw box line
+draw_box_line() {
+    local content="$1"
+    local width="${2:-72}"
+    local color="${3:-${CYAN}}"
+
+    echo -e "${color}║${NC}$(pad_string "$content" $width)${color}║${NC}"
+}
+
 # Typewriter effect
 typewriter() {
     local text="$1"
@@ -174,11 +216,12 @@ EOF
     echo ""
     sleep 0.2
 
-    # Info section - perfectly aligned
-    echo -e "${GREEN}╔════════════════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${GREEN}║${NC}   ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}              ${GREEN}║${NC}"
-    echo -e "${GREEN}║${NC}   ${DIM}Red Team, Blue Team, Purple Team - We Don't Discriminate!${NC}        ${GREEN}║${NC}"
-    echo -e "${GREEN}╚════════════════════════════════════════════════════════════════════════╝${NC}"
+    # Info section - ANSI-aware alignment
+    local box_width=72
+    echo -e "${GREEN}╔$(printf '═%.0s' $(seq 1 $box_width))╗${NC}"
+    draw_box_line "   ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}" $box_width "${GREEN}"
+    draw_box_line "   ${DIM}Red Team, Blue Team, Purple Team - We Don't Discriminate!${NC}" $box_width "${GREEN}"
+    echo -e "${GREEN}╚$(printf '═%.0s' $(seq 1 $box_width))╝${NC}"
     echo ""
 
     # Animated loading
@@ -538,10 +581,15 @@ system_configuration() {
 main_menu() {
     while true; do
         clear
-        echo -e "${CYAN}╔══════════════════════════════════════════════════════════════════╗${NC}"
-        echo -e "${CYAN}║${NC}             ${BOLD}CyberSecToolKit v${TOOLKIT_VERSION} - Main Menu${NC}                ${CYAN}║${NC}"
-        printf "${CYAN}║${NC}              ${DIM}User: %-12s | Role: %-8s${NC}              ${CYAN}║${NC}\n" "$CURRENT_USER" "$USER_ROLE"
-        echo -e "${CYAN}╚══════════════════════════════════════════════════════════════════╝${NC}"
+        local box_width=66
+
+        echo -e "${CYAN}╔$(printf '═%.0s' $(seq 1 $box_width))╗${NC}"
+        draw_box_line "             ${BOLD}CyberSecToolKit v${TOOLKIT_VERSION} - Main Menu${NC}" $box_width "${CYAN}"
+
+        local user_info="              ${DIM}User: ${CURRENT_USER} | Role: ${USER_ROLE}${NC}"
+        draw_box_line "$user_info" $box_width "${CYAN}"
+
+        echo -e "${CYAN}╚$(printf '═%.0s' $(seq 1 $box_width))╝${NC}"
         echo ""
 
         echo -e "${GREEN} 1.${NC} 🔍  Run Reconnaissance Tests"
@@ -559,7 +607,7 @@ main_menu() {
         echo -e "${RED}13.${NC} ❌  Exit"
 
         echo ""
-        echo -e "${CYAN}╔══════════════════════════════════════════════════════════════════╗${NC}"
+        echo -e "${CYAN}╔$(printf '═%.0s' $(seq 1 $box_width))╗${NC}"
         read -p "$(echo -e ${BOLD}Choose option [1-13]:${NC} )" choice
         echo ""
 
