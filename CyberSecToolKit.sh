@@ -1,0 +1,572 @@
+#!/usr/bin/env bash
+# CyberSecToolKit - Main Interactive Menu System
+# Educational Cybersecurity Training Platform
+set -euo pipefail
+
+# ============================================================================
+# COLOR DEFINITIONS
+# ============================================================================
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+MAGENTA='\033[0;35m'
+CYAN='\033[0;36m'
+WHITE='\033[1;37m'
+BOLD='\033[1m'
+DIM='\033[2m'
+BLINK='\033[5m'
+NC='\033[0m' # No Color
+
+# ============================================================================
+# CONFIGURATION
+# ============================================================================
+TOOLKIT_VERSION="2.0"
+LOG_DIR="./logs"
+REPORTS_DIR="./reports"
+SCRIPTS_DIR="./scripts"
+WEB_PORT=5000
+
+# ============================================================================
+# USER AUTHENTICATION
+# ============================================================================
+USER_ROLE=""
+CURRENT_USER=""
+
+# ============================================================================
+# UTILITY FUNCTIONS
+# ============================================================================
+
+# Typewriter effect
+typewriter() {
+    local text="$1"
+    local delay="${2:-0.03}"
+    for ((i=0; i<${#text}; i++)); do
+        echo -n "${text:$i:1}"
+        sleep "$delay"
+    done
+    echo ""
+}
+
+# Glitch effect
+glitch() {
+    local text="$1"
+    echo -e "${RED}${text}${NC}"
+    sleep 0.05
+    echo -e "${GREEN}${text}${NC}"
+    sleep 0.05
+    echo -e "${CYAN}${text}${NC}"
+    sleep 0.05
+}
+
+# Matrix-style digital rain (brief)
+matrix_rain() {
+    for i in {1..3}; do
+        echo -e "${GREEN}$(head /dev/urandom | tr -dc '01' | head -c 80)${NC}"
+        sleep 0.05
+    done
+}
+
+# Logging function with colors
+log_message() {
+    local message="$1"
+    local timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+
+    mkdir -p "$LOG_DIR"
+
+    if [[ "$message" == *"Success"* ]] || [[ "$message" == *"completed"* ]]; then
+        echo -e "${GREEN}[+]${NC} $message"
+    elif [[ "$message" == *"Error"* ]] || [[ "$message" == *"Failed"* ]]; then
+        echo -e "${RED}[-]${NC} $message"
+    elif [[ "$message" == *"Warning"* ]]; then
+        echo -e "${YELLOW}[!]${NC} $message"
+    else
+        echo -e "${CYAN}[*]${NC} $message"
+    fi
+
+    echo "$timestamp: $message" >> "$LOG_DIR/centralized.log"
+}
+
+# Loading bar
+loading_bar() {
+    local duration="${1:-2}"
+    local width=50
+    echo -n "["
+    for ((i=0; i<=width; i++)); do
+        echo -n "#"
+        sleep $(echo "scale=4; $duration/$width" | bc)
+    done
+    echo "] Done!"
+}
+
+# ============================================================================
+# ASCII ART BANNER
+# ============================================================================
+show_banner() {
+    clear
+
+    # Matrix rain effect
+    matrix_rain
+
+    # Main banner with glitch effect
+    echo -e "${CYAN}"
+    cat << "EOF"
+ ██████╗██╗   ██╗██████╗ ███████╗██████╗ ███████╗███████╗ ██████╗
+██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗██╔════╝██╔════╝██╔════╝
+██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝███████╗█████╗  ██║
+██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗╚════██║██╔══╝  ██║
+╚██████╗   ██║   ██████╔╝███████╗██║  ██║███████║███████╗╚██████╗
+ ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝ ╚═════╝
+
+████████╗ ██████╗  ██████╗ ██╗     ██╗  ██╗██╗████████╗
+╚══██╔══╝██╔═══██╗██╔═══██╗██║     ██║ ██╔╝██║╚══██╔══╝
+   ██║   ██║   ██║██║   ██║██║     █████╔╝ ██║   ██║
+   ██║   ██║   ██║██║   ██║██║     ██╔═██╗ ██║   ██║
+   ██║   ╚██████╔╝╚██████╔╝███████╗██║  ██╗██║   ██║
+   ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝
+EOF
+    echo -e "${NC}"
+
+    sleep 0.3
+
+    # Info section with typewriter
+    echo -e "${GREEN}╔════════════════════════════════════════════════════════════════════════╗${NC}"
+    echo -e "${GREEN}║${NC}     ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}            ${GREEN}║${NC}"
+    echo -e "${GREEN}║${NC}     ${DIM}Student-Safe Blue Team Defensive Security Tools${NC}               ${GREEN}║${NC}"
+    echo -e "${GREEN}╚════════════════════════════════════════════════════════════════════════╝${NC}"
+    echo ""
+
+    # Animated loading
+    echo -ne "${CYAN}[*] Initializing toolkit... ${NC}"
+    loading_bar 1
+
+    echo -e "${GREEN}[+] System Ready${NC}"
+    echo ""
+    sleep 0.5
+}
+
+# ============================================================================
+# AUTHENTICATION SYSTEM
+# ============================================================================
+authenticate_user() {
+    clear
+    echo -e "${CYAN}"
+    cat << "EOF"
+    ╔═══════════════════════════════════════════════════════════╗
+    ║                                                           ║
+    ║              🔐  AUTHENTICATION REQUIRED  🔐              ║
+    ║                                                           ║
+    ╚═══════════════════════════════════════════════════════════╝
+EOF
+    echo -e "${NC}"
+
+    echo -e "${YELLOW}Available Credentials:${NC}"
+    echo -e "${DIM}  Admin:   admin/admin_password${NC}"
+    echo -e "${DIM}  Student: student/student_password${NC}"
+    echo ""
+
+    read -p "$(echo -e ${CYAN}Username:${NC} )" username
+    read -s -p "$(echo -e ${CYAN}Password:${NC} )" password
+    echo ""
+
+    case $username in
+        "admin")
+            if [[ "$password" == "admin_password" ]]; then
+                USER_ROLE="admin"
+                CURRENT_USER="admin"
+                echo -e "${GREEN}[+] Admin access granted${NC}"
+                log_message "Admin login successful: $CURRENT_USER"
+                sleep 1
+            else
+                echo -e "${RED}[-] Authentication failed${NC}"
+                log_message "Failed login attempt for admin"
+                exit 1
+            fi
+            ;;
+        student*)
+            if [[ "$password" == "student_password" ]]; then
+                USER_ROLE="student"
+                CURRENT_USER="$username"
+                echo -e "${GREEN}[+] Student access granted${NC}"
+                log_message "Student login successful: $CURRENT_USER"
+                sleep 1
+            else
+                echo -e "${RED}[-] Authentication failed${NC}"
+                log_message "Failed login attempt for $username"
+                exit 1
+            fi
+            ;;
+        *)
+            echo -e "${RED}[-] Unknown user${NC}"
+            log_message "Unknown user attempt: $username"
+            exit 1
+            ;;
+    esac
+}
+
+# ============================================================================
+# DEPENDENCY CHECKS
+# ============================================================================
+check_dependencies() {
+    local missing_deps=()
+
+    echo -e "${CYAN}[*] Checking dependencies...${NC}"
+
+    # Check Python
+    if ! command -v python3 &> /dev/null; then
+        missing_deps+=("python3")
+    fi
+
+    # Check pip
+    if ! command -v pip3 &> /dev/null; then
+        missing_deps+=("pip3")
+    fi
+
+    # Check nmap (optional)
+    if ! command -v nmap &> /dev/null; then
+        echo -e "${YELLOW}[!] Warning: nmap not installed (optional)${NC}"
+    fi
+
+    # Check virtual environment
+    if [[ ! -d ".venv" ]]; then
+        echo -e "${YELLOW}[!] Virtual environment not found${NC}"
+        read -p "Create virtual environment now? (y/n): " create_venv
+        if [[ "$create_venv" == "y" ]]; then
+            install_dependencies
+        fi
+    fi
+
+    if [ ${#missing_deps[@]} -eq 0 ]; then
+        echo -e "${GREEN}[+] All required dependencies installed${NC}"
+    else
+        echo -e "${RED}[-] Missing dependencies: ${missing_deps[*]}${NC}"
+        echo -e "${YELLOW}[!] Please install missing dependencies first${NC}"
+        exit 1
+    fi
+}
+
+# ============================================================================
+# INSTALLATION FUNCTIONS
+# ============================================================================
+install_dependencies() {
+    log_message "Starting dependency installation..."
+
+    echo -e "${CYAN}[*] Creating virtual environment...${NC}"
+    python3 -m venv .venv
+
+    echo -e "${CYAN}[*] Activating virtual environment...${NC}"
+    source .venv/bin/activate
+
+    echo -e "${CYAN}[*] Upgrading pip...${NC}"
+    pip install --upgrade pip
+
+    echo -e "${CYAN}[*] Installing Python packages...${NC}"
+    pip install -r requirements.txt
+
+    echo -e "${GREEN}[+] Installation complete!${NC}"
+    log_message "Dependency installation completed successfully"
+}
+
+# ============================================================================
+# CORE FUNCTIONALITY FUNCTIONS
+# ============================================================================
+
+run_reconnaissance_tests() {
+    log_message "Starting reconnaissance tests..."
+
+    echo -e "${CYAN}"
+    echo "╔═══════════════════════════════════════════════════════════╗"
+    echo "║           🔍  RECONNAISSANCE TESTING MODULE  🔍           ║"
+    echo "╚═══════════════════════════════════════════════════════════╝"
+    echo -e "${NC}"
+
+    read -p "Enter target IP for reconnaissance: " target_ip
+
+    echo -e "${CYAN}[*] Running reconnaissance on $target_ip...${NC}"
+    python3 toolkit -m cli check --target "$target_ip"
+    python3 toolkit -m cli recon --target "$target_ip"
+
+    echo -e "${GREEN}[+] Reconnaissance completed${NC}"
+    log_message "Reconnaissance completed on $target_ip"
+}
+
+run_vulnerability_scans() {
+    log_message "Starting vulnerability scan..."
+
+    echo -e "${CYAN}"
+    echo "╔═══════════════════════════════════════════════════════════╗"
+    echo "║        🔒  VULNERABILITY SCANNING MODULE  🔒              ║"
+    echo "╚═══════════════════════════════════════════════════════════╝"
+    echo -e "${NC}"
+
+    read -p "Enter target IP: " target_ip
+
+    echo "Select scan type:"
+    echo "  1. Basic Scan"
+    echo "  2. Aggressive Scan"
+    read -p "Choice [1-2]: " scan_choice
+
+    case $scan_choice in
+        1) scan_type='basic' ;;
+        2)
+            if [[ "$USER_ROLE" == "admin" ]]; then
+                scan_type='aggressive'
+            else
+                echo -e "${RED}[-] Aggressive scans require admin privileges${NC}"
+                return
+            fi
+            ;;
+        *) echo -e "${RED}[-] Invalid choice${NC}"; return ;;
+    esac
+
+    echo -e "${CYAN}[*] Running $scan_type scan on $target_ip...${NC}"
+    python3 "$SCRIPTS_DIR/vulnerability_scans.py" "$target_ip" "$scan_type"
+
+    echo -e "${GREEN}[+] Vulnerability scan completed${NC}"
+    log_message "Vulnerability scan ($scan_type) completed on $target_ip"
+}
+
+simulate_threats() {
+    if [[ "$USER_ROLE" != "admin" ]]; then
+        echo -e "${RED}[-] Threat simulation requires admin privileges${NC}"
+        log_message "Unauthorized threat simulation attempt by $CURRENT_USER"
+        return
+    fi
+
+    echo -e "${YELLOW}"
+    echo "╔═══════════════════════════════════════════════════════════╗"
+    echo "║         ⚠️   THREAT SIMULATION MODULE  ⚠️                 ║"
+    echo "║            (ADMIN ACCESS REQUIRED)                        ║"
+    echo "╚═══════════════════════════════════════════════════════════╝"
+    echo -e "${NC}"
+
+    echo "Available Simulations:"
+    echo "  a. SQL Injection Test"
+    echo "  b. DDoS Simulation"
+    read -p "Choose [a/b]: " threat_choice
+
+    case $threat_choice in
+        a)
+            log_message "Starting SQL injection test (admin: $CURRENT_USER)"
+            python3 "$SCRIPTS_DIR/sql_injection_test.py"
+            ;;
+        b)
+            log_message "Starting DDoS simulation (admin: $CURRENT_USER)"
+            python3 "$SCRIPTS_DIR/ddos_simulation.py"
+            ;;
+        *)
+            echo -e "${RED}[-] Invalid choice${NC}"
+            ;;
+    esac
+}
+
+run_stress_tests() {
+    if [[ "$USER_ROLE" != "admin" ]]; then
+        echo -e "${RED}[-] Stress testing requires admin privileges${NC}"
+        return
+    fi
+
+    log_message "Starting adaptive stress test..."
+    echo -e "${CYAN}[*] Running adaptive stress test...${NC}"
+    python3 "$SCRIPTS_DIR/distributed_controller.py"
+    echo -e "${GREEN}[+] Stress test completed${NC}"
+}
+
+generate_reports() {
+    log_message "Generating comprehensive report..."
+
+    echo -e "${CYAN}"
+    echo "╔═══════════════════════════════════════════════════════════╗"
+    echo "║           📊  REPORT GENERATION MODULE  📊               ║"
+    echo "╚═══════════════════════════════════════════════════════════╝"
+    echo -e "${NC}"
+
+    echo -e "${CYAN}[*] Aggregating data...${NC}"
+    python3 -m toolkit report
+
+    echo -e "${GREEN}[+] Reports generated in $REPORTS_DIR${NC}"
+    log_message "Reports generated successfully"
+}
+
+anomaly_detection() {
+    if [[ "$USER_ROLE" != "admin" ]]; then
+        echo -e "${RED}[-] ML features require admin privileges${NC}"
+        return
+    fi
+
+    log_message "Running anomaly detection..."
+    echo -e "${CYAN}[*] Running ML-based anomaly detection...${NC}"
+    python3 "$SCRIPTS_DIR/anomaly_detection.py"
+    echo -e "${GREEN}[+] Anomaly detection completed${NC}"
+}
+
+threat_classification() {
+    if [[ "$USER_ROLE" != "admin" ]]; then
+        echo -e "${RED}[-] ML features require admin privileges${NC}"
+        return
+    fi
+
+    log_message "Running threat classification..."
+    echo -e "${CYAN}[*] Running ML-based threat classification...${NC}"
+    python3 "$SCRIPTS_DIR/threat_classification.py"
+    echo -e "${GREEN}[+] Threat classification completed${NC}"
+}
+
+aggregate_data() {
+    log_message "Aggregating data for ML..."
+    echo -e "${CYAN}[*] Aggregating logs into dataset...${NC}"
+    python3 "$SCRIPTS_DIR/data_aggregator.py"
+    echo -e "${GREEN}[+] Data aggregation complete${NC}"
+}
+
+launch_web_dashboard() {
+    log_message "Launching web dashboard..."
+
+    echo -e "${CYAN}"
+    echo "╔═══════════════════════════════════════════════════════════╗"
+    echo "║            🌐  LAUNCHING WEB DASHBOARD  🌐               ║"
+    echo "╚═══════════════════════════════════════════════════════════╝"
+    echo -e "${NC}"
+
+    echo -e "${GREEN}[+] Starting Flask server on port $WEB_PORT...${NC}"
+    echo -e "${CYAN}[*] Access at: http://localhost:$WEB_PORT${NC}"
+    python3 web/gui_server.py
+}
+
+view_logs() {
+    log_message "Viewing centralized logs"
+
+    echo -e "${CYAN}"
+    echo "╔═══════════════════════════════════════════════════════════╗"
+    echo "║              📋  CENTRALIZED LOGS  📋                     ║"
+    echo "╚═══════════════════════════════════════════════════════════╝"
+    echo -e "${NC}"
+
+    if [[ -f "$LOG_DIR/centralized.log" ]]; then
+        tail -n 50 "$LOG_DIR/centralized.log"
+    else
+        echo -e "${YELLOW}[!] No logs found${NC}"
+    fi
+
+    echo ""
+    read -p "Press Enter to continue..."
+}
+
+system_configuration() {
+    echo -e "${CYAN}"
+    echo "╔═══════════════════════════════════════════════════════════╗"
+    echo "║           ⚙️   SYSTEM CONFIGURATION  ⚙️                   ║"
+    echo "╚═══════════════════════════════════════════════════════════╝"
+    echo -e "${NC}"
+
+    echo "Configuration Options:"
+    echo "  1. View current settings"
+    echo "  2. Check system inventory"
+    echo "  3. Test connectivity"
+    read -p "Choice [1-3]: " config_choice
+
+    case $config_choice in
+        1)
+            echo -e "${CYAN}Current User:${NC} $CURRENT_USER"
+            echo -e "${CYAN}Role:${NC} $USER_ROLE"
+            echo -e "${CYAN}Log Directory:${NC} $LOG_DIR"
+            echo -e "${CYAN}Reports Directory:${NC} $REPORTS_DIR"
+            ;;
+        2)
+            python3 -m toolkit inventory
+            ;;
+        3)
+            read -p "Enter target to test: " test_target
+            python3 -m toolkit check --target "$test_target"
+            ;;
+        *)
+            echo -e "${RED}[-] Invalid choice${NC}"
+            ;;
+    esac
+
+    read -p "Press Enter to continue..."
+}
+
+# ============================================================================
+# MAIN MENU
+# ============================================================================
+main_menu() {
+    while true; do
+        clear
+        echo -e "${CYAN}╔══════════════════════════════════════════════════════════════════╗${NC}"
+        echo -e "${CYAN}║${NC}            ${BOLD}CyberSecToolKit v${TOOLKIT_VERSION} - Main Menu${NC}                    ${CYAN}║${NC}"
+        echo -e "${CYAN}║${NC}            ${DIM}User: ${CURRENT_USER} | Role: ${USER_ROLE}${NC}                      ${CYAN}║${NC}"
+        echo -e "${CYAN}╚══════════════════════════════════════════════════════════════════╝${NC}"
+        echo ""
+
+        echo -e "${GREEN} 1.${NC} 🔍  Run Reconnaissance Tests"
+        echo -e "${GREEN} 2.${NC} 🔒  Run Vulnerability Scans"
+        echo -e "${YELLOW} 3.${NC} 🎯  Simulate Threats ${RED}[ADMIN ONLY]${NC}"
+        echo -e "${YELLOW} 4.${NC} 💪  Run Stress Tests ${RED}[ADMIN ONLY]${NC}"
+        echo -e "${GREEN} 5.${NC} 📊  Generate Reports & Analytics"
+        echo -e "${YELLOW} 6.${NC} 🤖  Run Anomaly Detection (ML) ${RED}[ADMIN ONLY]${NC}"
+        echo -e "${YELLOW} 7.${NC} 🧠  Run Threat Classification (ML) ${RED}[ADMIN ONLY]${NC}"
+        echo -e "${GREEN} 8.${NC} 📈  Aggregate Data for Insights"
+        echo -e "${BLUE} 9.${NC} 🌐  Launch Web Dashboard"
+        echo -e "${GREEN}10.${NC} 📋  View Centralized Logs"
+        echo -e "${BLUE}11.${NC} ⚙️   System Configuration"
+        echo -e "${BLUE}12.${NC} 🛠️   Install/Update Dependencies"
+        echo -e "${RED}13.${NC} ❌  Exit"
+
+        echo ""
+        echo -e "${CYAN}╔══════════════════════════════════════════════════════════════════╗${NC}"
+        read -p "$(echo -e ${BOLD}Choose option [1-13]:${NC} )" choice
+        echo ""
+
+        case $choice in
+            1) run_reconnaissance_tests ;;
+            2) run_vulnerability_scans ;;
+            3) simulate_threats ;;
+            4) run_stress_tests ;;
+            5) generate_reports ;;
+            6) anomaly_detection ;;
+            7) threat_classification ;;
+            8) aggregate_data ;;
+            9) launch_web_dashboard ;;
+            10) view_logs ;;
+            11) system_configuration ;;
+            12) install_dependencies ;;
+            13)
+                echo -e "${CYAN}[*] Shutting down toolkit...${NC}"
+                log_message "User logout: $CURRENT_USER"
+                echo -e "${GREEN}[+] Goodbye!${NC}"
+                exit 0
+                ;;
+            *)
+                echo -e "${RED}[-] Invalid option. Please choose 1-13.${NC}"
+                sleep 2
+                ;;
+        esac
+
+        echo ""
+        read -p "Press Enter to return to main menu..."
+    done
+}
+
+# ============================================================================
+# MAIN EXECUTION
+# ============================================================================
+main() {
+    # Create necessary directories
+    mkdir -p "$LOG_DIR" "$REPORTS_DIR"
+
+    # Show epic banner
+    show_banner
+
+    # Authenticate user
+    authenticate_user
+
+    # Check dependencies
+    check_dependencies
+
+    # Launch main menu
+    main_menu
+}
+
+# Run main function
+main
