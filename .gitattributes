@@ -1,0 +1,19 @@
+# Enforce LF line endings for shell scripts and Python files
+*.sh text eol=lf
+*.py text eol=lf
+*.bash text eol=lf
+
+# Let Git handle line endings for other text files
+*.md text
+*.txt text
+*.json text
+*.yaml text
+*.yml text
+
+# Ensure binary files are not modified
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
