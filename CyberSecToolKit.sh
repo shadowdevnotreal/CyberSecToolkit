@@ -59,12 +59,15 @@ glitch() {
     sleep 0.05
 }
 
-# Matrix-style digital rain (brief)
+# Matrix-style digital rain (enhanced)
 matrix_rain() {
-    for i in {1..3}; do
-        echo -e "${GREEN}$(head /dev/urandom | tr -dc '01' | head -c 80)${NC}"
-        sleep 0.05
+    echo -e "${GREEN}"
+    for i in {1..5}; do
+        echo "$(head /dev/urandom | tr -dc '01' | head -c 80)"
+        sleep 0.08
     done
+    echo -e "${NC}"
+    sleep 0.2
 }
 
 # Logging function with colors
@@ -108,7 +111,16 @@ show_banner() {
     # Matrix rain effect
     matrix_rain
 
-    # Main banner with glitch effect
+    # Glitch effect before banner
+    echo -e "${RED}INITIALIZING...${NC}"
+    sleep 0.1
+    echo -e "${GREEN}LOADING SYSTEMS...${NC}"
+    sleep 0.1
+    echo -e "${CYAN}ACCESS GRANTED${NC}"
+    sleep 0.3
+    clear
+
+    # Main banner
     echo -e "${CYAN}"
     cat << "EOF"
  ██████╗██╗   ██╗██████╗ ███████╗██████╗ ███████╗███████╗ ██████╗
@@ -129,10 +141,15 @@ EOF
 
     sleep 0.3
 
-    # Info section with typewriter
+    # Typewriter effect for version
+    typewriter "    Loading CyberSecToolKit v${TOOLKIT_VERSION}..." 0.05
+    echo ""
+    sleep 0.2
+
+    # Info section
     echo -e "${GREEN}╔════════════════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${GREEN}║${NC}     ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}            ${GREEN}║${NC}"
-    echo -e "${GREEN}║${NC}     ${DIM}Student-Safe Blue Team Defensive Security Tools${NC}               ${GREEN}║${NC}"
+    echo -e "${GREEN}║${NC}      ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}             ${GREEN}║${NC}"
+    echo -e "${GREEN}║${NC}    ${DIM}Red Team, Blue Team, Purple Team - We Don't Discriminate!${NC}       ${GREEN}║${NC}"
     echo -e "${GREEN}╚════════════════════════════════════════════════════════════════════════╝${NC}"
     echo ""
 
@@ -494,8 +511,8 @@ main_menu() {
     while true; do
         clear
         echo -e "${CYAN}╔══════════════════════════════════════════════════════════════════╗${NC}"
-        echo -e "${CYAN}║${NC}            ${BOLD}CyberSecToolKit v${TOOLKIT_VERSION} - Main Menu${NC}                    ${CYAN}║${NC}"
-        echo -e "${CYAN}║${NC}            ${DIM}User: ${CURRENT_USER} | Role: ${USER_ROLE}${NC}                      ${CYAN}║${NC}"
+        echo -e "${CYAN}║${NC}             ${BOLD}CyberSecToolKit v${TOOLKIT_VERSION} - Main Menu${NC}                ${CYAN}║${NC}"
+        printf "${CYAN}║${NC}              ${DIM}User: %-12s | Role: %-8s${NC}              ${CYAN}║${NC}\n" "$CURRENT_USER" "$USER_ROLE"
         echo -e "${CYAN}╚══════════════════════════════════════════════════════════════════╝${NC}"
         echo ""
 
