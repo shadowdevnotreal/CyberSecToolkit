@@ -1,6 +1,6 @@
 <div align="center">
 
-![CyberSecToolKit Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberSecToolKit/main/cybermentor-platform-logo.png)
+![CyberSecToolKit Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberSecToolkit/main/cybermentor-platform-logo.png)
 
 # 🛡️ CyberSecToolKit
 
@@ -772,7 +772,7 @@ Special recognition to the cybersecurity education community and contributors wh
 
 <div align="center">
 
-![Educational Excellence Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberSecToolKit/main/cybermentor-platform-logo.png)
+![Educational Excellence Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberSecToolkit/main/cybermentor-platform-logo.png)
 
 **🛡️ A Project Dedicated to Cybersecurity Education Excellence**
 
