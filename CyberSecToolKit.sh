@@ -216,11 +216,12 @@ EOF
     echo ""
     sleep 0.2
 
-    # Info section - perfectly aligned
-    echo -e "${GREEN}╔════════════════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${GREEN}║${NC}   ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}              ${GREEN}║${NC}"
-    echo -e "${GREEN}║${NC}   ${DIM}Red Team, Blue Team, Purple Team - We Don't Discriminate!${NC}        ${GREEN}║${NC}"
-    echo -e "${GREEN}╚════════════════════════════════════════════════════════════════════════╝${NC}"
+    # Info section - ANSI-aware alignment
+    local box_width=72
+    echo -e "${GREEN}╔$(printf '═%.0s' $(seq 1 $box_width))╗${NC}"
+    draw_box_line "   ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}" $box_width "${GREEN}"
+    draw_box_line "   ${DIM}Red Team, Blue Team, Purple Team - We Don't Discriminate!${NC}" $box_width "${GREEN}"
+    echo -e "${GREEN}╚$(printf '═%.0s' $(seq 1 $box_width))╝${NC}"
     echo ""
 
     # Animated loading
