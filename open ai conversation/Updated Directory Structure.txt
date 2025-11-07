@@ -1,0 +1,1107 @@
+Updated Directory Structure
+
+Here's the updated directory structure, now including the missing features:
+
+cyber_toolkit/
+├── modules/
+│   ├── aws/
+│   │   └── main.tf
+│   ├── gcp/
+│   │   └── main.tf
+│   └── azure/
+│       └── main.tf
+├── scripts/
+│   ├── anomaly_detection.py
+│   ├── threat_classification.py
+│   ├── sql_injection_test.py
+│   ├── ddos_simulation.py
+│   ├── distributed_controller.py
+│   ├── data_aggregator.py
+│   ├── generate_graphs.py
+│   ├── reconnaissance_tests.py
+│   ├── vulnerability_scans.py
+│   ├── generate_reports.py
+│   └── deploy_toolkit.sh
+├── web/
+│   ├── gui_server.py
+│   └── templates/
+│       ├── index.html
+│       ├── login.html
+│       ├── dashboard.html
+│       ├── graphs.html
+│       └── reports.html
+├── docker/
+│   ├── Dockerfile
+│   └── docker-compose.yml
+├── terraform/
+│   └── main.tf
+├── logs/
+│   ├── centralized.log
+│   ├── sql_injection_results.log
+│   ├── ddos_results.json
+│   ├── distributed_results_node_*.json
+│   ├── stress_test_graph.png
+│   ├── reconnaissance_results.log
+│   ├── vulnerability_scan_results.log
+│   └── reports/
+│       └── report.html
+├── requirements.txt
+├── cyber_toolkit.sh
+└── README.md
+
+Implementing Missing Features
+1. Run Reconnaissance Tests (Option 1)
+
+Purpose: Gather information about the target, such as open ports, services, and network topology. We'll use Nmap for network scanning and enumeration.
+
+1.1. Install Nmap
+
+Ensure Nmap is installed on your system or within your Docker container.
+
+Local Installation:
+
+sudo apt update
+sudo apt install -y nmap
+
+
+Dockerfile Update:
+Add Nmap installation to the Dockerfile.
+
+FROM python:3.9-slim
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    docker.io \
+    jq \
+    nmap && \
+    apt-get clean
+
+# Set working directory
+WORKDIR /app
+
+# Copy the project files
+COPY . /app
+
+# Install Python dependencies
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Expose necessary ports
+EXPOSE 5000
+
+# Start the Flask server
+CMD ["python3", "web/gui_server.py"]
+
+1.2. Reconnaissance Test Script: reconnaissance_tests.py
+import subprocess
+import sys
+import os
+
+def run_nmap_scan(target_ip, scan_type='quick'):
+    """
+    Runs an Nmap scan based on the specified scan type.
+    """
+    scans = {
+        'quick': ['nmap', '-F', target_ip],
+        'aggressive': ['nmap', '-A', target_ip],
+        'full': ['nmap', '-p-', target_ip]
+    }
+
+    if scan_type not in scans:
+        print("[-] Invalid scan type. Choose from quick, aggressive, full.")
+        return
+
+    print(f"[+] Running {scan_type} scan on {target_ip}...")
+    try:
+        result = subprocess.run(scans[scan_type], capture_output=True, text=True, check=True)
+        print("[+] Scan completed successfully.")
+        return result.stdout
+    except subprocess.CalledProcessError as e:
+        print(f"[-] Nmap scan failed: {e}")
+        return None
+
+def save_results(output, scan_type, target_ip):
+    """
+    Saves the Nmap scan results to a log file.
+    """
+    log_file = f"./logs/reconnaissance_results.log"
+    with open(log_file, "a") as file:
+        file.write(f"=== {scan_type.upper()} SCAN ===\n")
+        file.write(f"Target: {target_ip}\n")
+        file.write(output)
+        file.write("\n\n")
+    print(f"[+] Scan results saved to {log_file}.")
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: python3 reconnaissance_tests.py <target_ip>")
+        sys.exit(1)
+    
+    target_ip = sys.argv[1]
+    for scan_type in ['quick', 'aggressive', 'full']:
+        output = run_nmap_scan(target_ip, scan_type)
+        if output:
+            save_results(output, scan_type, target_ip)
+
+1.3. Update CLI Script: cyber_toolkit.sh
+
+Add functionality to run reconnaissance tests.
+
+# Function to run reconnaissance tests
+function run_reconnaissance_tests() {
+    read -p "Enter the target IP for reconnaissance: " target_ip
+    log_message "[+] Running Reconnaissance Tests on $target_ip..."
+    python3 scripts/reconnaissance_tests.py $target_ip
+    log_message "[+] Reconnaissance Tests completed. Results saved in ./logs/reconnaissance_results.log."
+}
+
+1.4. Update Main Menu in cyber_toolkit.sh
+
+Ensure option 1 calls the new function.
+
+function main_menu() {
+    while true; do
+        echo "###############################################"
+        echo "Main Menu:"
+        echo "1. Run Reconnaissance Tests"
+        echo "2. Run Vulnerability Scans"
+        echo "3. Simulate Threats"
+        echo "4. Run Stress Tests"
+        echo "5. Generate Reports"
+        echo "6. Run Anomaly Detection"
+        echo "7. Run Threat Classification"
+        echo "8. Aggregate Data for ML"
+        echo "9. Deploy Toolkit to Cloud"
+        echo "10. View Centralized Logs"
+        echo "11. Exit"
+        echo "###############################################"
+        read -p "Choose an option: " choice
+
+        case $choice in
+            1) run_reconnaissance_tests ;;
+            2) run_vulnerability_scans ;;
+            3) echo "[+] Threat Simulation Options:"; echo "    a. SQL Injection Test"; echo "    b. DDoS Simulation"; read -p "Choose an option: " threat_choice
+                case $threat_choice in
+                    a) sql_injection_test ;;
+                    b) ddos_simulation ;;
+                    *) log_message "[-] Invalid threat simulation choice." ;;
+                esac ;;
+            4) echo "[+] Stress Tests Options:"; echo "    a. Adaptive Stress Test"; read -p "Choose an option: " stress_choice
+                case $stress_choice in
+                    a) adaptive_stress_test ;;
+                    *) log_message "[-] Invalid stress test choice." ;;
+                esac ;;
+            5) generate_reports ;;
+            6) anomaly_detection ;;
+            7) threat_classification ;;
+            8) aggregate_data ;;
+            9) deploy_to_cloud ;;
+            10) view_logs ;;
+            11) echo "Goodbye!"; exit 0 ;;
+            *) log_message "[-] Invalid choice. Please try again." ;;
+        esac
+    done
+}
+
+2. Run Vulnerability Scans (Option 2)
+
+Purpose: Identify vulnerabilities within the target system. We'll use Nmap with NSE scripts for basic vulnerability scanning.
+
+2.1. Vulnerability Scans Script: vulnerability_scans.py
+import subprocess
+import sys
+import os
+
+def run_vulnerability_scan(target_ip, scan_type='basic'):
+    """
+    Runs an Nmap vulnerability scan based on the specified scan type.
+    """
+    scans = {
+        'basic': ['nmap', '--script', 'vuln', target_ip],
+        'aggressive': ['nmap', '-A', '--script', 'vuln', target_ip]
+    }
+
+    if scan_type not in scans:
+        print("[-] Invalid scan type. Choose from basic, aggressive.")
+        return
+
+    print(f"[+] Running {scan_type} vulnerability scan on {target_ip}...")
+    try:
+        result = subprocess.run(scans[scan_type], capture_output=True, text=True, check=True)
+        print("[+] Vulnerability scan completed successfully.")
+        return result.stdout
+    except subprocess.CalledProcessError as e:
+        print(f"[-] Vulnerability scan failed: {e}")
+        return None
+
+def save_results(output, scan_type, target_ip):
+    """
+    Saves the vulnerability scan results to a log file.
+    """
+    log_file = f"./logs/vulnerability_scan_results.log"
+    with open(log_file, "a") as file:
+        file.write(f"=== {scan_type.upper()} VULNERABILITY SCAN ===\n")
+        file.write(f"Target: {target_ip}\n")
+        file.write(output)
+        file.write("\n\n")
+    print(f"[+] Vulnerability scan results saved to {log_file}.")
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        print("Usage: python3 vulnerability_scans.py <target_ip> <scan_type>")
+        print("Scan types: basic, aggressive")
+        sys.exit(1)
+    
+    target_ip = sys.argv[1]
+    scan_type = sys.argv[2].lower()
+    output = run_vulnerability_scan(target_ip, scan_type)
+    if output:
+        save_results(output, scan_type, target_ip)
+
+2.2. Update CLI Script: cyber_toolkit.sh
+
+Add functionality to run vulnerability scans.
+
+# Function to run vulnerability scans
+function run_vulnerability_scans() {
+    read -p "Enter the target IP for vulnerability scanning: " target_ip
+    echo "Select scan type:"
+    echo "1. Basic Scan"
+    echo "2. Aggressive Scan"
+    read -p "Choose an option: " scan_choice
+
+    case $scan_choice in
+        1) scan_type='basic' ;;
+        2) scan_type='aggressive' ;;
+        *) log_message "[-] Invalid scan type selection."; return ;;
+    esac
+
+    log_message "[+] Running Vulnerability Scan ($scan_type) on $target_ip..."
+    python3 scripts/vulnerability_scans.py $target_ip $scan_type
+    log_message "[+] Vulnerability Scan ($scan_type) completed. Results saved in ./logs/vulnerability_scan_results.log."
+}
+
+2.3. Update Main Menu in cyber_toolkit.sh
+
+Ensure option 2 calls the new function.
+
+function main_menu() {
+    while true; do
+        echo "###############################################"
+        echo "Main Menu:"
+        echo "1. Run Reconnaissance Tests"
+        echo "2. Run Vulnerability Scans"
+        echo "3. Simulate Threats"
+        echo "4. Run Stress Tests"
+        echo "5. Generate Reports"
+        echo "6. Run Anomaly Detection"
+        echo "7. Run Threat Classification"
+        echo "8. Aggregate Data for ML"
+        echo "9. Deploy Toolkit to Cloud"
+        echo "10. View Centralized Logs"
+        echo "11. Exit"
+        echo "###############################################"
+        read -p "Choose an option: " choice
+
+        case $choice in
+            1) run_reconnaissance_tests ;;
+            2) run_vulnerability_scans ;;
+            3) echo "[+] Threat Simulation Options:"; echo "    a. SQL Injection Test"; echo "    b. DDoS Simulation"; read -p "Choose an option: " threat_choice
+                case $threat_choice in
+                    a) sql_injection_test ;;
+                    b) ddos_simulation ;;
+                    *) log_message "[-] Invalid threat simulation choice." ;;
+                esac ;;
+            4) echo "[+] Stress Tests Options:"; echo "    a. Adaptive Stress Test"; read -p "Choose an option: " stress_choice
+                case $stress_choice in
+                    a) adaptive_stress_test ;;
+                    *) log_message "[-] Invalid stress test choice." ;;
+                esac ;;
+            5) generate_reports ;;
+            6) anomaly_detection ;;
+            7) threat_classification ;;
+            8) aggregate_data ;;
+            9) deploy_to_cloud ;;
+            10) view_logs ;;
+            11) echo "Goodbye!"; exit 0 ;;
+            *) log_message "[-] Invalid choice. Please try again." ;;
+        esac
+    done
+}
+
+3. Generate Reports (Option 5)
+
+Purpose: Compile and summarize the results from various tests into a comprehensive report. We'll generate an HTML report aggregating logs and scan results.
+
+3.1. Generate Reports Script: generate_reports.py
+import os
+import json
+from datetime import datetime
+
+def aggregate_logs(log_dir="./logs", report_dir="./logs/reports"):
+    """
+    Aggregates various log files into a single HTML report.
+    """
+    if not os.path.exists(report_dir):
+        os.makedirs(report_dir)
+    
+    report_file = os.path.join(report_dir, f"report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.html")
+    
+    with open(report_file, "w") as file:
+        file.write("<html><head><title>Cyber Toolkit Report</title></head><body>")
+        file.write(f"<h1>Cyber Toolkit Report - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</h1>")
+        
+        # Reconnaissance Results
+        recon_log = os.path.join(log_dir, "reconnaissance_results.log")
+        if os.path.exists(recon_log):
+            file.write("<h2>Reconnaissance Test Results</h2>")
+            with open(recon_log, "r") as recon_file:
+                file.write("<pre>")
+                file.write(recon_file.read())
+                file.write("</pre>")
+        
+        # Vulnerability Scan Results
+        vuln_log = os.path.join(log_dir, "vulnerability_scan_results.log")
+        if os.path.exists(vuln_log):
+            file.write("<h2>Vulnerability Scan Results</h2>")
+            with open(vuln_log, "r") as vuln_file:
+                file.write("<pre>")
+                file.write(vuln_file.read())
+                file.write("</pre>")
+        
+        # Anomaly Detection Results
+        anomaly_log = os.path.join(log_dir, "anomaly_results.json")
+        if os.path.exists(anomaly_log):
+            file.write("<h2>Anomaly Detection Results</h2>")
+            with open(anomaly_log, "r") as anomaly_file:
+                anomaly_data = json.load(anomaly_file)
+                for entry, prediction in zip(anomaly_data.get("live_data", []), anomaly_data.get("predictions", [])):
+                    file.write(f"Data Point: {entry} - Prediction: {prediction}<br>")
+        
+        # Threat Classification Results
+        threat_log = os.path.join(log_dir, "threat_model.json")
+        if os.path.exists(threat_log):
+            file.write("<h2>Threat Classification Model</h2>")
+            with open(threat_log, "r") as threat_file:
+                threat_data = json.load(threat_file)
+                file.write("<pre>")
+                json.dump(threat_data, file, indent=4)
+                file.write("</pre>")
+        
+        # Stress Test Results
+        stress_graph = os.path.join(log_dir, "stress_test_graph.png")
+        if os.path.exists(stress_graph):
+            file.write("<h2>Stress Test Results</h2>")
+            file.write(f"<img src='../stress_test_graph.png' alt='Stress Test Graph'><br>")
+        
+        file.write("</body></html>")
+    
+    print(f"[+] Report generated at {report_file}")
+
+if __name__ == "__main__":
+    aggregate_logs()
+
+3.2. Update CLI Script: cyber_toolkit.sh
+
+Add functionality to generate reports.
+
+# Function to generate reports
+function generate_reports() {
+    log_message "[+] Generating comprehensive report..."
+    python3 scripts/generate_reports.py
+    log_message "[+] Report generated in ./logs/reports/ directory."
+}
+
+3.3. Update Main Menu in cyber_toolkit.sh
+
+Ensure option 5 calls the new function.
+
+function main_menu() {
+    while true; do
+        echo "###############################################"
+        echo "Main Menu:"
+        echo "1. Run Reconnaissance Tests"
+        echo "2. Run Vulnerability Scans"
+        echo "3. Simulate Threats"
+        echo "4. Run Stress Tests"
+        echo "5. Generate Reports"
+        echo "6. Run Anomaly Detection"
+        echo "7. Run Threat Classification"
+        echo "8. Aggregate Data for ML"
+        echo "9. Deploy Toolkit to Cloud"
+        echo "10. View Centralized Logs"
+        echo "11. Exit"
+        echo "###############################################"
+        read -p "Choose an option: " choice
+
+        case $choice in
+            1) run_reconnaissance_tests ;;
+            2) run_vulnerability_scans ;;
+            3) echo "[+] Threat Simulation Options:"; echo "    a. SQL Injection Test"; echo "    b. DDoS Simulation"; read -p "Choose an option: " threat_choice
+                case $threat_choice in
+                    a) sql_injection_test ;;
+                    b) ddos_simulation ;;
+                    *) log_message "[-] Invalid threat simulation choice." ;;
+                esac ;;
+            4) echo "[+] Stress Tests Options:"; echo "    a. Adaptive Stress Test"; read -p "Choose an option: " stress_choice
+                case $stress_choice in
+                    a) adaptive_stress_test ;;
+                    *) log_message "[-] Invalid stress test choice." ;;
+                esac ;;
+            5) generate_reports ;;
+            6) anomaly_detection ;;
+            7) threat_classification ;;
+            8) aggregate_data ;;
+            9) deploy_to_cloud ;;
+            10) view_logs ;;
+            11) echo "Goodbye!"; exit 0 ;;
+            *) log_message "[-] Invalid choice. Please try again." ;;
+        esac
+    done
+}
+
+4. Update Web Templates
+
+Optionally, you can add a link in the web interface to view the generated reports.
+
+4.1. Update templates/dashboard.html
+
+Add a button to view reports.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Toolkit Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Welcome to the Cyber Toolkit Dashboard</h1>
+    <a href="/logout">Logout</a>
+    <div>
+        <h2>Live Metrics</h2>
+        <canvas id="latencyChart"></canvas>
+        <canvas id="bandwidthChart"></canvas>
+        <canvas id="cpuChart"></canvas>
+        <canvas id="memoryChart"></canvas>
+    </div>
+    <div>
+        <h2>Toolkits</h2>
+        <a href="/logs"><button>View Logs</button></a>
+        <a href="/graphs"><button>View Graphs</button></a>
+        <a href="/reports"><button>View Reports</button></a>
+    </div>
+
+    <script>
+        var socket = io();
+
+        var latencyCtx = document.getElementById('latencyChart').getContext('2d');
+        var bandwidthCtx = document.getElementById('bandwidthChart').getContext('2d');
+        var cpuCtx = document.getElementById('cpuChart').getContext('2d');
+        var memoryCtx = document.getElementById('memoryChart').getContext('2d');
+
+        var latencyChart = new Chart(latencyCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Latency (ms)',
+                    data: [],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    fill: false
+                }]
+            }
+        });
+
+        var bandwidthChart = new Chart(bandwidthCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Bandwidth (KBps)',
+                    data: [],
+                    borderColor: 'rgba(153, 102, 255, 1)',
+                    fill: false
+                }]
+            }
+        });
+
+        var cpuChart = new Chart(cpuCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'CPU Usage (%)',
+                    data: [],
+                    borderColor: 'rgba(255, 159, 64, 1)',
+                    fill: false
+                }]
+            }
+        });
+
+        var memoryChart = new Chart(memoryCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Memory Usage (%)',
+                    data: [],
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    fill: false
+                }]
+            }
+        });
+
+        socket.on('connect', function() {
+            console.log("Connected to server.");
+            socket.emit('request_live_metrics');
+        });
+
+        socket.on('update_metrics', function(data) {
+            var currentTime = new Date().toLocaleTimeString();
+            
+            // Update Latency Chart
+            latencyChart.data.labels.push(currentTime);
+            latencyChart.data.datasets[0].data.push(data.latency);
+            if(latencyChart.data.labels.length > 20) {
+                latencyChart.data.labels.shift();
+                latencyChart.data.datasets[0].data.shift();
+            }
+            latencyChart.update();
+
+            // Update Bandwidth Chart
+            bandwidthChart.data.labels.push(currentTime);
+            bandwidthChart.data.datasets[0].data.push(data.bandwidth);
+            if(bandwidthChart.data.labels.length > 20) {
+                bandwidthChart.data.labels.shift();
+                bandwidthChart.data.datasets[0].data.shift();
+            }
+            bandwidthChart.update();
+
+            // Update CPU Usage Chart
+            cpuChart.data.labels.push(currentTime);
+            cpuChart.data.datasets[0].data.push(data.cpu_usage);
+            if(cpuChart.data.labels.length > 20) {
+                cpuChart.data.labels.shift();
+                cpuChart.data.datasets[0].data.shift();
+            }
+            cpuChart.update();
+
+            // Update Memory Usage Chart
+            memoryChart.data.labels.push(currentTime);
+            memoryChart.data.datasets[0].data.push(data.memory_usage);
+            if(memoryChart.data.labels.length > 20) {
+                memoryChart.data.labels.shift();
+                memoryChart.data.datasets[0].data.shift();
+            }
+            memoryChart.update();
+        });
+    </script>
+</body>
+</html>
+
+4.2. Add Reports Page: templates/reports.html
+
+Create a new HTML template to display reports.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Toolkit Reports</title>
+</head>
+<body>
+    <h1>Cyber Toolkit Reports</h1>
+    <a href="/dashboard"><button>Back to Dashboard</button></a>
+    <div>
+        {% for report in reports %}
+            <h2>{{ report.name }}</h2>
+            <iframe src="{{ report.path }}" width="100%" height="600px"></iframe>
+            <hr>
+        {% endfor %}
+    </div>
+</body>
+</html>
+
+4.3. Update gui_server.py to Serve Reports
+
+Modify the Flask server to list and serve reports.
+
+from flask import Flask, render_template, request, redirect, url_for
+from flask_socketio import SocketIO, emit
+from flask_login import LoginManager, UserMixin, login_required, login_user, logout_user
+import psutil
+import json
+import os
+import time
+import random
+
+app = Flask(__name__)
+app.secret_key = 'your_secret_key'
+socketio = SocketIO(app)
+login_manager = LoginManager()
+login_manager.init_app(app)
+
+class User(UserMixin):
+    def __init__(self, id):
+        self.id = id
+
+# In-memory user storage for demonstration
+users = {'admin': {'password': 'password123'}}
+
+@login_manager.user_loader
+def load_user(user_id):
+    return User(user_id)
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        if username in users and users[username]['password'] == password:
+            user = User(username)
+            login_user(user)
+            return redirect(url_for('dashboard'))
+        else:
+            return render_template('login.html', error="Invalid credentials")
+    return render_template('login.html')
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('login'))
+
+@app.route('/dashboard')
+@login_required
+def dashboard():
+    return render_template('dashboard.html')
+
+@app.route('/logs')
+@login_required
+def view_logs():
+    try:
+        with open('./logs/centralized.log', 'r') as log_file:
+            logs = log_file.read().replace('\n', '<br>')
+        return f"<h1>Centralized Logs</h1><pre>{logs}</pre>"
+    except FileNotFoundError:
+        return "<h1>No Logs Found</h1>"
+
+@app.route('/graphs')
+@login_required
+def view_graphs():
+    return render_template('graphs.html')
+
+@app.route('/reports')
+@login_required
+def view_reports():
+    report_dir = "./logs/reports"
+    reports = []
+    if os.path.exists(report_dir):
+        for report in os.listdir(report_dir):
+            if report.endswith(".html"):
+                reports.append({"name": report, "path": f"/static/logs/reports/{report}"})
+    return render_template('reports.html', reports=reports)
+
+@socketio.on('connect')
+def handle_connect():
+    print("[+] Client connected.")
+
+@socketio.on('disconnect')
+def handle_disconnect():
+    print("[+] Client disconnected.")
+
+@socketio.on('request_live_metrics')
+def handle_live_metrics_request():
+    while True:
+        try:
+            metrics = {
+                "latency": random.randint(10, 100),
+                "bandwidth": random.randint(100, 1000),
+                "cpu_usage": psutil.cpu_percent(interval=None),
+                "memory_usage": psutil.virtual_memory().percent
+            }
+            emit('update_metrics', metrics)
+            time.sleep(1)
+        except Exception as e:
+            print(f"[-] Error in live metrics: {e}")
+            break
+
+if __name__ == '__main__':
+    # Ensure reports directory is served as static
+    app.static_folder = 'static'
+    if not os.path.exists('./static/logs/reports'):
+        os.makedirs('./static/logs/reports')
+    # Copy reports to static folder for access
+    reports_src = './logs/reports'
+    reports_dst = './static/logs/reports'
+    for report in os.listdir(reports_src):
+        if report.endswith(".html"):
+            src_path = os.path.join(reports_src, report)
+            dst_path = os.path.join(reports_dst, report)
+            if not os.path.exists(dst_path):
+                with open(src_path, 'r') as f_src, open(dst_path, 'w') as f_dst:
+                    f_dst.write(f_src.read())
+    socketio.run(app, host='0.0.0.0', port=5000)
+
+5. Final Code Consolidation and Testing
+
+Now that we've implemented the missing features, let's ensure everything is properly integrated and functioning as expected.
+
+5.1. Ensure All Scripts Are Executable
+chmod +x cyber_toolkit.sh
+chmod +x scripts/deploy_toolkit.sh
+
+5.2. Final Integration Testing
+
+Run Reconnaissance Tests
+
+Execute from CLI:
+
+./cyber_toolkit.sh
+
+
+Select option 1, enter a target IP, and verify that reconnaissance_results.log is generated with Nmap scan results.
+
+Run Vulnerability Scans
+
+Execute from CLI:
+
+./cyber_toolkit.sh
+
+
+Select option 2, choose scan type (basic or aggressive), enter a target IP, and verify that vulnerability_scan_results.log is generated with vulnerability findings.
+
+Simulate Threats
+
+Execute from CLI:
+
+./cyber_toolkit.sh
+
+
+Select option 3, choose threat simulation (SQL Injection or DDoS), enter the target details, and verify the respective log files are generated.
+
+Run Stress Tests
+
+Execute from CLI:
+
+./cyber_toolkit.sh
+
+
+Select option 4, choose adaptive stress test, enter target details, and verify that stress test logs are generated and the feedback loop adjusts accordingly.
+
+Generate Reports
+
+Execute from CLI:
+
+./cyber_toolkit.sh
+
+
+Select option 5, and verify that an HTML report is generated in ./logs/reports/ and accessible via the web interface.
+
+Access Web Interface
+
+Start the Flask server:
+
+python3 web/gui_server.py
+
+
+Navigate to http://localhost:5000/login, log in with the credentials (admin / password123), and verify that:
+
+Live metrics are updating in real-time.
+
+Logs are accessible and readable.
+
+Graphs are displaying correctly.
+
+Reports are listed and viewable.
+
+View Centralized Logs
+
+From the CLI, select option 10 to view centralized logs and ensure that all activities are being logged appropriately.
+
+6. Update Documentation (README.md)
+
+Ensure your README.md reflects the newly implemented features.
+
+# Cybersecurity Toolkit
+
+## Overview
+
+A comprehensive cybersecurity toolkit designed for threat simulations, vulnerability scans, anomaly detection, stress testing, and real-time monitoring with a web interface. Supports multi-cloud deployment across AWS, GCP, and Azure.
+
+## Features
+
+- **Reconnaissance Tests**: Gather information about target systems using Nmap.
+- **Vulnerability Scans**: Identify vulnerabilities using Nmap NSE scripts.
+- **Threat Simulations**: Simulate SQL Injection and DDoS attacks.
+- **Stress Testing**: Conduct adaptive stress tests with machine learning feedback loops.
+- **Anomaly Detection**: Detect unusual patterns using Isolation Forest.
+- **Threat Classification**: Classify threats using Random Forest.
+- **Real-Time Monitoring**: Monitor system metrics via a web dashboard.
+- **Generate Reports**: Compile test results into comprehensive HTML reports.
+- **Deployment Automation**: Deploy the toolkit across AWS, GCP, and Azure using Terraform and Docker.
+
+## Installation
+
+### Prerequisites
+
+- **Python 3.9+**
+- **Docker & Docker Compose**
+- **Terraform**
+- **Git**
+- **Nmap**
+- **JQ**
+
+### Steps
+
+1. **Clone the Repository**
+
+    ```bash
+    git clone https://github.com/example/cyber-toolkit.git
+    cd cyber_toolkit
+    ```
+
+2. **Install Python Dependencies**
+
+    ```bash
+    pip3 install --no-cache-dir -r requirements.txt
+    ```
+
+3. **Setup Docker**
+
+    - **Build the Docker Image**
+
+        ```bash
+        docker build -t cyber-toolkit .
+        ```
+
+    - **Run Multiple Instances Locally**
+
+        ```bash
+        docker-compose up --scale node=3
+        ```
+
+4. **Setup Terraform**
+
+    1. **Configure Providers**
+
+        Update `terraform/main.tf` with your cloud provider credentials and project details.
+
+    2. **Initialize Terraform**
+
+        ```bash
+        terraform init
+        ```
+
+    3. **Apply Configuration**
+
+        ```bash
+        terraform apply -auto-approve
+        ```
+
+    4. **Retrieve Public IPs**
+
+        ```bash
+        terraform output
+        ```
+
+5. **Deploy Toolkit to Cloud**
+
+    ```bash
+    ./scripts/deploy_toolkit.sh
+    ```
+
+## Usage
+
+### Running the CLI
+
+Start the CLI:
+
+```bash
+./cyber_toolkit.sh
+
+
+Main Menu Options:
+
+Run Reconnaissance Tests
+
+Gathers information about the target using Nmap.
+
+Run Vulnerability Scans
+
+Identifies vulnerabilities using Nmap NSE scripts.
+
+Simulate Threats
+
+a. SQL Injection Test
+
+b. DDoS Simulation
+
+Run Stress Tests
+
+a. Adaptive Stress Test
+
+Generate Reports
+
+Compiles test results into an HTML report.
+
+Run Anomaly Detection
+
+Detects anomalies using Isolation Forest.
+
+Run Threat Classification
+
+Classifies threats using Random Forest.
+
+Aggregate Data for ML
+
+Aggregates logs for machine learning models.
+
+Deploy Toolkit to Cloud
+
+Automates deployment across AWS, GCP, and Azure.
+
+View Centralized Logs
+
+Displays all logs in a unified location.
+
+Exit
+
+Example: Running a Reconnaissance Test
+
+Select option 1.
+
+Enter the target IP when prompted.
+
+Verify that reconnaissance_results.log is generated with Nmap scan results.
+
+Accessing the Web Interface
+
+Start the Web Server
+
+python3 web/gui_server.py
+
+
+Access via Browser
+
+Navigate to http://localhost:5000/login and log in with:
+
+Username: admin
+
+Password: password123
+
+Dashboard Features
+
+Live Metrics: Real-time updates for latency, bandwidth, CPU usage, and memory usage.
+
+View Logs: Access centralized logs.
+
+View Graphs: Visual representations of stress test results.
+
+View Reports: Access generated HTML reports.
+
+Troubleshooting
+Common Issues
+
+SSH Connection Failures
+
+Solution:
+
+Ensure SSH keys are correctly configured.
+
+Verify that the security groups/firewalls allow SSH access (port 22).
+
+Docker Errors
+
+Solution:
+
+Check Docker installation and service status.
+
+Ensure that ports 5000, 5001, 5002, etc., are not in use.
+
+Terraform Errors
+
+Solution:
+
+Verify cloud provider credentials and permissions.
+
+Ensure that the specified regions and resources are available.
+
+Web Interface Not Loading
+
+Solution:
+
+Ensure the Flask server is running.
+
+Check firewall settings to allow access to port 5000.
+
+Python Dependency Issues
+
+Solution:
+
+Run pip3 install --no-cache-dir -r requirements.txt to install all dependencies.
+
+Testing Recommendations
+Simulated Testing
+
+SQL Injection Test
+
+Setup: Use a locally hosted vulnerable application (e.g., DVWA
+).
+
+Action: Run the SQL injection test against the DVWA login page.
+
+Expected Result: Detection of vulnerabilities if present.
+
+DDoS Simulation
+
+Setup: Use a controlled test server to prevent actual service disruption.
+
+Action: Execute the DDoS simulation against the test server.
+
+Expected Result: Monitor server response under load; ensure the server remains stable or fails gracefully.
+
+Adaptive Stress Test
+
+Setup: Target a server with known performance metrics.
+
+Action: Run the adaptive stress test and observe adjustments based on latency.
+
+Expected Result: Dynamic scaling of stress based on detected anomalies.
+
+Real-World Deployment
+
+Deploy to a Staging Environment
+
+Use Terraform to provision resources across AWS, GCP, and Azure.
+
+Deploy the toolkit using deploy_toolkit.sh.
+
+Run comprehensive stress and threat simulations.
+
+Monitor and Analyze
+
+Use the web dashboard to monitor real-time metrics.
+
+Review centralized logs for insights and anomalies.
+
+Validate that the toolkit adapts to detected threats and load changes.
+
+Future Enhancements
+
+Advanced Threat Simulations
+
+Incorporate additional attack vectors like XSS, CSRF, and more.
+
+Multi-Cloud Orchestration
+
+Implement Kubernetes for enhanced scalability and management.
+
+Collaborative Features
+
+Enable multi-user roles with specific permissions for collaborative monitoring and testing.
+
+Enhanced Visualization
+
+Develop more comprehensive dashboards with detailed analytics and reporting capabilities.

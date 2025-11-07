@@ -1,0 +1,50 @@
+# Core CLI and UI dependencies
+click>=8.1
+rich>=13.7
+requests>=2.31
+psutil>=5.9
+
+# Web Interface dependencies
+Flask>=2.3.0
+Flask-Login>=0.6.2
+Flask-SocketIO>=5.3.0
+eventlet>=0.33.0
+
+# Machine Learning dependencies
+scikit-learn>=1.3.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Visualization and Reporting
+matplotlib>=3.7.0
+plotly>=5.15.0
+
+# Data Processing
+jsonschema>=4.17.0
+PyYAML>=6.0
+
+# Security and Authentication
+bcrypt>=4.0.0
+cryptography>=41.0.0
+
+# Monitoring and Logging
+prometheus-client>=0.17.0
+
+# Cloud and Infrastructure
+boto3>=1.28.0  # AWS SDK
+google-cloud>=0.34.0  # GCP SDK
+azure-identity>=1.13.0  # Azure SDK
+
+# Network and System tools (complement to nmap)
+python-nmap>=0.7.1
+netaddr>=0.8.0
+
+# Testing and Development (optional)
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# System Dependencies (install via package manager):
+# - nmap (network scanning)
+# - jq (JSON processing in shell scripts)
+# - docker (containerization)
+# - terraform (infrastructure as code)
