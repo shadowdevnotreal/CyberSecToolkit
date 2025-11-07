@@ -108,8 +108,18 @@ loading_bar() {
 show_banner() {
     clear
 
+    # Check if lolcat is available
+    local HAS_LOLCAT=false
+    if command -v lolcat &> /dev/null; then
+        HAS_LOLCAT=true
+    fi
+
     # Matrix rain effect
-    matrix_rain
+    if [ "$HAS_LOLCAT" = true ]; then
+        matrix_rain | lolcat -f
+    else
+        matrix_rain
+    fi
 
     # Glitch effect before banner
     echo -e "${RED}INITIALIZING...${NC}"
@@ -120,9 +130,9 @@ show_banner() {
     sleep 0.3
     clear
 
-    # Main banner
-    echo -e "${CYAN}"
-    cat << "EOF"
+    # Main banner - with lolcat if available
+    if [ "$HAS_LOLCAT" = true ]; then
+        cat << "EOF" | lolcat -f
  ██████╗██╗   ██╗██████╗ ███████╗██████╗ ███████╗███████╗ ██████╗
 ██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗██╔════╝██╔════╝██╔════╝
 ██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝███████╗█████╗  ██║
@@ -137,7 +147,25 @@ show_banner() {
    ██║   ╚██████╔╝╚██████╔╝███████╗██║  ██╗██║   ██║
    ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝
 EOF
-    echo -e "${NC}"
+    else
+        echo -e "${CYAN}"
+        cat << "EOF"
+ ██████╗██╗   ██╗██████╗ ███████╗██████╗ ███████╗███████╗ ██████╗
+██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗██╔════╝██╔════╝██╔════╝
+██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝███████╗█████╗  ██║
+██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗╚════██║██╔══╝  ██║
+╚██████╗   ██║   ██████╔╝███████╗██║  ██║███████║███████╗╚██████╗
+ ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝ ╚═════╝
+
+████████╗ ██████╗  ██████╗ ██╗     ██╗  ██╗██╗████████╗
+╚══██╔══╝██╔═══██╗██╔═══██╗██║     ██║ ██╔╝██║╚══██╔══╝
+   ██║   ██║   ██║██║   ██║██║     █████╔╝ ██║   ██║
+   ██║   ██║   ██║██║   ██║██║     ██╔═██╗ ██║   ██║
+   ██║   ╚██████╔╝╚██████╔╝███████╗██║  ██╗██║   ██║
+   ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝
+EOF
+        echo -e "${NC}"
+    fi
 
     sleep 0.3
 
@@ -146,10 +174,10 @@ EOF
     echo ""
     sleep 0.2
 
-    # Info section
+    # Info section - perfectly aligned
     echo -e "${GREEN}╔════════════════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${GREEN}║${NC}      ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}             ${GREEN}║${NC}"
-    echo -e "${GREEN}║${NC}    ${DIM}Red Team, Blue Team, Purple Team - We Don't Discriminate!${NC}       ${GREEN}║${NC}"
+    echo -e "${GREEN}║${NC}   ${BOLD}Educational Cybersecurity Training Platform v${TOOLKIT_VERSION}${NC}              ${GREEN}║${NC}"
+    echo -e "${GREEN}║${NC}   ${DIM}Red Team, Blue Team, Purple Team - We Don't Discriminate!${NC}        ${GREEN}║${NC}"
     echo -e "${GREEN}╚════════════════════════════════════════════════════════════════════════╝${NC}"
     echo ""
 
