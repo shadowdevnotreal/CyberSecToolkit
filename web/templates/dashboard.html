@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CyberSecToolKit{% endblock %}
+
+{% block extra_css %}
+<style>
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .metric-card {
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid #00ff00;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s;
+    }
+
+    .metric-card:hover {
+        border-color: #00ffff;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    .metric-value {
+        font-size: 2.5rem;
+        color: #00ffff;
+        font-weight: bold;
+        margin: 1rem 0;
+        text-shadow: 0 0 10px #00ffff;
+    }
+
+    .metric-label {
+        color: #00ff00;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+    }
+
+    .metric-bar {
+        background: rgba(0, 255, 0, 0.2);
+        height: 10px;
+        border-radius: 5px;
+        margin-top: 1rem;
+        overflow: hidden;
+    }
+
+    .metric-bar-fill {
+        height: 100%;
+        background: #00ff00;
+        transition: width 0.5s;
+        box-shadow: 0 0 10px #00ff00;
+    }
+
+    .warning {
+        border-color: #ffff00 !important;
+    }
+
+    .warning .metric-value {
+        color: #ffff00;
+        text-shadow: 0 0 10px #ffff00;
+    }
+
+    .warning .metric-bar-fill {
+        background: #ffff00;
+        box-shadow: 0 0 10px #ffff00;
+    }
+
+    .critical {
+        border-color: #ff0000 !important;
+    }
+
+    .critical .metric-value {
+        color: #ff0000;
+        text-shadow: 0 0 10px #ff0000;
+    }
+
+    .critical .metric-bar-fill {
+        background: #ff0000;
+        box-shadow: 0 0 10px #ff0000;
+    }
+
+    .welcome-banner {
+        background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(0, 255, 255, 0.1));
+        border: 2px solid #00ffff;
+        border-radius: 10px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .welcome-banner h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+
+    .action-btn {
+        display: block;
+        padding: 1.5rem;
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid #00ff00;
+        border-radius: 8px;
+        color: #00ff00;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s;
+        font-size: 1.1rem;
+    }
+
+    .action-btn:hover {
+        background: rgba(0, 255, 0, 0.2);
+        border-color: #00ffff;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .action-btn.admin-only {
+        border-color: #ff0000;
+        color: #ff0000;
+    }
+
+    .action-btn.admin-only:hover {
+        background: rgba(255, 0, 0, 0.2);
+        border-color: #ff6666;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="welcome-banner">
+    <h2>🎯 Welcome, {{ username }}!</h2>
+    <p style="color: #00ff00; font-size: 1.2rem;">
+        {% if role == 'admin' %}
+        Administrator Access - Full System Control
+        {% else %}
+        Student Access - Educational Training Mode
+        {% endif %}
+    </p>
+</div>
+
+<div class="card">
+    <h2>📊 System Metrics</h2>
+    <div class="metrics-grid">
+        <div class="metric-card {% if metrics.cpu_usage > 80 %}critical{% elif metrics.cpu_usage > 60 %}warning{% endif %}">
+            <div class="metric-label">CPU Usage</div>
+            <div class="metric-value">{{ "%.1f"|format(metrics.cpu_usage) }}%</div>
+            <div class="metric-bar">
+                <div class="metric-bar-fill" style="width: {{ metrics.cpu_usage }}%"></div>
+            </div>
+        </div>
+
+        <div class="metric-card {% if metrics.memory_usage > 80 %}critical{% elif metrics.memory_usage > 60 %}warning{% endif %}">
+            <div class="metric-label">Memory Usage</div>
+            <div class="metric-value">{{ "%.1f"|format(metrics.memory_usage) }}%</div>
+            <div class="metric-bar">
+                <div class="metric-bar-fill" style="width: {{ metrics.memory_usage }}%"></div>
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-label">Memory Available</div>
+            <div class="metric-value">{{ metrics.memory_available }} GB</div>
+        </div>
+
+        <div class="metric-card {% if metrics.disk_usage > 80 %}critical{% elif metrics.disk_usage > 60 %}warning{% endif %}">
+            <div class="metric-label">Disk Usage</div>
+            <div class="metric-value">{{ "%.1f"|format(metrics.disk_usage) }}%</div>
+            <div class="metric-bar">
+                <div class="metric-bar-fill" style="width: {{ metrics.disk_usage }}%"></div>
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-label">Disk Free</div>
+            <div class="metric-value">{{ metrics.disk_free }} GB</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>⚡ Quick Actions</h2>
+    <div class="quick-actions">
+        <a href="{{ url_for('reconnaissance') }}" class="action-btn">
+            🔍 Reconnaissance
+        </a>
+        <a href="{{ url_for('vulnerability_scan') }}" class="action-btn">
+            🛡️ Vulnerability Scan
+        </a>
+        <a href="{{ url_for('view_logs') }}" class="action-btn">
+            📋 View Logs
+        </a>
+        {% if role == 'admin' %}
+        <a href="{{ url_for('threat_simulations') }}" class="action-btn admin-only">
+            ⚔️ Threat Simulations
+        </a>
+        <a href="{{ url_for('stress_tests') }}" class="action-btn admin-only">
+            💥 Stress Tests
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>ℹ️ Information</h2>
+    <p style="line-height: 1.8;">
+        <strong>Role:</strong>
+        {% if role == 'admin' %}
+        <span style="color: #ff0000;">Administrator</span> - You have full access to all features including offensive tools.
+        {% else %}
+        <span style="color: #00aaff;">Student</span> - You have access to defensive and educational tools only.
+        {% endif %}
+    </p>
+    <p style="line-height: 1.8; margin-top: 1rem;">
+        <strong>Platform:</strong> CyberSecToolKit v2.0 - Educational Cybersecurity Training Platform<br>
+        <strong>Motto:</strong> Red Team, Blue Team, Purple Team - We Don't Discriminate! 🚀
+    </p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Auto-refresh metrics every 5 seconds
+    setInterval(function() {
+        fetch('/api/metrics')
+            .then(response => response.json())
+            .then(data => {
+                // Update CPU
+                updateMetric('cpu', data.cpu_usage);
+                // Update Memory
+                updateMetric('memory', data.memory_usage);
+                // Update Disk
+                updateMetric('disk', data.disk_usage);
+            })
+            .catch(error => console.error('Error fetching metrics:', error));
+    }, 5000);
+
+    function updateMetric(type, value) {
+        const cards = document.querySelectorAll('.metric-card');
+        cards.forEach(card => {
+            const label = card.querySelector('.metric-label').textContent.toLowerCase();
+            if (label.includes(type)) {
+                const valueEl = card.querySelector('.metric-value');
+                const barEl = card.querySelector('.metric-bar-fill');
+
+                valueEl.textContent = value.toFixed(1) + '%';
+                barEl.style.width = value + '%';
+
+                // Update warning/critical states
+                card.classList.remove('warning', 'critical');
+                if (value > 80) {
+                    card.classList.add('critical');
+                } else if (value > 60) {
+                    card.classList.add('warning');
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

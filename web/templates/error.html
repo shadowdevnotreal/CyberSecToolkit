@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Error - CyberSecToolKit{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #ff0000;">⚠️ Access Denied</h2>
+    <div class="alert alert-error">
+        <p style="font-size: 1.2rem; margin: 1rem 0;">{{ message }}</p>
+    </div>
+    <p style="margin-top: 2rem;">
+        <a href="{{ url_for('dashboard') }}" class="btn">← Back to Dashboard</a>
+    </p>
+</div>
+{% endblock %}
