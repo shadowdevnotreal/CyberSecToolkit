@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Logs - CyberSecToolKit{% endblock %}
+
+{% block extra_css %}
+<style>
+    .log-viewer {
+        background: #000;
+        border: 1px solid #00ff00;
+        border-radius: 4px;
+        padding: 1.5rem;
+        max-height: 600px;
+        overflow-y: auto;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+    }
+
+    .log-viewer pre {
+        color: #00ff00;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+
+    .log-viewer::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    .log-viewer::-webkit-scrollbar-track {
+        background: #000;
+    }
+
+    .log-viewer::-webkit-scrollbar-thumb {
+        background: #00ff00;
+        border-radius: 5px;
+    }
+
+    .log-controls {
+        margin-bottom: 1rem;
+        display: flex;
+        gap: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📋 System Logs</h2>
+    <div class="log-controls">
+        <button class="btn" onclick="location.reload()">🔄 Refresh</button>
+        <button class="btn" onclick="scrollToBottom()">⬇️ Scroll to Bottom</button>
+    </div>
+    <div class="log-viewer" id="logViewer">
+        <pre>{{ logs }}</pre>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function scrollToBottom() {
+        const viewer = document.getElementById('logViewer');
+        viewer.scrollTop = viewer.scrollHeight;
+    }
+
+    // Auto-scroll to bottom on load
+    window.onload = scrollToBottom;
+</script>
+{% endblock %}

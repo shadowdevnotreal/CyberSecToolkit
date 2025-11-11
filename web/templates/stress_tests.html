@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Stress Tests - CyberSecToolKit{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #ff0000;">💥 Stress Tests (Admin Only)</h2>
+    <p style="margin: 1rem 0; color: #ff6666;">
+        🔴 ADMIN ACCESS REQUIRED - Performance Testing Tools
+    </p>
+
+    <div class="alert alert-error" style="margin: 1.5rem 0;">
+        <strong>WARNING:</strong> Stress tests can impact system performance. Use with caution.<br>
+        Always ensure you have explicit permission before running stress tests on any system.
+    </div>
+
+    <div class="alert alert-warning" style="margin: 1.5rem 0;">
+        <strong>Note:</strong> This is a web interface placeholder. Use the CLI tool for full capabilities:<br>
+        <code style="color: #00ff00;">./CyberSecToolKit.sh</code> → Admin Options
+    </div>
+
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Test Types</h3>
+    <ul style="line-height: 2;">
+        <li><strong>Network Stress:</strong> Bandwidth and latency testing</li>
+        <li><strong>CPU Load:</strong> Processor performance under stress</li>
+        <li><strong>Memory Pressure:</strong> RAM allocation testing</li>
+        <li><strong>Disk I/O:</strong> Storage performance analysis</li>
+        <li><strong>Concurrent Connections:</strong> Network socket testing</li>
+    </ul>
+
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Metrics Collected</h3>
+    <ul style="line-height: 2;">
+        <li>📊 CPU usage and temperature</li>
+        <li>💾 Memory consumption patterns</li>
+        <li>🌐 Network throughput and latency</li>
+        <li>💽 Disk I/O performance</li>
+        <li>⏱️ Response times and bottlenecks</li>
+    </ul>
+
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Safety Features</h3>
+    <ul style="line-height: 2;">
+        <li>✅ Automatic resource limits</li>
+        <li>✅ Emergency stop mechanisms</li>
+        <li>✅ Real-time monitoring</li>
+        <li>✅ Gradual ramp-up/ramp-down</li>
+        <li>✅ Post-test system validation</li>
+    </ul>
+
+    <p style="margin-top: 2rem;">
+        <a href="{{ url_for('dashboard') }}" class="btn">← Back to Dashboard</a>
+    </p>
+</div>
+{% endblock %}

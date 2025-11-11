@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Reconnaissance - CyberSecToolKit{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>🔍 Network Reconnaissance</h2>
+    <p style="margin: 1rem 0; color: #ffff00;">
+        ⚠️ Educational Use Only - Target whitelisting enforced
+    </p>
+
+    <div class="alert alert-warning" style="margin: 1.5rem 0;">
+        <strong>Note:</strong> This is a web interface placeholder. Use the CLI tool for full reconnaissance capabilities:<br>
+        <code style="color: #00ff00;">./CyberSecToolKit.sh</code> → Option 1: Reconnaissance Tests
+    </div>
+
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Whitelisted Targets</h3>
+    <ul style="line-height: 2;">
+        <li>192.168.56.101</li>
+        <li>192.168.56.102</li>
+        <li>10.0.0.100</li>
+        <li>localhost / 127.0.0.1</li>
+    </ul>
+
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Available Scan Types</h3>
+    <ul style="line-height: 2;">
+        <li><strong>Quick Scan:</strong> Fast network discovery</li>
+        <li><strong>Aggressive Scan:</strong> Detailed port and service detection</li>
+        <li><strong>Full Scan:</strong> Comprehensive analysis with OS detection</li>
+    </ul>
+
+    <p style="margin-top: 2rem;">
+        <a href="{{ url_for('dashboard') }}" class="btn">← Back to Dashboard</a>
+    </p>
+</div>
+{% endblock %}

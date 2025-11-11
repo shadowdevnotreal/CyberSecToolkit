@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Threat Simulations - CyberSecToolKit{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #ff0000;">⚔️ Threat Simulations (Admin Only)</h2>
+    <p style="margin: 1rem 0; color: #ff6666;">
+        🔴 ADMIN ACCESS REQUIRED - Offensive Security Tools
+    </p>
+
+    <div class="alert alert-error" style="margin: 1.5rem 0;">
+        <strong>WARNING:</strong> These tools are for authorized testing ONLY. Unauthorized use is illegal.<br>
+        Always ensure you have explicit permission before running any offensive security tests.
+    </div>
+
+    <div class="alert alert-warning" style="margin: 1.5rem 0;">
+        <strong>Note:</strong> This is a web interface placeholder. Use the CLI tool for simulations:<br>
+        <code style="color: #00ff00;">./CyberSecToolKit.sh</code> → Admin Options (7-12)
+    </div>
+
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Available Simulations</h3>
+    <ul style="line-height: 2;">
+        <li><strong>SQL Injection Tests:</strong> Test web application SQL security</li>
+        <li><strong>DDoS Simulation:</strong> Controlled stress testing</li>
+        <li><strong>Phishing Campaigns:</strong> Social engineering awareness training</li>
+        <li><strong>Malware Simulation:</strong> Controlled threat environment testing</li>
+    </ul>
+
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Safety Protocols</h3>
+    <ul style="line-height: 2;">
+        <li>✅ Target authorization verification required</li>
+        <li>✅ Whitelisted targets only</li>
+        <li>✅ Full audit logging enabled</li>
+        <li>✅ Automatic safety limits enforced</li>
+        <li>✅ Educational context required</li>
+    </ul>
+
+    <p style="margin-top: 2rem;">
+        <a href="{{ url_for('dashboard') }}" class="btn">← Back to Dashboard</a>
+    </p>
+</div>
+{% endblock %}
