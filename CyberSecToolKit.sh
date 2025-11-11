@@ -524,10 +524,54 @@ threat_classification() {
 }
 
 aggregate_data() {
-    log_message "Aggregating data for ML..."
-    echo -e "${CYAN}[*] Aggregating logs into dataset...${NC}"
-    python3 "$SCRIPTS_DIR/data_aggregator.py"
-    echo -e "${GREEN}[+] Data aggregation complete${NC}"
+    log_message "Data management menu accessed"
+
+    echo -e "${CYAN}"
+    echo "╔═══════════════════════════════════════════════════════════╗"
+    echo "║            📊  DATA MANAGEMENT MODULE  📊                ║"
+    echo "╚═══════════════════════════════════════════════════════════╝"
+    echo -e "${NC}"
+
+    echo ""
+    echo -e "${GREEN}Data Operations:${NC}"
+    echo -e "  ${GREEN}1.${NC} Aggregate Existing Logs"
+    echo -e "  ${GREEN}2.${NC} Generate Synthetic Training Data"
+    echo -e "  ${GREEN}3.${NC} Create Visualizations from Data"
+    echo -e "  ${GREEN}4.${NC} Run All (Aggregate + Generate + Visualize)"
+    echo ""
+    read -p "Select option [1-4]: " data_choice
+
+    case $data_choice in
+        1)
+            echo -e "${CYAN}[*] Aggregating logs into dataset...${NC}"
+            python3 "$SCRIPTS_DIR/data_aggregator.py"
+            echo -e "${GREEN}[+] Data aggregation complete${NC}"
+            ;;
+        2)
+            echo -e "${CYAN}[*] Generating synthetic training data...${NC}"
+            python3 "$SCRIPTS_DIR/generate_training_data.py"
+            ;;
+        3)
+            echo -e "${CYAN}[*] Creating visualizations...${NC}"
+            python3 "$SCRIPTS_DIR/generate_visualizations.py"
+            ;;
+        4)
+            echo -e "${CYAN}[*] Running complete data pipeline...${NC}"
+            echo -e "${CYAN}[1/3] Aggregating logs...${NC}"
+            python3 "$SCRIPTS_DIR/data_aggregator.py"
+            echo -e "${CYAN}[2/3] Generating training data...${NC}"
+            python3 "$SCRIPTS_DIR/generate_training_data.py"
+            echo -e "${CYAN}[3/3] Creating visualizations...${NC}"
+            python3 "$SCRIPTS_DIR/generate_visualizations.py"
+            echo -e "${GREEN}[+] Complete pipeline finished!${NC}"
+            ;;
+        *)
+            echo -e "${RED}[-] Invalid option${NC}"
+            return
+            ;;
+    esac
+
+    log_message "Data operation completed: option $data_choice"
 }
 
 launch_web_dashboard() {
@@ -660,7 +704,7 @@ main_menu() {
         echo -e "${GREEN} 5.${NC} 📊  Generate Reports & Analytics"
         echo -e "${YELLOW} 6.${NC} 🤖  Run Anomaly Detection (ML) ${RED}[ADMIN ONLY]${NC}"
         echo -e "${YELLOW} 7.${NC} 🧠  Run Threat Classification (ML) ${RED}[ADMIN ONLY]${NC}"
-        echo -e "${GREEN} 8.${NC} 📈  Aggregate Data for Insights"
+        echo -e "${GREEN} 8.${NC} 📈  Data Management & Visualization"
         echo -e "${BLUE} 9.${NC} 🌐  Launch Web Dashboard"
         echo -e "${GREEN}10.${NC} 📋  View Centralized Logs"
         echo -e "${BLUE}11.${NC} ⚙️   System Configuration"
