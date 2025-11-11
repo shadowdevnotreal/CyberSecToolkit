@@ -541,7 +541,45 @@ launch_web_dashboard() {
 
     echo -e "${GREEN}[+] Starting Flask server on port $WEB_PORT...${NC}"
     echo -e "${CYAN}[*] Access at: http://localhost:$WEB_PORT${NC}"
-    python3 web/gui_server.py
+
+    # Start Flask server in background
+    python3 web/gui_server.py &
+    FLASK_PID=$!
+
+    echo -e "${CYAN}[*] Waiting for server to start...${NC}"
+    sleep 3
+
+    # Auto-open browser based on platform
+    WEB_URL="http://localhost:$WEB_PORT"
+
+    if grep -qi microsoft /proc/version 2>/dev/null; then
+        # WSL - use Windows browser
+        echo -e "${GREEN}[+] Opening browser (WSL detected)...${NC}"
+        cmd.exe /c start "$WEB_URL" 2>/dev/null || \
+        powershell.exe -Command "Start-Process '$WEB_URL'" 2>/dev/null || \
+        echo -e "${YELLOW}[!] Could not auto-open browser. Please open manually: $WEB_URL${NC}"
+    elif [[ "$OSTYPE" == "darwin"* ]]; then
+        # macOS
+        echo -e "${GREEN}[+] Opening browser (macOS)...${NC}"
+        open "$WEB_URL" 2>/dev/null || \
+        echo -e "${YELLOW}[!] Could not auto-open browser. Please open manually: $WEB_URL${NC}"
+    elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+        # Linux
+        echo -e "${GREEN}[+] Opening browser (Linux)...${NC}"
+        xdg-open "$WEB_URL" 2>/dev/null || \
+        sensible-browser "$WEB_URL" 2>/dev/null || \
+        echo -e "${YELLOW}[!] Could not auto-open browser. Please open manually: $WEB_URL${NC}"
+    else
+        echo -e "${YELLOW}[!] Platform not detected. Please open manually: $WEB_URL${NC}"
+    fi
+
+    echo ""
+    echo -e "${GREEN}[+] Web dashboard is running!${NC}"
+    echo -e "${CYAN}[*] Press Ctrl+C to stop the server${NC}"
+    echo ""
+
+    # Wait for Flask process
+    wait $FLASK_PID
 }
 
 view_logs() {
