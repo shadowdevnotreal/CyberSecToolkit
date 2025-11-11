@@ -242,54 +242,33 @@ authenticate_user() {
     cat << "EOF"
     ╔═══════════════════════════════════════════════════════════╗
     ║                                                           ║
-    ║              🔐  AUTHENTICATION REQUIRED  🔐              ║
+    ║              🔐  ADMIN AUTHENTICATION  🔐                 ║
     ║                                                           ║
     ╚═══════════════════════════════════════════════════════════╝
 EOF
     echo -e "${NC}"
 
-    echo -e "${YELLOW}Available Credentials:${NC}"
-    echo -e "${DIM}  Admin:   admin/admin_password${NC}"
-    echo -e "${DIM}  Student: student/student_password${NC}"
+    echo -e "${YELLOW}Admin Login${NC}"
+    echo -e "${DIM}  Username: admin${NC}"
+    echo -e "${DIM}  Password: admin_password${NC}"
+    echo -e "${DIM}  (Change credentials in config.yaml)${NC}"
     echo ""
 
     read -p "$(echo -e ${CYAN}Username:${NC} )" username
     read -s -p "$(echo -e ${CYAN}Password:${NC} )" password
     echo ""
 
-    case $username in
-        "admin")
-            if [[ "$password" == "admin_password" ]]; then
-                USER_ROLE="admin"
-                CURRENT_USER="admin"
-                echo -e "${GREEN}[+] Admin access granted${NC}"
-                log_message "Admin login successful: $CURRENT_USER"
-                sleep 1
-            else
-                echo -e "${RED}[-] Authentication failed${NC}"
-                log_message "Failed login attempt for admin"
-                exit 1
-            fi
-            ;;
-        student*)
-            if [[ "$password" == "student_password" ]]; then
-                USER_ROLE="student"
-                CURRENT_USER="$username"
-                echo -e "${GREEN}[+] Student access granted${NC}"
-                log_message "Student login successful: $CURRENT_USER"
-                sleep 1
-            else
-                echo -e "${RED}[-] Authentication failed${NC}"
-                log_message "Failed login attempt for $username"
-                exit 1
-            fi
-            ;;
-        *)
-            echo -e "${RED}[-] Unknown user${NC}"
-            log_message "Unknown user attempt: $username"
-            exit 1
-            ;;
-    esac
+    if [[ "$username" == "admin" && "$password" == "admin_password" ]]; then
+        USER_ROLE="admin"
+        CURRENT_USER="admin"
+        echo -e "${GREEN}[+] Admin access granted${NC}"
+        log_message "Admin login successful: $CURRENT_USER"
+        sleep 1
+    else
+        echo -e "${RED}[-] Authentication failed${NC}"
+        log_message "Failed login attempt for $username"
+        exit 1
+    fi
 }
 
 # ============================================================================
@@ -414,14 +393,7 @@ run_vulnerability_scans() {
 
     case $scan_choice in
         1) scan_type='basic' ;;
-        2)
-            if [[ "$USER_ROLE" == "admin" ]]; then
-                scan_type='aggressive'
-            else
-                echo -e "${RED}[-] Aggressive scans require admin privileges${NC}"
-                return
-            fi
-            ;;
+        2) scan_type='aggressive' ;;
         *) echo -e "${RED}[-] Invalid choice${NC}"; return ;;
     esac
 
@@ -433,16 +405,10 @@ run_vulnerability_scans() {
 }
 
 simulate_threats() {
-    if [[ "$USER_ROLE" != "admin" ]]; then
-        echo -e "${RED}[-] Threat simulation requires admin privileges${NC}"
-        log_message "Unauthorized threat simulation attempt by $CURRENT_USER"
-        return
-    fi
-
     echo -e "${YELLOW}"
     echo "╔═══════════════════════════════════════════════════════════╗"
     echo "║         ⚠️   THREAT SIMULATION MODULE  ⚠️                 ║"
-    echo "║            (ADMIN ACCESS REQUIRED)                        ║"
+    echo "║        (Authorized Testing Only - Educational)            ║"
     echo "╚═══════════════════════════════════════════════════════════╝"
     echo -e "${NC}"
 
@@ -467,10 +433,6 @@ simulate_threats() {
 }
 
 run_stress_tests() {
-    if [[ "$USER_ROLE" != "admin" ]]; then
-        echo -e "${RED}[-] Stress testing requires admin privileges${NC}"
-        return
-    fi
 
     log_message "Starting adaptive stress test..."
     echo -e "${CYAN}[*] Running adaptive stress test...${NC}"
@@ -500,10 +462,6 @@ generate_reports() {
 }
 
 anomaly_detection() {
-    if [[ "$USER_ROLE" != "admin" ]]; then
-        echo -e "${RED}[-] ML features require admin privileges${NC}"
-        return
-    fi
 
     log_message "Running anomaly detection..."
     echo -e "${CYAN}[*] Running ML-based anomaly detection...${NC}"
@@ -512,10 +470,6 @@ anomaly_detection() {
 }
 
 threat_classification() {
-    if [[ "$USER_ROLE" != "admin" ]]; then
-        echo -e "${RED}[-] ML features require admin privileges${NC}"
-        return
-    fi
 
     log_message "Running threat classification..."
     echo -e "${CYAN}[*] Running ML-based threat classification...${NC}"
@@ -699,21 +653,22 @@ main_menu() {
 
         echo -e "${GREEN} 1.${NC} 🔍  Run Reconnaissance Tests"
         echo -e "${GREEN} 2.${NC} 🔒  Run Vulnerability Scans"
-        echo -e "${YELLOW} 3.${NC} 🎯  Simulate Threats ${RED}[ADMIN ONLY]${NC}"
-        echo -e "${YELLOW} 4.${NC} 💪  Run Stress Tests ${RED}[ADMIN ONLY]${NC}"
+        echo -e "${YELLOW} 3.${NC} 🎯  Simulate Threats"
+        echo -e "${YELLOW} 4.${NC} 💪  Run Stress Tests"
         echo -e "${GREEN} 5.${NC} 📊  Generate Reports & Analytics"
-        echo -e "${YELLOW} 6.${NC} 🤖  Run Anomaly Detection (ML) ${RED}[ADMIN ONLY]${NC}"
-        echo -e "${YELLOW} 7.${NC} 🧠  Run Threat Classification (ML) ${RED}[ADMIN ONLY]${NC}"
+        echo -e "${CYAN} 6.${NC} 🤖  Run Anomaly Detection (ML)"
+        echo -e "${CYAN} 7.${NC} 🧠  Run Threat Classification (ML)"
         echo -e "${GREEN} 8.${NC} 📈  Data Management & Visualization"
-        echo -e "${BLUE} 9.${NC} 🌐  Launch Web Dashboard"
-        echo -e "${GREEN}10.${NC} 📋  View Centralized Logs"
-        echo -e "${BLUE}11.${NC} ⚙️   System Configuration"
-        echo -e "${BLUE}12.${NC} 🛠️   Install/Update Dependencies"
-        echo -e "${RED}13.${NC} ❌  Exit"
+        echo -e "${MAGENTA} 9.${NC} 🧠  AI-Powered Analysis (Groq)"
+        echo -e "${BLUE}10.${NC} 🌐  Launch Web Dashboard"
+        echo -e "${GREEN}11.${NC} 📋  View Centralized Logs"
+        echo -e "${BLUE}12.${NC} ⚙️   System Configuration"
+        echo -e "${BLUE}13.${NC} 🛠️   Install/Update Dependencies"
+        echo -e "${RED}14.${NC} ❌  Exit"
 
         echo ""
         echo -e "${CYAN}╔$(printf '═%.0s' $(seq 1 $box_width))╗${NC}"
-        read -p "$(echo -e ${BOLD}Choose option [1-13]:${NC} )" choice
+        read -p "$(echo -e ${BOLD}Choose option [1-14]:${NC} )" choice
         echo ""
 
         case $choice in
@@ -725,18 +680,22 @@ main_menu() {
             6) anomaly_detection ;;
             7) threat_classification ;;
             8) aggregate_data ;;
-            9) launch_web_dashboard ;;
-            10) view_logs ;;
-            11) system_configuration ;;
-            12) install_dependencies ;;
-            13)
+            9)
+                echo -e "${MAGENTA}[*] Running AI-powered analysis...${NC}"
+                python3 "$SCRIPTS_DIR/groq_analysis.py"
+                ;;
+            10) launch_web_dashboard ;;
+            11) view_logs ;;
+            12) system_configuration ;;
+            13) install_dependencies ;;
+            14)
                 echo -e "${CYAN}[*] Shutting down toolkit...${NC}"
                 log_message "User logout: $CURRENT_USER"
                 echo -e "${GREEN}[+] Goodbye!${NC}"
                 exit 0
                 ;;
             *)
-                echo -e "${RED}[-] Invalid option. Please choose 1-13.${NC}"
+                echo -e "${RED}[-] Invalid option. Please choose 1-14.${NC}"
                 sleep 2
                 ;;
         esac

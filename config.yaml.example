@@ -1,0 +1,115 @@
+# CyberSecToolKit Configuration File
+# Copy this file to config.yaml and add your API keys
+# WARNING: Never commit config.yaml with real API keys!
+
+# =============================================================================
+# API Keys and Credentials
+# =============================================================================
+
+# Groq API - For AI-powered security analysis
+# Get your API key from: https://console.groq.com/
+groq:
+  api_key: "your_groq_api_key_here"
+  model: "mixtral-8x7b-32768"  # or "llama2-70b-4096"
+  enabled: false
+
+# VirusTotal API - For malware and threat intelligence
+# Get your API key from: https://www.virustotal.com/gui/my-apikey
+virustotal:
+  api_key: "your_virustotal_api_key_here"
+  enabled: false
+
+# AbuseIPDB API - For IP reputation checking
+# Get your API key from: https://www.abuseipdb.com/account/api
+abuseipdb:
+  api_key: "your_abuseipdb_api_key_here"
+  enabled: false
+
+# Shodan API (Optional) - For internet-wide scanning
+# Get your API key from: https://account.shodan.io/
+shodan:
+  api_key: "your_shodan_api_key_here"
+  enabled: false
+
+# =============================================================================
+# Application Settings
+# =============================================================================
+
+# Web Dashboard Configuration
+web:
+  host: "0.0.0.0"
+  port: 5000
+  secret_key: "change_this_to_a_random_secret_key"
+  debug: false
+
+# Authentication
+auth:
+  # Admin credentials (change these!)
+  admin:
+    username: "admin"
+    password: "admin_password"  # CHANGE THIS!
+
+  # Session timeout in minutes
+  session_timeout: 60
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_dir: "./logs"
+  max_log_size_mb: 100
+  backup_count: 5
+
+# Machine Learning Settings
+ml:
+  training_data_dir: "./logs/training_data"
+  models_dir: "./models"
+  auto_train: false
+  min_samples_for_training: 100
+
+# Security Settings
+security:
+  # Whitelisted targets for scanning
+  allowed_targets:
+    - "192.168.56.101"
+    - "192.168.56.102"
+    - "10.0.0.100"
+    - "localhost"
+    - "127.0.0.1"
+
+  # Rate limiting (requests per minute)
+  rate_limit: 60
+
+  # Enable/disable admin-only features
+  require_admin_for_offensive_tools: true
+
+# Report Generation
+reports:
+  output_dir: "./logs/reports"
+  include_charts: true
+  auto_generate: false
+  retention_days: 30
+
+# Notification Settings (Optional)
+notifications:
+  enabled: false
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    from_address: "alerts@cybersectoolkit.local"
+    to_address: "admin@cybersectoolkit.local"
+    username: ""
+    password: ""
+
+  # Slack webhook (Optional)
+  slack:
+    webhook_url: ""
+    enabled: false
+
+# =============================================================================
+# Feature Flags
+# =============================================================================
+features:
+  enable_ml_analysis: true
+  enable_threat_intelligence: true
+  enable_automated_response: false
+  enable_cloud_deployment: false
