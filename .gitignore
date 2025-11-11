@@ -1,2 +1,29 @@
 __pycache__/
 *.pyc
+
+# Configuration files with API keys
+config.yaml
+
+# Log files and generated data
+logs/
+*.log
+
+# ML models
+models/
+*.pkl
+*.joblib
+
+# Environment files
+.env
+.env.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

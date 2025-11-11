@@ -21,16 +21,13 @@ login_manager.init_app(app)
 login_manager.login_view = 'login'
 
 class User(UserMixin):
-    def __init__(self, id, role='student'):
+    def __init__(self, id, role='admin'):
         self.id = id
         self.role = role
 
-# Enhanced user storage with roles matching bash script
+# Admin-only authentication (all users are vetted)
 users = {
-    'admin': {'password': 'admin_password', 'role': 'admin'},
-    'student': {'password': 'student_password', 'role': 'student'},
-    'student1': {'password': 'student_password', 'role': 'student'},
-    'student2': {'password': 'student_password', 'role': 'student'}
+    'admin': {'password': 'admin_password', 'role': 'admin'}
 }
 
 @login_manager.user_loader
@@ -134,25 +131,15 @@ def reconnaissance():
 def vulnerability_scan():
     return render_template('vulnerability_scan.html', role=current_user.role)
 
-# Admin-only routes
+# Feature routes
 @app.route('/threat_simulations')
 @login_required
 def threat_simulations():
-    if current_user.role != 'admin':
-        log_security_event(current_user.id, 'unauthorized_access_attempt', '/threat_simulations')
-        return render_template('error.html',
-                             message="Access Denied: Admin privileges required",
-                             role=current_user.role), 403
     return render_template('threat_simulations.html', role=current_user.role)
 
 @app.route('/stress_tests')
 @login_required
 def stress_tests():
-    if current_user.role != 'admin':
-        log_security_event(current_user.id, 'unauthorized_access_attempt', '/stress_tests')
-        return render_template('error.html',
-                             message="Access Denied: Admin privileges required",
-                             role=current_user.role), 403
     return render_template('stress_tests.html', role=current_user.role)
 
 # API endpoints for real-time metrics

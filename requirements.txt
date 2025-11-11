@@ -26,6 +26,9 @@ plotly>=5.15.0
 jsonschema>=4.17.0
 PyYAML>=6.0
 
+# AI/ML APIs
+groq>=0.4.0  # Groq API for AI-powered analysis
+
 # Security and Authentication
 bcrypt>=4.0.0
 cryptography>=41.0.0
