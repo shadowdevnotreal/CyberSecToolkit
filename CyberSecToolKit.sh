@@ -368,11 +368,29 @@ run_reconnaissance_tests() {
     echo "╚═══════════════════════════════════════════════════════════╝"
     echo -e "${NC}"
 
+    echo ""
+    echo -e "${GREEN}Choose test type:${NC}"
+    echo -e "  ${GREEN}1.${NC} Quick Connectivity Test"
+    echo -e "  ${GREEN}2.${NC} Full Network Reconnaissance (nmap)"
+    echo ""
+    read -p "Select option [1-2]: " recon_type
+
     read -p "Enter target IP for reconnaissance: " target_ip
 
-    echo -e "${CYAN}[*] Running reconnaissance on $target_ip...${NC}"
-    python3 toolkit -m cli check --target "$target_ip"
-    python3 toolkit -m cli recon --target "$target_ip"
+    case $recon_type in
+        1)
+            echo -e "${CYAN}[*] Running connectivity test on $target_ip...${NC}"
+            python3 "$SCRIPTS_DIR/connectivity_test.py" "$target_ip"
+            ;;
+        2)
+            echo -e "${CYAN}[*] Running full reconnaissance on $target_ip...${NC}"
+            python3 "$SCRIPTS_DIR/reconnaissance_tests.py" "$target_ip"
+            ;;
+        *)
+            echo -e "${RED}[-] Invalid option${NC}"
+            return
+            ;;
+    esac
 
     echo -e "${GREEN}[+] Reconnaissance completed${NC}"
     log_message "Reconnaissance completed on $target_ip"
@@ -469,11 +487,16 @@ generate_reports() {
     echo "╚═══════════════════════════════════════════════════════════╝"
     echo -e "${NC}"
 
-    echo -e "${CYAN}[*] Aggregating data...${NC}"
-    python3 -m toolkit report
+    echo -e "${CYAN}[*] Aggregating logs and generating HTML report...${NC}"
+    python3 "$SCRIPTS_DIR/generate_reports.py"
 
-    echo -e "${GREEN}[+] Reports generated in $REPORTS_DIR${NC}"
-    log_message "Reports generated successfully"
+    if [ $? -eq 0 ]; then
+        echo -e "${GREEN}[+] Reports generated in $REPORTS_DIR${NC}"
+        log_message "Reports generated successfully"
+    else
+        echo -e "${RED}[-] Report generation failed${NC}"
+        log_message "Report generation failed"
+    fi
 }
 
 anomaly_detection() {
