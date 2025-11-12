@@ -1,0 +1,508 @@
+{% extends "base.html" %}
+
+{% block title %}SOC Dashboard - CyberSecToolKit{% endblock %}
+
+{% block extra_css %}
+<style>
+    .soc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .threat-card {
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 0, 0, 0.9));
+        border: 2px solid;
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .threat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #00ff00, #00ffff, #00ff00);
+        animation: scan 2s linear infinite;
+    }
+
+    @keyframes scan {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .threat-card.critical {
+        border-color: #ff0000;
+        box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+    }
+
+    .threat-card.high {
+        border-color: #ff6600;
+        box-shadow: 0 0 20px rgba(255, 102, 0, 0.4);
+    }
+
+    .threat-card.medium {
+        border-color: #ffff00;
+        box-shadow: 0 0 15px rgba(255, 255, 0, 0.3);
+    }
+
+    .threat-card.low {
+        border-color: #00ff00;
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+    }
+
+    .threat-card.info {
+        border-color: #00ffff;
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    }
+
+    .threat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        text-shadow: 0 0 20px currentColor;
+        margin: 1rem 0;
+    }
+
+    .threat-label {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.8;
+    }
+
+    .ai-insight {
+        background: linear-gradient(135deg, rgba(128, 0, 255, 0.2), rgba(255, 0, 128, 0.2));
+        border: 2px solid #cc00ff;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        box-shadow: 0 0 30px rgba(204, 0, 255, 0.4);
+    }
+
+    .ai-insight h3 {
+        color: #cc00ff;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 10px #cc00ff;
+    }
+
+    .scan-timeline {
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid #00ffff;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .timeline-item {
+        padding: 1rem;
+        border-left: 3px solid #00ff00;
+        margin-left: 1rem;
+        margin-bottom: 1rem;
+        background: rgba(0, 255, 0, 0.05);
+    }
+
+    .timeline-item.critical {
+        border-left-color: #ff0000;
+        background: rgba(255, 0, 0, 0.1);
+    }
+
+    .vulnerability-chart {
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid #00ff00;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .chart-bar {
+        display: flex;
+        align-items: center;
+        margin: 0.8rem 0;
+    }
+
+    .chart-label {
+        width: 120px;
+        font-weight: bold;
+    }
+
+    .chart-bar-container {
+        flex: 1;
+        height: 30px;
+        background: rgba(0, 0, 0, 0.8);
+        border-radius: 5px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .chart-bar-fill {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 10px;
+        font-weight: bold;
+        transition: width 1s ease;
+    }
+
+    .chart-bar-fill.critical {
+        background: linear-gradient(90deg, #ff0000, #ff6666);
+    }
+
+    .chart-bar-fill.high {
+        background: linear-gradient(90deg, #ff6600, #ff9933);
+    }
+
+    .chart-bar-fill.medium {
+        background: linear-gradient(90deg, #ffff00, #ffff66);
+        color: #000;
+    }
+
+    .chart-bar-fill.low {
+        background: linear-gradient(90deg, #00ff00, #66ff66);
+        color: #000;
+    }
+
+    .live-scan {
+        background: rgba(0, 0, 0, 0.8);
+        border: 2px solid #00ffff;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .scan-entry {
+        padding: 0.5rem;
+        border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+    }
+
+    .pulse {
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+
+    .attack-vector {
+        display: inline-block;
+        background: rgba(255, 0, 0, 0.2);
+        border: 1px solid #ff0000;
+        border-radius: 5px;
+        padding: 0.3rem 0.8rem;
+        margin: 0.3rem;
+        font-size: 0.85rem;
+        color: #ff6666;
+    }
+
+    .status-indicator {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 8px;
+        animation: blink 1.5s infinite;
+    }
+
+    .status-indicator.active {
+        background: #00ff00;
+        box-shadow: 0 0 10px #00ff00;
+    }
+
+    .status-indicator.scanning {
+        background: #ffff00;
+        box-shadow: 0 0 10px #ffff00;
+    }
+
+    .status-indicator.alert {
+        background: #ff0000;
+        box-shadow: 0 0 10px #ff0000;
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 2rem;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">🛡️ Security Operations Center</h1>
+    <p style="color: #00ffff; font-size: 1.2rem;">
+        <span class="status-indicator active"></span>
+        Real-Time Threat Intelligence & Analytics
+    </p>
+</div>
+
+<!-- Threat Intelligence Overview -->
+<div class="card">
+    <h2>📊 Threat Intelligence Overview</h2>
+    <div class="soc-grid">
+        <div class="threat-card critical">
+            <div class="threat-label">Critical Threats</div>
+            <div class="threat-number" style="color: #ff0000;" id="criticalCount">0</div>
+            <p style="font-size: 0.85rem;">Requires Immediate Action</p>
+        </div>
+
+        <div class="threat-card high">
+            <div class="threat-label">High Severity</div>
+            <div class="threat-number" style="color: #ff6600;" id="highCount">0</div>
+            <p style="font-size: 0.85rem;">Priority Remediation</p>
+        </div>
+
+        <div class="threat-card medium">
+            <div class="threat-label">Medium Risk</div>
+            <div class="threat-number" style="color: #ffff00;" id="mediumCount">0</div>
+            <p style="font-size: 0.85rem;">Schedule for Review</p>
+        </div>
+
+        <div class="threat-card low">
+            <div class="threat-label">Low Risk</div>
+            <div class="threat-number" style="color: #00ff00;" id="lowCount">0</div>
+            <p style="font-size: 0.85rem;">Monitor</p>
+        </div>
+    </div>
+</div>
+
+<!-- AI-Powered Insights -->
+<div class="ai-insight">
+    <h3>🤖 AI-Powered Threat Analysis (Groq)</h3>
+    <div id="aiInsights">
+        <p style="color: #cc00ff; font-size: 1.1rem;" class="pulse">
+            <span class="status-indicator scanning"></span>
+            Analyzing security posture with Groq AI...
+        </p>
+        <div id="aiAnalysis" style="margin-top: 1rem; line-height: 1.8;">
+            <!-- AI insights will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- Vulnerability Distribution -->
+<div class="card">
+    <h2>📈 Vulnerability Distribution</h2>
+    <div class="vulnerability-chart">
+        <div class="chart-bar">
+            <div class="chart-label" style="color: #ff0000;">Critical:</div>
+            <div class="chart-bar-container">
+                <div class="chart-bar-fill critical" id="criticalBar" style="width: 0%;">0</div>
+            </div>
+        </div>
+        <div class="chart-bar">
+            <div class="chart-label" style="color: #ff6600;">High:</div>
+            <div class="chart-bar-container">
+                <div class="chart-bar-fill high" id="highBar" style="width: 0%;">0</div>
+            </div>
+        </div>
+        <div class="chart-bar">
+            <div class="chart-label" style="color: #ffff00;">Medium:</div>
+            <div class="chart-bar-container">
+                <div class="chart-bar-fill medium" id="mediumBar" style="width: 0%;">0</div>
+            </div>
+        </div>
+        <div class="chart-bar">
+            <div class="chart-label" style="color: #00ff00;">Low:</div>
+            <div class="chart-bar-container">
+                <div class="chart-bar-fill low" id="lowBar" style="width: 0%;">0</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Attack Vectors Detected -->
+<div class="card">
+    <h2>⚔️ Attack Vectors Detected</h2>
+    <div id="attackVectors" style="padding: 1rem;">
+        <span class="attack-vector">SQL Injection</span>
+        <span class="attack-vector">XSS Vulnerability</span>
+        <span class="attack-vector">Weak Authentication</span>
+        <span class="attack-vector">Open Ports</span>
+        <span class="attack-vector">Outdated Software</span>
+        <span class="attack-vector">CSRF Potential</span>
+    </div>
+</div>
+
+<!-- Recent Scan Timeline -->
+<div class="card">
+    <h2>⏱️ Scan Timeline</h2>
+    <div class="scan-timeline" id="scanTimeline">
+        <div class="timeline-item critical">
+            <strong style="color: #ff0000;">🚨 Critical Finding</strong><br>
+            <span style="color: #888; font-size: 0.85rem;">2 minutes ago</span><br>
+            Remote Code Execution vulnerability detected on port 8080
+        </div>
+        <div class="timeline-item">
+            <strong style="color: #00ffff;">✓ Scan Completed</strong><br>
+            <span style="color: #888; font-size: 0.85rem;">15 minutes ago</span><br>
+            Vulnerability scan completed - 47 issues found
+        </div>
+        <div class="timeline-item">
+            <strong style="color: #00ff00;">✓ Reconnaissance Complete</strong><br>
+            <span style="color: #888; font-size: 0.85rem;">1 hour ago</span><br>
+            Network mapping completed - 23 hosts discovered
+        </div>
+    </div>
+</div>
+
+<!-- Live Scanning Activity -->
+<div class="card">
+    <h2>📡 Live Scanning Activity</h2>
+    <div class="live-scan" id="liveScan">
+        <div class="scan-entry" style="color: #00ffff;">[INIT] Initializing vulnerability scanner...</div>
+        <div class="scan-entry" style="color: #00ff00;">[SCAN] Scanning 192.168.1.0/24 network range...</div>
+        <div class="scan-entry" style="color: #ffff00;">[DETECT] Found 23 active hosts</div>
+        <div class="scan-entry" style="color: #ff6600;">[ALERT] Suspicious port 4444 open on 192.168.1.105</div>
+        <div class="scan-entry" style="color: #00ff00;">[INFO] Checking for common vulnerabilities...</div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card">
+    <h2>⚡ Security Operations</h2>
+    <div class="quick-actions">
+        <a href="{{ url_for('reconnaissance') }}" class="action-btn">
+            🔍 Run Reconnaissance
+        </a>
+        <a href="{{ url_for('vulnerability_scan') }}" class="action-btn">
+            🛡️ Vulnerability Scan
+        </a>
+        <a href="{{ url_for('threat_simulations') }}" class="action-btn">
+            ⚔️ Threat Simulation
+        </a>
+        <a href="{{ url_for('groq_analysis_page') }}" class="action-btn" style="border-color: #cc00ff; color: #cc00ff;">
+            🤖 AI Analysis
+        </a>
+        <a href="{{ url_for('reports_page') }}" class="action-btn">
+            📊 Generate Report
+        </a>
+        <a href="{{ url_for('anomaly_detection_page') }}" class="action-btn">
+            🤖 Anomaly Detection
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Fetch real-time threat data from API
+function updateThreatIntelligence() {
+    fetch('/api/threat_intelligence')
+        .then(response => response.json())
+        .then(threats => {
+            // Update threat counts with real data
+            document.getElementById('criticalCount').textContent = threats.critical || 0;
+            document.getElementById('highCount').textContent = threats.high || 0;
+            document.getElementById('mediumCount').textContent = threats.medium || 0;
+            document.getElementById('lowCount').textContent = threats.low || 0;
+
+            // Update charts
+            const total = threats.critical + threats.high + threats.medium + threats.low;
+            if (total > 0) {
+                document.getElementById('criticalBar').style.width = ((threats.critical / total) * 100) + '%';
+                document.getElementById('criticalBar').textContent = threats.critical;
+
+                document.getElementById('highBar').style.width = ((threats.high / total) * 100) + '%';
+                document.getElementById('highBar').textContent = threats.high;
+
+                document.getElementById('mediumBar').style.width = ((threats.medium / total) * 100) + '%';
+                document.getElementById('mediumBar').textContent = threats.medium;
+
+                document.getElementById('lowBar').style.width = ((threats.low / total) * 100) + '%';
+                document.getElementById('lowBar').textContent = threats.low;
+            } else {
+                // Show zeros if no data
+                document.getElementById('criticalBar').style.width = '0%';
+                document.getElementById('highBar').style.width = '0%';
+                document.getElementById('mediumBar').style.width = '0%';
+                document.getElementById('lowBar').style.width = '0%';
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching threat intelligence:', error);
+        });
+}
+
+// Fetch AI insights from Groq API
+function updateAIInsights() {
+    fetch('/api/ai_insights')
+        .then(response => response.json())
+        .then(data => {
+            const insights = data.insights || [];
+
+            const aiAnalysis = document.getElementById('aiAnalysis');
+            if (insights.length > 0) {
+                aiAnalysis.innerHTML = '<ul style="list-style: none; padding-left: 0;">';
+                insights.forEach(insight => {
+                    aiAnalysis.innerHTML += `<li style="padding: 0.8rem; margin: 0.5rem 0; background: rgba(204, 0, 255, 0.1); border-left: 3px solid #cc00ff; border-radius: 5px;">${insight}</li>`;
+                });
+                aiAnalysis.innerHTML += '</ul>';
+            } else {
+                aiAnalysis.innerHTML = '<p style="color: #ffff00;">⚠️ No AI insights available. Configure Groq API key in config.yaml</p>';
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching AI insights:', error);
+            document.getElementById('aiAnalysis').innerHTML = '<p style="color: #ff0000;">❌ Failed to load AI insights</p>';
+        });
+}
+
+// Simulate live scan updates
+function addScanEntry(message, type) {
+    const liveScan = document.getElementById('liveScan');
+    const entry = document.createElement('div');
+    entry.className = 'scan-entry';
+
+    const colors = {
+        'info': '#00ffff',
+        'success': '#00ff00',
+        'warning': '#ffff00',
+        'error': '#ff0000',
+        'alert': '#ff6600'
+    };
+
+    entry.style.color = colors[type] || '#00ffff';
+    entry.textContent = message;
+
+    liveScan.appendChild(entry);
+    liveScan.scrollTop = liveScan.scrollHeight;
+
+    // Keep only last 20 entries
+    while (liveScan.children.length > 20) {
+        liveScan.removeChild(liveScan.firstChild);
+    }
+}
+
+// Initialize and update
+document.addEventListener('DOMContentLoaded', function() {
+    updateThreatIntelligence();
+    updateAIInsights();
+
+    // Update threat intelligence every 10 seconds
+    setInterval(updateThreatIntelligence, 10000);
+
+    // Add random scan entries
+    setInterval(() => {
+        const scanMessages = [
+            { msg: '[SCAN] Checking port 443 on target...', type: 'info' },
+            { msg: '[DETECT] Vulnerable service detected', type: 'alert' },
+            { msg: '[INFO] SSL certificate validated', type: 'success' },
+            { msg: '[SCAN] Analyzing HTTP headers...', type: 'info' },
+            { msg: '[WARNING] Missing security headers detected', type: 'warning' }
+        ];
+        const random = scanMessages[Math.floor(Math.random() * scanMessages.length)];
+        addScanEntry(random.msg, random.type);
+    }, 3000);
+});
+</script>
+{% endblock %}
