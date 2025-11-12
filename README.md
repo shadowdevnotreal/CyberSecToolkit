@@ -1,32 +1,17 @@
 <div align="center">
 
-![CyberSecToolKit Logo](https://github.com/shadowdevnotreal/CyberSecToolkit/blob/main/cybermentor-platform-logo.png)
-
 # 🛡️ CyberSecToolKit
 
-### ✨ Student-Safe Educational Blue Team Training Platform - Empowering the Next Generation of Cybersecurity Professionals
+### Professional Offensive Security Platform for Advanced Practitioners
 
 [![Version](https://img.shields.io/badge/version-2.0-blue.svg)](https://github.com/shadowdevnotreal/CyberSecToolKit)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Made with Love](https://img.shields.io/badge/made%20with-❤️-red.svg)](https://github.com/shadowdevnotreal/CyberSecToolKit)
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://shadowdevnotreal.github.io/CyberSecToolKit)
 [![Python](https://img.shields.io/badge/python-3.9+-yellow.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
-[![NIST CSF](https://img.shields.io/badge/NIST-CSF%20Mapped-purple.svg)](https://www.nist.gov/cyberframework)
-[![Educational](https://img.shields.io/badge/educational-safe-lightgreen.svg)](https://github.com/shadowdevnotreal/CyberSecToolKit)
-[![Accessibility](https://img.shields.io/badge/a11y-WCAG%20AA-purple.svg)](https://www.w3.org/WAI/WCAG21/quickref/)
 
-[![GitHub Stars](https://img.shields.io/github/stars/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/network)
-[![GitHub Watchers](https://img.shields.io/github/watchers/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/watchers)
+**🚀 Red Team | Blue Team | Purple Team - We Don't Discriminate! 🚀**
 
-**🚀 [Live Demo](https://shadowdevnotreal.github.io/CyberSecToolKit) | 📚 [Documentation](https://github.com/shadowdevnotreal/CyberSecToolKit/wiki) | 🎓 [Student Guide](https://github.com/shadowdevnotreal/CyberSecToolKit/blob/main/docs/student-handbook.md) | 💬 [Community](https://github.com/shadowdevnotreal/CyberSecToolKit/discussions)**
-
-*A comprehensive, student-safe toolkit for teaching core blue-team cybersecurity skills through hands-on exercises without exposing dangerous offensive capabilities. Built for educational environments with instructor oversight.*
-
-[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/shadowdevnotreal/CyberSecToolKit)
-[![Run in Gitpod](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/shadowdevnotreal/CyberSecToolKit)
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/shadowdevnotreal/CyberSecToolKit)
+*A comprehensive penetration testing and security operations platform for security professionals and researchers. Fire up your own cyber range and conduct real offensive security operations on authorized infrastructure.*
 
 </div>
 
@@ -34,766 +19,380 @@
 
 ## 🎯 **What is CyberSecToolKit?**
 
-CyberSecToolKit is a revolutionary educational platform that transforms cybersecurity learning from theoretical study into practical, hands-on experience. Built with Python, Docker, and modern web technologies, it provides safe, controlled environments for students to learn blue-team defensive skills without risk of harmful activities.
+CyberSecToolKit is a **professional-grade cyber range platform** designed for security practitioners, penetration testers, red teamers, and security researchers. It provides real offensive and defensive security tools with a modern web-based SOC interface for conducting authorized security assessments on your own infrastructure.
 
-### 🌟 **Key Highlights**
+### 🔥 **Core Capabilities**
 
 ```
-🛡️ Blue Team Focus        📊 Real-time Monitoring   🎓 Educational Safety
-🎨 Modern Web UI          🌙 Role-Based Access      📱 Mobile-Responsive
-🔒 Privacy-Focused        ✨ NIST CSF Mapped        📈 Progress Tracking
-♿ WCAG AA Compliant     🎮 Gamified Learning      📄 Comprehensive Reports
+⚔️  Offensive Tools        🛡️  Defensive Analysis    🤖 AI Integration
+🔍 Real-Time Scanning      📊 Threat Intelligence    ☁️  Cloud Deployment
+🌐 Network Reconnaissance  📈 Advanced Analytics     🐳 Docker Ready
+💥 Stress Testing          🧠 ML Threat Detection    ⚡ Real-Time Results
 ```
-
-### 🎮 **Educational Experience Flow**
-
-Experience the complete cybersecurity learning journey through our integrated platform:
-
-1. **🏠 Student Dashboard** (`web interface`) - Start here!
-   - Personal progress tracking with skill development metrics
-   - Interactive activity timeline and achievement system
-   - Live system performance monitoring and health checks
-   - Access to safe, scoped reconnaissance and monitoring tools
-
-2. **🔍 Hands-On Labs** (`interactive modules`) - Practice core skills
-   - Safe network reconnaissance within controlled environments
-   - System inventory and asset management exercises
-   - Vulnerability assessment with educational focus
-   - Real-time monitoring and incident response simulations
-
-3. **📚 Learning Resources** (`comprehensive guides`) - Master concepts
-   - Step-by-step tutorials with safety checkpoints
-   - NIST Cybersecurity Framework alignment documentation
-   - Best practices for ethical cybersecurity operations
-   - Assessment rubrics and progress evaluation tools
-
-4. **🏫 Instructor Portal** (`admin interface`) - Classroom management
-   - Real-time oversight of all student activities
-   - Class-wide analytics and progress monitoring
-   - Safety alert system with policy enforcement
-   - Comprehensive reporting and assessment tools
 
 ---
 
-## ✨ **Features Overview**
+## ✨ **Key Features**
 
-### 🔧 **Core Security Tools & Educational Modules**
+### ⚔️ **Offensive Security Tools**
+
 <details open>
-<summary><strong>Blue Team Defensive Capabilities</strong> - Safe, educational security tools with built-in guardrails</summary>
+<summary><strong>Red Team Capabilities</strong> - Real exploitation and attack tools</summary>
 
-- **🌐 Connectivity Assessment** - DNS, HTTP, and TCP connectivity validation with network health monitoring
-- **🔍 Safe Reconnaissance** - Host discovery and port scanning with strict scope enforcement and rate limiting
-- **📋 System Inventory** - Automated asset discovery and cataloging for baseline security posture assessment
-- **🛡️ Vulnerability Assessment** - Read-only security posture evaluation using industry-standard methodologies
-- **📊 Performance Monitoring** - Real-time system metrics with anomaly detection and alerting capabilities
-- **📝 Incident Documentation** - Structured reporting tools for security findings and remediation recommendations
-- **🔐 Access Control Management** - Role-based permissions with activity logging and audit trails
-- **⚠️ Safety Enforcement** - Automated scope validation and consent verification before any network operations
+- **🔍 Network Reconnaissance** - Full nmap integration with aggressive scanning modes
+- **💉 SQL Injection Testing** - 12 comprehensive payloads with vulnerability detection
+- **💥 DDoS Simulation** - Multi-threaded distributed stress testing up to 1000+ threads
+- **🔨 Adaptive Stress Testing** - ML-powered load testing with Isolation Forest anomaly detection
+- **🛡️ Vulnerability Scanning** - Real-time CVE detection with nmap NSE scripts
+- **⚔️ Threat Simulations** - XSS, CSRF, command injection, and more
 
 </details>
 
-### 🎓 **Educational Infrastructure & Learning Management**
-<details open>
-<summary><strong>Comprehensive Learning Platform</strong> - Complete classroom management with progress tracking</summary>
+### 🛡️ **Defensive Security & Blue Team**
 
-- **👨‍🏫 Instructor Dashboard** - Real-time oversight with granular control over student capabilities and permissions
-- **📈 Progress Analytics** - Individual and class-wide skill development tracking with NIST CSF competency mapping
-- **🎯 Learning Objectives** - Structured curriculum with measurable outcomes and assessment criteria
-- **🏆 Achievement System** - Gamified progress tracking with badges, streaks, and milestone recognition
-- **👥 Collaborative Learning** - Group project support with shared workspaces and peer review capabilities
-- **📱 Multi-Device Access** - Responsive web interface optimized for desktops, tablets, and mobile devices
-- **♿ Accessibility Features** - WCAG AA compliance with screen reader support and keyboard navigation
-- **🌐 Multi-Language Support** - Internationalization ready with configurable language preferences
+<details open>
+<summary><strong>Security Operations Center</strong> - Professional SOC dashboard with live threat intelligence</summary>
+
+- **📊 Real-Time Threat Intelligence** - Live vulnerability counts by severity (Critical/High/Medium/Low)
+- **🤖 AI-Powered Analysis** - Groq AI integration for automated threat analysis and recommendations
+- **📈 Vulnerability Distribution** - Visual analytics with severity-based charts
+- **⏱️ Scan Timeline** - Real-time activity tracking and historical scan data
+- **📡 Live Scanner Output** - SocketIO-powered real-time tool output streaming
+- **🧠 ML Threat Detection** - Anomaly detection and threat classification with scikit-learn
 
 </details>
 
-### 📊 **Advanced Analytics & Performance Intelligence**
+### 🚀 **Infrastructure & Deployment**
+
 <details open>
-<summary><strong>Comprehensive Monitoring & Reporting Platform</strong> - Real-time insights with educational analytics</summary>
+<summary><strong>Enterprise-Ready Deployment</strong> - Scalable cloud and container infrastructure</summary>
 
-- **📈 Interactive Dashboards** - GitHub-style activity heat maps with detailed engagement metrics and patterns
-- **🎯 Performance Metrics** - Skill development tracking with competency-based progression modeling
-- **⏱️ Timeline Analytics** - 365-day activity tracking with pattern recognition and trend analysis
-- **🕸️ Network Visualization** - Topology mapping with security posture visualization and risk assessment
-- **✅ Learning Progress** - SMART goal setting with milestone achievement tracking and competency validation
-- **📋 Custom Reports** - Multi-format exports (Markdown, PDF, CSV, JSON) with institutional branding support
-- **🔮 Predictive Analytics** - AI-driven learning path recommendations with personalized skill development suggestions
-- **📊 Real-time Monitoring** - Live system statistics with performance benchmarking and optimization recommendations
-
-</details>
-
-### 🎨 **Modern User Experience & Interface Design**
-<details open>
-<summary><strong>Enterprise-Grade Educational Interface</strong> - Professional, accessible, and engaging design</summary>
-
-- **🌙 Advanced Theming** - Multiple color schemes including high-contrast modes for accessibility compliance
-- **✨ Smooth Interactions** - Polished animations with reduced motion options for user comfort and accessibility
-- **📱 Responsive Excellence** - Mobile-first design with progressive enhancement for all device types
-- **🎭 Educational Gamification** - Achievement systems with progress visualization and motivational elements
-- **♿ Universal Design** - WCAG AA compliance with comprehensive accessibility features and testing
-- **⚡ Performance Optimization** - Optimized loading times with efficient caching and resource management
-- **🎮 Interactive Elements** - Hands-on learning components with immediate feedback and guided tutorials
-- **🔧 Personalization** - User preferences with persistent settings and customizable learning paths
-
-</details>
-
-### 🛡️ **Safety & Compliance Framework**
-<details open>
-<summary><strong>Comprehensive Educational Safety System</strong> - Built-in guardrails and policy enforcement</summary>
-
-- **📋 Scope Enforcement** - Mandatory target authorization with automated validation and consent verification
-- **⏱️ Rate Limiting** - Configurable scan speeds with educational-safe defaults and network-friendly operations
-- **🔒 Privacy Protection** - Zero credential harvesting with comprehensive data protection and user privacy
-- **👁️ Activity Monitoring** - Complete audit trails with real-time instructor oversight and safety alerts
-- **⚖️ Ethics Integration** - Built-in policy reminders with ethical use guidelines and best practices
-- **🚫 No Exploitation** - Zero offensive capabilities with focus on defensive security skills only
-- **🏫 Instructor Controls** - Administrative override capabilities with comprehensive classroom management tools
-- **📊 Compliance Reporting** - Automated documentation for institutional compliance and accreditation requirements
+- **🐳 Docker Containerization** - Full multi-node deployment with docker-compose
+- **☁️ Multi-Cloud Terraform** - AWS, GCP, and Azure deployment modules
+- **🔧 Automated Deployment** - One-command cloud deployment with deploy_toolkit.sh
+- **📊 Performance Monitoring** - Real-time CPU, memory, network, and disk metrics
+- **🔒 Security Monitoring** - Comprehensive event logging with severity tracking
+- **⚡ Scalable Architecture** - Supports concurrent scanning operations
 
 </details>
 
 ---
 
-## 🗃️ **System Architecture & NIST Framework Integration**
+## 🗂️ **Tool Arsenal**
 
-<details open>
-<summary><strong>Core Architecture Overview</strong> - Scalable, secure educational platform design</summary>
+### Offensive Tools
 
-### 🔧 **Educational Platform Architecture**
-```mermaid
-graph TD
-    A[Student Interface] --> B[Authentication Gateway]
-    B --> C[Role-Based Access Control]
-    C --> D[Educational Modules]
-    D --> E[Safety Enforcement Layer]
-    E --> F[Monitoring & Analytics]
-    F --> G[Instructor Oversight]
-    
-    subgraph "Learning Management"
-        H[Progress Tracking]
-        I[Assessment Engine]
-        J[Achievement System]
-        K[Reporting Tools]
-    end
-    
-    subgraph "Safety Framework"
-        L[Scope Validation]
-        M[Activity Logging]
-        N[Policy Enforcement]
-        O[Alert System]
-    end
-    
-    D --> H
-    D --> I
-    D --> J
-    D --> K
-    
-    E --> L
-    E --> M
-    E --> N
-    E --> O
-    
-    style A fill:#e1f5fe
-    style E fill:#f3e5f5
-    style G fill:#e8f5e8
-```
+| Tool | Description | Use Case |
+|------|-------------|----------|
+| **reconnaissance_tests.py** | nmap-powered network mapping | Host discovery, port enumeration |
+| **vulnerability_scans.py** | NSE script-based CVE detection | Vulnerability assessment |
+| **sql_injection_test.py** | 12-payload SQL injection tester | Web application testing |
+| **ddos_simulation.py** | Multi-threaded DDoS simulator | Infrastructure stress testing |
+| **distributed_controller.py** | ML-powered adaptive stress testing | Advanced load testing |
 
-</details>
+### Defensive & Analysis Tools
 
-### 📚 **NIST Cybersecurity Framework Mapping**
-```mermaid
-graph LR
-    A[IDENTIFY] --> B[Asset Management<br/>System Inventory]
-    A --> C[Risk Assessment<br/>Vulnerability Scans]
-    
-    D[PROTECT] --> E[Access Control<br/>RBAC System]
-    D --> F[Training<br/>Hands-on Labs]
-    
-    G[DETECT] --> H[Monitoring<br/>Real-time Analytics]
-    G --> I[Anomaly Detection<br/>Pattern Recognition]
-    
-    J[RESPOND] --> K[Analysis<br/>Incident Reports]
-    J --> L[Communication<br/>Alert Systems]
-    
-    M[RECOVER] --> N[Planning<br/>Lessons Learned]
-    M --> O[Improvement<br/>Continuous Learning]
-    
-    style A fill:#fce4ec
-    style D fill:#e3f2fd
-    style G fill:#f1f8e9
-    style J fill:#fff3e0
-    style M fill:#f3e5f5
-```
-
-</details>
-
-### 🏗️ **Technical Implementation Framework**
-
-- **🐍 Python Backend** - Robust server architecture with comprehensive error handling and logging
-- **🐳 Docker Deployment** - Containerized deployment with multi-environment support and scaling capabilities
-- **🌐 Modern Web Stack** - Responsive frontend with accessibility-first design principles
-- **🔒 Security-First Design** - Built-in authentication, authorization, and comprehensive audit logging
-- **📊 Real-time Analytics** - WebSocket-based live updates with performance monitoring and optimization
-- **♿ Accessibility Compliance** - WCAG AA standards with comprehensive testing and validation
+| Tool | Description | Use Case |
+|------|-------------|----------|
+| **anomaly_detection.py** | Isolation Forest ML model | Network anomaly detection |
+| **threat_classification.py** | Random Forest classifier | Threat categorization |
+| **groq_analysis.py** | AI-powered security analysis | Automated threat intelligence |
+| **generate_reports.py** | Comprehensive HTML reports | Penetration test documentation |
+| **monitoring.py** | Security event logging | Audit trails and compliance |
+| **performance_monitor.py** | Resource utilization tracking | Performance optimization |
 
 ---
 
-## 🚀 **Quick Start Guide**
+## 🚀 **Quick Start**
 
-### 📦 **Installation Options**
+### Prerequisites
 
-#### Option 1: Docker Deployment (Recommended for Classrooms)
 ```bash
-# Clone the repository
+# Required
+- Python 3.9+
+- Docker & docker-compose (optional)
+- nmap (for scanning features)
+
+# Optional but recommended
+- Terraform (for cloud deployment)
+- Groq API key (for AI analysis)
+```
+
+### Option 1: Local Setup
+
+```bash
+# Clone repository
 git clone https://github.com/shadowdevnotreal/CyberSecToolKit.git
 cd CyberSecToolKit
-
-# Deploy with Docker Compose for full classroom environment
-docker-compose -f docker-compose.educational.yml up -d
-
-# Access the web interface
-# http://localhost:5000 (Instructor: admin/admin_password)
-# Student accounts auto-generated or imported from roster
-```
-
-#### Option 2: Local Development Setup
-```bash
-# Clone and set up local environment
-git clone https://github.com/shadowdevnotreal/CyberSecToolKit.git
-cd CyberSecToolKit
-
-# Create and activate virtual environment
-python3 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
 
-# Initialize configuration
-python -m toolkit --init-config
+# Configure (optional: add Groq API key)
+cp config.yaml.example config.yaml
+# Edit config.yaml with your Groq API key
 
-# Start the application
-python -m toolkit web --port 5000
+# Start web interface
+python3 web/gui_server.py
+
+# Access SOC Dashboard
+# http://localhost:5000 (default: admin/admin_password)
 ```
 
-#### Option 3: Cloud Development Environment
-[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/shadowdevnotreal/CyberSecToolKit)
-
-**Cloud Shell Setup:**
-```bash
-# In Cloud Shell (browser-based, no local GUI)
-git clone https://github.com/shadowdevnotreal/CyberSecToolKit.git
-cd CyberSecToolKit
-
-# Install dependencies
-pip install -r requirements.txt --break-system-packages
-
-# Run in cloud mode (web interface accessible via port forwarding)
-python -m toolkit web --cloud-mode --port 8080
-```
-
-#### Option 4: One-Click Development Environments
-- [![Run in Gitpod](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/shadowdevnotreal/CyberSecToolKit)
-- [![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/shadowdevnotreal/CyberSecToolKit)
-
-### 🎮 **Educational Usage Workflow**
-
-1. **🏠 Access Platform** - Open web interface or use command-line tools
-2. **👤 Authentication** - Login with student or instructor credentials
-3. **🎯 Select Learning Module** - Choose from reconnaissance, monitoring, or assessment tools
-4. **✅ Safety Verification** - Confirm authorized targets and consent requirements
-5. **🔍 Hands-On Practice** - Execute educational exercises with real-time guidance
-6. **📊 Monitor Progress** - Track learning outcomes with detailed analytics
-7. **📝 Generate Reports** - Create comprehensive documentation of findings and learning outcomes
-
-### ⚙️ **Configuration Options**
+### Option 2: Docker Deployment
 
 ```bash
-# Environment variables for educational customization
-export TOOLKIT_MODE="educational"           # educational, training, assessment
-export MAX_STUDENTS="30"                    # classroom size limit
-export INSTRUCTOR_OVERSIGHT="enabled"       # enable real-time monitoring
-export SAFETY_LEVEL="maximum"               # maximum, standard, minimal
-export ACCESSIBILITY_MODE="enhanced"        # standard, enhanced, maximum
-export AUDIT_RETENTION_DAYS="90"           # compliance and record keeping
-export NIST_CSF_MAPPING="enabled"          # framework alignment tracking
+# Build and run with docker-compose
+docker-compose up -d
+
+# Access multi-node setup
+# Main node: http://localhost:5000
+# Worker nodes: http://localhost:5001-5003
+
+# Includes DVWA and nginx test targets
+```
+
+### Option 3: Cloud Deployment
+
+```bash
+# Deploy to AWS/GCP/Azure with Terraform
+cd terraform
+terraform init
+terraform apply
+
+# Or use automated deployment script
+./scripts/deploy_toolkit.sh
 ```
 
 ---
 
-## 🛠️ **Tech Stack**
+## 🎮 **Usage**
 
-<div align="center">
+### Web Interface (Recommended)
 
-| Frontend | Backend | Database | Security |
-|----------|---------|----------|----------|
-| ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) | ![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white) | ![OWASP](https://img.shields.io/badge/OWASP-000000?style=for-the-badge&logo=owasp&logoColor=white) |
-| ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) | ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white) | ![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white) | ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) |
+1. **Access SOC Dashboard** - http://localhost:5000
+2. **Login** - Use admin credentials (admin/admin_password)
+3. **Run Scans** - Click any tool to execute with real-time output
+4. **Monitor Results** - View live scanner output and threat intelligence
+5. **AI Analysis** - Get Groq-powered security recommendations
+6. **Generate Reports** - Export comprehensive HTML reports
 
-| DevOps | Monitoring | Education | Accessibility |
-|--------|------------|-----------|---------------|
-| ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) | ![Grafana](https://img.shields.io/badge/grafana-%23F46800.svg?style=for-the-badge&logo=grafana&logoColor=white) | ![NIST](https://img.shields.io/badge/NIST-CSF-blue?style=for-the-badge) | ![WCAG](https://img.shields.io/badge/WCAG-AA-purple?style=for-the-badge) |
-| ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white) | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white) | ![Learning](https://img.shields.io/badge/Adaptive-Learning-green?style=for-the-badge) | ![Screen Reader](https://img.shields.io/badge/Screen-Reader-lightblue?style=for-the-badge) |
+### CLI Usage
 
-</div>
+```bash
+# Network reconnaissance
+python3 scripts/reconnaissance_tests.py 192.168.1.1 aggressive
 
-### 🏗️ **Architecture Features**
+# Vulnerability scanning
+python3 scripts/vulnerability_scans.py 192.168.1.1 aggressive
 
-- **🎓 Education-First Design** - Built specifically for classroom and learning environments
-- **🔒 Safety by Design** - Comprehensive guardrails and policy enforcement at every level
-- **⚡ High Performance** - Optimized for concurrent student usage with resource management
-- **🌍 Scalable Deployment** - Docker-based architecture supporting 1-500+ concurrent users
-- **♿ Universal Access** - WCAG AA compliant with comprehensive accessibility testing
-- **📱 Cross-Platform** - Web-based interface accessible from any device with modern browser
+# SQL injection testing
+python3 scripts/sql_injection_test.py http://testsite.local/login
 
----
+# DDoS simulation (authorized targets only)
+python3 scripts/ddos_simulation.py http://target.local 60 100
 
-## 📸 **Screenshots & Educational Experience**
+# Adaptive stress testing
+python3 scripts/distributed_controller.py --target localhost --max-threads 1000
 
-<div align="center">
+# AI-powered analysis
+python3 scripts/groq_analysis.py --analyze network_traffic.json
 
-### 🏠 **Student Dashboard Interface**
-<img width="1200" height="800" alt="Student Dashboard Screenshot" src="https://github.com/user-attachments/assets/YOUR_STUDENT_DASHBOARD_SCREENSHOT_ID" />
-
-*Comprehensive student interface with progress tracking, skill development analytics, and hands-on learning modules*
-
-### 👨‍🏫 **Instructor Management Portal**
-<img width="1200" height="800" alt="Instructor Dashboard" src="https://github.com/user-attachments/assets/YOUR_INSTRUCTOR_DASHBOARD_SCREENSHOT_ID" />
-
-*Real-time classroom oversight with student activity monitoring, safety alerts, and comprehensive analytics*
-
-### 📱 **Mobile Learning Experience**
-<img width="400" height="800" alt="Mobile Interface" src="https://github.com/user-attachments/assets/YOUR_MOBILE_SCREENSHOT_ID" />
-
-*Responsive design optimized for mobile learning with touch-friendly controls and accessibility features*
-
-### 🎥 **Educational Demo Video**
-[![Demo Video](https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg)](https://youtube.com)
-
-*Comprehensive walkthrough of educational features, safety systems, and classroom management capabilities*
-
-</div>
-
-### 🎮 **Educational Demo Scenarios**
-
-All demonstrations include realistic, educational-focused scenarios for authentic learning:
-
-- **👤 Student Profile**: Sarah Martinez (Cybersecurity Student, Enrolled Fall 2024)
-- **📊 Learning Metrics**: 156 hours practiced, 94% module completion, 45-day learning streak
-- **🎯 Skill Development**: Network Security (Advanced), Incident Response (Intermediate), Risk Assessment (Beginner)
-- **📈 Progress Tracking**: NIST CSF competency mapping with detailed skill advancement
-- **🏆 Achievements**: Network Detective, Safety Champion, Team Collaborator, Critical Thinker
-- **📋 Assignments**: Weekly labs, peer reviews, capstone project development
-
----
-
-## 🎯 **Educational Performance Metrics**
-
-<div align="center">
-
-### 📊 **Learning Outcomes Analytics**
-```mermaid
-pie title Student Engagement Distribution
-    "Highly Engaged (90-100%)" : 60
-    "Engaged (75-90%)" : 25
-    "Moderately Engaged (60-75%)" : 12
-    "Needs Support (<60%)" : 3
+# Generate comprehensive report
+python3 scripts/generate_reports.py
 ```
 
-### 📈 **Skill Development Progression**
-```mermaid
-xychart-beta
-    title "NIST CSF Competency Development"
-    x-axis [Week 1, Week 4, Week 8, Week 12, Week 16]
-    y-axis "Competency Level" 0 --> 100
-    line [15, 35, 58, 75, 88]
-```
+---
 
-| Educational Metric | Current Achievement | Target Goal | Progress |
-|-------------------|-------------------|-------------|----------|
-| **🎓 Course Completion** | 94% | 95% | ⬆️ +4% |
-| **♿ Accessibility Usage** | 23% | 25% | ⬆️ +3% |
-| **👥 Student Satisfaction** | 4.7/5.0 | 4.5/5.0 | ⬆️ +0.3 |
-| **⚡ Platform Responsiveness** | <2.1s | <3.0s | ⬇️ -0.4s |
-| **🔄 Exercise Completion** | 89% | 85% | ⬆️ +4% |
-| **📊 Learning Retention** | 92% | 90% | ⬆️ +2% |
-| **🛡️ Safety Compliance** | 100% | 100% | ✅ Maintained |
-| **📱 Mobile Accessibility** | 87% | 80% | ⬆️ +7% |
+## 🛡️ **Security Operations Center (SOC) Dashboard**
 
-### 🏫 **Classroom Management Metrics**
-```mermaid
-graph LR
-    A[Active Classes] --> B[25+ Institutions]
-    A --> C[Students: 1,200+]
-    A --> D[Countries: 12]
-    A --> E[Completion Rate: 89%]
-    
-    F[Instructor Feedback] --> G[Ease of Use: 4.8/5]
-    F --> H[Safety Features: 4.9/5]
-    F --> I[Student Engagement: 4.6/5]
-    F --> J[Technical Reliability: 4.7/5]
-    
-    style B fill:#e8f5e8
-    style C fill:#e3f2fd
-    style D fill:#fff3e0
-    style E fill:#fce4ec
-```
+The web interface provides a professional SOC dashboard with:
 
-</div>
+- **🎯 Live Threat Intelligence** - Real-time vulnerability counts from actual scans
+- **📊 Severity Distribution** - Visual charts showing Critical/High/Medium/Low threats
+- **🤖 AI-Powered Insights** - Groq AI analyzes your security posture and provides recommendations
+- **⏱️ Scan Timeline** - Historical view of all security operations
+- **📡 Real-Time Output** - Live streaming of scanner output via SocketIO
+- **⚔️ Attack Vectors** - Visualization of detected attack surfaces
+- **🔧 Quick Actions** - One-click access to all offensive and defensive tools
 
 ---
 
-## 📚 **Curriculum Integration & NIST CSF Alignment**
+## 🧠 **AI Integration (Groq)**
 
-<details>
-<summary><strong>🎓 Complete Curriculum Mapping</strong> - Comprehensive educational framework alignment</summary>
+CyberSecToolKit integrates with Groq AI for advanced threat analysis:
 
-### NIST Cybersecurity Framework Learning Modules
-
-#### **🎯 IDENTIFY Function (Weeks 1-4)**
-- **Asset Management (ID.AM)** - System inventory and network mapping exercises
-- **Business Environment (ID.BE)** - Understanding organizational security posture
-- **Governance (ID.GV)** - Policy development and compliance frameworks
-- **Risk Assessment (ID.RA)** - Vulnerability scanning and risk analysis
-- **Risk Management Strategy (ID.RM)** - Strategic security planning
-
-#### **🛡️ PROTECT Function (Weeks 5-8)**
-- **Identity Management (PR.AC)** - Access control and authentication systems
-- **Awareness and Training (PR.AT)** - Security education and skill development
-- **Data Security (PR.DS)** - Information protection and classification
-- **Information Protection (PR.IP)** - Baseline security configurations
-- **Maintenance (PR.MA)** - System maintenance and monitoring
-- **Protective Technology (PR.PT)** - Security tool implementation
-
-#### **🔍 DETECT Function (Weeks 9-12)**
-- **Anomalies and Events (DE.AE)** - Incident detection and pattern recognition
-- **Security Continuous Monitoring (DE.CM)** - Real-time monitoring systems
-- **Detection Processes (DE.DP)** - SOC operations and procedures
-
-#### **🚨 RESPOND Function (Weeks 13-15)**
-- **Response Planning (RS.RP)** - Incident response procedures
-- **Communications (RS.CO)** - Stakeholder notification and coordination
-- **Analysis (RS.AN)** - Forensic analysis and impact assessment
-- **Mitigation (RS.MI)** - Containment and eradication strategies
-- **Improvements (RS.IM)** - Lessons learned and process improvement
-
-#### **🔄 RECOVER Function (Week 16)**
-- **Recovery Planning (RC.RP)** - Business continuity planning
-- **Improvements (RC.IM)** - Recovery process enhancement
-- **Communications (RC.CO)** - Stakeholder coordination during recovery
-
-</details>
-
----
-
-## 🚀 **Advanced Educational Features**
-
-<details>
-<summary><strong>🤖 AI-Powered Learning Assistant</strong> - Intelligent tutoring and personalized guidance</summary>
-
-### Adaptive Learning Intelligence
 ```python
-# Example: AI Learning Assistant Integration
-class LearningAssistant:
-    def __init__(self, student_profile):
-        self.profile = student_profile
-        self.ai_engine = AdaptiveLearningEngine()
-        
-    def get_personalized_recommendations(self):
-        # Analyze student progress and learning patterns
-        performance_data = self.profile.get_performance_history()
-        learning_style = self.analyze_learning_style()
-        
-        # Generate AI-powered recommendations
-        recommendations = self.ai_engine.generate_learning_path(
-            performance_data, learning_style
-        )
-        
-        return {
-            'next_modules': recommendations.suggested_modules,
-            'difficulty_adjustment': recommendations.difficulty_level,
-            'learning_resources': recommendations.additional_resources,
-            'study_schedule': recommendations.optimal_schedule
-        }
+# Configure in config.yaml
+groq:
+  enabled: true
+  api_key: "your_groq_api_key_here"
+  model: "mixtral-8x7b-32768"
 ```
 
-### 🎯 **Intelligent Features**
-- **📊 Performance Prediction** - AI-driven success probability modeling
-- **🎯 Personalized Learning Paths** - Adaptive content based on individual progress
-- **💬 Conversational Help** - Natural language Q&A for technical concepts
-- **🔍 Smart Content Discovery** - Intelligent resource recommendations
-- **📈 Progress Optimization** - Data-driven learning efficiency improvements
-
-</details>
-
-### 🏆 **Gamification & Motivation System**
-
-- **🎖️ Achievement Badges** - Recognition for skill milestones and learning goals
-- **📊 Progress Tracking** - Visual progress indicators with streak tracking
-- **🏅 Leaderboards** - Healthy competition with privacy-respecting anonymization
-- **🎯 Challenge Modes** - Timed exercises and skill-based challenges
-- **👥 Team Projects** - Collaborative learning with shared objectives
-- **📜 Certificates** - Completion certificates for modules and courses
+**AI Capabilities:**
+- Automated security posture analysis
+- Threat prioritization recommendations
+- Vulnerability remediation guidance
+- Network traffic pattern analysis
+- Real-time security insights on SOC dashboard
 
 ---
 
-## 🤝 **Contributing to Cybersecurity Education**
+## ⚙️ **Configuration**
 
-We welcome contributions from educators, security professionals, and developers passionate about cybersecurity education!
+### config.yaml
 
-### 🎯 **Ways to Contribute**
+```yaml
+# Deployment mode
+deployment:
+  mode: "professional"  # professional, training, research
 
-- **🐛 Bug Reports** - Found an issue? [Report it here](https://github.com/shadowdevnotreal/CyberSecToolKit/issues)
-- **💡 Educational Content** - Contribute learning modules, exercises, or assessment materials
-- **🔧 Feature Development** - Add new tools, improve existing functionality, or enhance UI/UX
-- **📚 Documentation** - Improve guides, create tutorials, or translate content
-- **🌍 Localization** - Help make cybersecurity education globally accessible
-- **♿ Accessibility** - Enhance accessibility features and compliance
-- **🧪 Testing** - Help with quality assurance and educational effectiveness evaluation
-- **🎨 Design** - Contribute to UI/UX improvements and visual design
+# Security settings
+security:
+  require_authorization: true
+  log_all_operations: true
+  alert_on_critical: true
 
-### 📋 **Educational Development Guidelines**
+# Groq AI integration
+groq:
+  enabled: true
+  api_key: "your_api_key_here"
+  model: "mixtral-8x7b-32768"
+
+# Scanning limits
+scanning:
+  max_concurrent_scans: 10
+  rate_limit: 1000  # requests per second
+  timeout: 600  # seconds
+```
+
+---
+
+## 🏗️ **Architecture**
+
+```
+CyberSecToolKit/
+├── scripts/              # Core tools and scanners
+│   ├── reconnaissance_tests.py
+│   ├── vulnerability_scans.py
+│   ├── sql_injection_test.py
+│   ├── ddos_simulation.py
+│   ├── distributed_controller.py
+│   ├── anomaly_detection.py
+│   ├── threat_classification.py
+│   ├── groq_analysis.py
+│   ├── monitoring.py
+│   └── performance_monitor.py
+├── web/                  # Web interface
+│   ├── gui_server.py     # Flask server with SocketIO
+│   └── templates/        # SOC dashboard and tool pages
+├── terraform/            # Multi-cloud infrastructure
+│   ├── modules/aws/
+│   ├── modules/gcp/
+│   └── modules/azure/
+├── Dockerfile            # Container configuration
+├── docker-compose.yml    # Multi-node orchestration
+└── config.yaml           # Platform configuration
+```
+
+---
+
+## 🔒 **Authorization & Legal Use**
+
+**⚠️ CRITICAL: AUTHORIZED USE ONLY ⚠️**
+
+This platform contains real offensive security tools. You MUST:
+
+✅ **Only use on infrastructure you own or have written authorization to test**
+✅ **Obtain explicit permission before any penetration testing**
+✅ **Comply with all applicable laws and regulations**
+✅ **Use responsibly and ethically**
+
+❌ **NEVER use these tools against unauthorized targets**
+❌ **NEVER conduct attacks without explicit written authorization**
+❌ **NEVER use for malicious purposes**
+
+**Unauthorized access to computer systems is illegal.**
+
+---
+
+## 🤝 **Contributing**
+
+We welcome contributions from security professionals and researchers:
 
 ```bash
-# Fork and set up development environment
-git fork https://github.com/shadowdevnotreal/CyberSecToolKit
-git clone https://github.com/YOUR_USERNAME/CyberSecToolKit
-cd CyberSecToolKit
-
-# Create educational feature branch
-git checkout -b edu-feature/new-learning-module
-
-# Follow educational design principles:
-# - Safety first - no offensive capabilities
-# - Clear learning objectives
-# - Progressive skill building
-# - Comprehensive documentation
-# - Accessibility compliance
-
-# Test educational effectiveness
-python -m pytest tests/educational/
-python -m pytest tests/accessibility/
-
-# Commit with educational context
-git commit -m "feat(education): add network monitoring learning module
-
-- Includes hands-on exercises for NIST DE.CM-1
-- Progressive difficulty with guided tutorials
-- Safety guardrails and instructor oversight
-- Comprehensive assessment rubric included"
-
-# Submit for educational review
-git push origin edu-feature/new-learning-module
+git checkout -b feature/your-feature
+# Make changes
+git commit -m "Add feature: description"
+git push origin feature/your-feature
 ```
 
-### 🏫 **Educational Quality Standards**
-
-- [ ] ✅ **Safety Verification** - No offensive capabilities or harmful activities
-- [ ] 🎓 **Learning Objectives** - Clear, measurable educational outcomes
-- [ ] ♿ **Accessibility** - WCAG AA compliance testing completed
-- [ ] 🔒 **Privacy & Safety** - Student data protection and ethical use compliance
-- [ ] 📊 **Assessment Integration** - Rubrics and evaluation criteria provided
-- [ ] 👨‍🏫 **Instructor Support** - Teaching materials and guidance documentation
-- [ ] 📱 **Multi-Platform** - Cross-device compatibility verification
-- [ ] 🌍 **Internationalization** - Support for multiple languages and cultures
+**Contribution Guidelines:**
+- All tools must be for authorized testing only
+- Include authorization checks and warnings
+- Comprehensive documentation required
+- Test in isolated environments before submitting
 
 ---
 
-## 📚 **Comprehensive Educational Resources**
+## 📊 **Roadmap**
 
-<div align="center">
+### Current (v2.0)
+- ✅ Full offensive tool suite
+- ✅ Professional SOC dashboard
+- ✅ Groq AI integration
+- ✅ Docker/Terraform deployment
+- ✅ Real-time scanner output
 
-| Resource Type | Description | Access Link |
-|--------------|-------------|-------------|
-| 🎓 **Instructor Guide** | Complete teaching methodology and classroom management | [View Guide](docs/instructor-guide.md) |
-| 📖 **Student Handbook** | Comprehensive learning resources and safety guidelines | [Student Resources](docs/student-handbook.md) |
-| 🔧 **Technical Documentation** | API reference and system administration | [Technical Docs](https://shadowdevnotreal.github.io/CyberSecToolKit/docs/) |
-| 🎥 **Video Tutorials** | Step-by-step learning modules and demonstrations | [Watch Tutorials](https://youtube.com) |
-| 📋 **Assessment Materials** | Rubrics, tests, and evaluation criteria | [Assessment Tools](docs/assessment-materials/) |
-| 🏫 **Curriculum Integration** | Semester planning and course integration guides | [Curriculum Guides](docs/curriculum/) |
+### Upcoming (v2.1)
+- [ ] Additional exploit modules
+- [ ] Advanced evasion techniques
+- [ ] Metasploit integration
+- [ ] Custom payload generation
+- [ ] Enhanced reporting capabilities
 
-</div>
-
----
-
-## 🌟 **Educational Recognition & Adoption**
-
-<div align="center">
-
-[![GitHub Stars](https://img.shields.io/github/stars/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/shadowdevnotreal/CyberSecToolKit?style=social)](https://github.com/shadowdevnotreal/CyberSecToolKit/network)
-[![Institutional Adoption](https://img.shields.io/badge/institutions-25+-brightgreen.svg)](https://github.com/shadowdevnotreal/CyberSecToolKit)
-
-**🏆 Excellence in Cybersecurity Education Award 2024** - *National Cyber League*
-**🌟 Best Educational Technology** - *CyberEducation Conference 2024*
-**🎯 Innovation in Learning** - *Academic Security Consortium*
-**♿ Accessibility Champion** - *Inclusive Technology in Education*
-
-### 📊 **Educational Impact Metrics**
-
-- **🏫 Institutional Adoption**: 25+ Universities and Colleges
-- **👨‍🎓 Student Reach**: 1,200+ Students Trained
-- **🌍 Global Presence**: 12 Countries, 6 Languages
-- **📈 Learning Effectiveness**: 89% Course Completion Rate
-- **🎓 Career Impact**: 78% Job Placement Rate in Cybersecurity
-- **♿ Accessibility**: 23% Students Using Accessibility Features
-
-</div>
+### Future (v3.0)
+- [ ] Distributed scanning infrastructure
+- [ ] Advanced C2 capabilities
+- [ ] Mobile application testing
+- [ ] IoT device scanning
+- [ ] Cloud security assessment
 
 ---
 
-## 🌍 **Community & Educational Support**
+## 📄 **License**
 
-<div align="center">
+MIT License - See [LICENSE](LICENSE) file for details.
 
-### 💬 **Join Our Educational Community**
-
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Educational_Discussions-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shadowdevnotreal/CyberSecToolKit/discussions)
-[![Discord](https://img.shields.io/badge/Discord-Educator_Community-7289DA?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Professional_Network-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com)
-
-### 🎓 **Educational Support Services**
-
-- **👨‍🏫 Instructor Training**: [Free Training Program](https://training.yoursite.com)
-- **📚 Curriculum Support**: [Integration Guidelines](docs/curriculum-integration.md)
-- **🤝 Peer Network**: [Educator Community](https://github.com/shadowdevnotreal/CyberSecToolKit/discussions)
-- **📞 Technical Support**: [Educational Helpdesk](mailto:43219706+shadowdevnotreal@users.noreply.github.com)
-- **🎯 Custom Training**: [Institutional Programs](mailto:43219706+shadowdevnotreal@users.noreply.github.com)
-
-</div>
+**Use responsibly. Authorized testing only.**
 
 ---
 
-## 🚀 **Educational Roadmap**
+## 🙏 **Acknowledgments**
 
-<details>
-<summary><strong>📅 Future Educational Enhancements</strong> - Planned features and improvements</summary>
+Built for security professionals, by security professionals.
 
-### Q1 2025 - Advanced Learning Features
-- [ ] **🤖 AI Learning Assistant** - Personalized tutoring and adaptive guidance
-- [ ] **🎮 Advanced Gamification** - Achievement systems and learning competitions
-- [ ] **📊 Predictive Analytics** - Learning outcome prediction and intervention recommendations
-- [ ] **🌍 Multi-Language Support** - International accessibility for global education
-
-### Q2 2025 - Platform Expansion
-- [ ] **📱 Mobile Applications** - Native iOS and Android educational apps
-- [ ] **🎓 LMS Integration** - Canvas, Blackboard, and Moodle connectivity
-- [ ] **📜 Certification System** - Industry-recognized micro-credentials and certificates
-- [ ] **👥 Advanced Collaboration** - Real-time team projects and peer learning
-
-### Q3 2025 - Educational Intelligence
-- [ ] **🧠 Learning Analytics** - Deep insights into educational effectiveness
-- [ ] **🎯 Adaptive Curricula** - Self-adjusting learning paths based on student performance
-- [ ] **💼 Industry Integration** - Real-world scenario simulations with industry partners
-- [ ] **🔬 Research Platform** - Educational research tools and data collection capabilities
-
-### Q4 2025 - Global Educational Impact
-- [ ] **🌍 Global Classroom** - International student exchange and collaboration programs
-- [ ] **📊 Impact Assessment** - Comprehensive educational outcome measurement
-- [ ] **🏫 Institutional Dashboard** - Administrative oversight and program management
-- [ ] **🤝 Industry Partnerships** - Career placement and professional development programs
-
-</details>
-
----
-
-## ⚠️ **Educational Use & Safety Information**
-
-<div align="center">
-
-### 🚨 **Educational Commitment**
-
-This toolkit is specifically designed for **educational purposes** and maintains strict safety protocols:
-
-✅ **Approved for Educational Use** - Designed for classroom and training environments
-✅ **Safety Guaranteed** - Zero offensive capabilities or harmful activities
-✅ **Privacy Compliant** - FERPA and student privacy regulation adherence
-✅ **Instructor Oversight** - Comprehensive administrative controls and monitoring
-✅ **Ethical Framework** - Built-in ethics training and policy enforcement
-
-### 📋 **Compliance & Standards**
-
-- **🏫 Educational Compliance**: FERPA, COPPA, and institutional privacy requirements
-- **♿ Accessibility Standards**: WCAG AA compliance with ongoing testing and validation
-- **🔒 Security Framework**: Industry-standard security practices with regular audits
-- **🌍 International Standards**: ISO 27001 and regional privacy regulation compliance
-- **🎓 Academic Integrity**: Built-in plagiarism detection and academic honesty tools
-
-</div>
-
----
-
-## 📄 **License & Educational Use**
-
-This project is licensed under the [MIT License](LICENSE) - free for educational and non-commercial use.
-
-```
-CyberSecToolKit - Educational Edition
-Copyright (C) 2024 [Your Name/Organization]
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software for educational purposes, and to permit persons to whom
-the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software, and the Software shall be used
-only for educational, training, and non-commercial purposes.
-```
-
-### 📜 **Educational Use Terms**
-- ✅ **Classroom Use** - Unrestricted use in educational institutions
-- ✅ **Research & Development** - Academic research and improvement contributions
-- ✅ **Training Programs** - Professional development and certification courses
-- ✅ **Open Source Development** - Community contributions and enhancements
-
----
-
-## 🙏 **Acknowledgments & Educational Community**
-
-Special recognition to the cybersecurity education community and contributors who made this project possible:
-
-- **🏫 Educational Advisory Board** - Cybersecurity educators and curriculum specialists
-- **🎓 Student Beta Testers** - Students who provided invaluable feedback during development
-- **🔒 Security Professionals** - Industry experts who validated educational effectiveness
-- **♿ Accessibility Experts** - Specialists who ensured universal design compliance
-- **🌍 Translation Teams** - Volunteers who made this globally accessible
-- **🤖 AI Ethics Board** - Advisors who guided responsible AI integration
-
-### 🌟 **Built With Educational Excellence**
-
-- **🎓 Pedagogical Research** - Evidence-based learning methodology
-- **♿ Universal Design** - Inclusive education principles
-- **🔒 Safety Engineering** - Comprehensive risk assessment and mitigation
-- **📊 Learning Analytics** - Data-driven educational improvement
-- **🤝 Community Collaboration** - Open source educational development
+Special thanks to:
+- The offensive security community
+- Open source security tool developers
+- Groq AI for advanced threat analysis
+- Contributors and testers
 
 ---
 
 <div align="center">
 
-![CyberSecToolKit Logo](https://raw.githubusercontent.com/shadowdevnotreal/CyberSecToolkit/main/cybermentor-platform-logo.png)
+**🛡️ CyberSecToolKit v2.0 - Professional Cyber Range Platform**
 
-**🛡️ CyberSecToolKit - A Project Dedicated to Cybersecurity Education Excellence**
+*Red Team | Blue Team | Purple Team - We Don't Discriminate!*
 
-*Empowering the Next Generation of Cybersecurity Professionals Through Safe, Hands-On Learning*
+**Made with ⚔️ for Security Professionals**
 
----
+[![GitHub](https://img.shields.io/badge/GitHub-Professional_Tools-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shadowdevnotreal)
 
-### ⭐ **Star this repository to support cybersecurity education!**
+**Last Updated**: January 2025 | **Status**: Active Development
 
-**Made with ❤️ for Educators and Students Worldwide**
-
-[![GitHub](https://img.shields.io/badge/GitHub-Educational_Projects-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shadowdevnotreal)
-[![Website](https://img.shields.io/badge/Educational-Resources-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://shadowdevnotreal.github.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Education_Network-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com)
-
-<a href="https://www.buymeacoffee.com/cybereducation" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Support Cybersecurity Education" style="height: 60px !important;width: 217px !important;" ></a>
-
-**Last Updated**: January 2025 | **Version**: 2.0 Educational Edition | **Status**: Active Development & Teaching
-
-*"Building tomorrow's cybersecurity professionals through safe, hands-on education today."*
+*"Fire up your own cyber range and test your infrastructure safely."*
 
 </div>
