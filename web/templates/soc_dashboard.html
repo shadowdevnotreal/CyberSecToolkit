@@ -241,7 +241,10 @@
     <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">🛡️ Security Operations Center</h1>
     <p style="color: #00ffff; font-size: 1.2rem;">
         <span class="status-indicator active"></span>
-        Real-Time Threat Intelligence & Analytics
+        Live Threat Intelligence & Real-Time Scan Results
+    </p>
+    <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">
+        Professional Penetration Testing Platform | Red Team | Blue Team | Purple Team
     </p>
 </div>
 
@@ -357,13 +360,10 @@
 
 <!-- Live Scanning Activity -->
 <div class="card">
-    <h2>📡 Live Scanning Activity</h2>
+    <h2>📡 Live Scanner Output</h2>
     <div class="live-scan" id="liveScan">
-        <div class="scan-entry" style="color: #00ffff;">[INIT] Initializing vulnerability scanner...</div>
-        <div class="scan-entry" style="color: #00ff00;">[SCAN] Scanning 192.168.1.0/24 network range...</div>
-        <div class="scan-entry" style="color: #ffff00;">[DETECT] Found 23 active hosts</div>
-        <div class="scan-entry" style="color: #ff6600;">[ALERT] Suspicious port 4444 open on 192.168.1.105</div>
-        <div class="scan-entry" style="color: #00ff00;">[INFO] Checking for common vulnerabilities...</div>
+        <div class="scan-entry" style="color: #00ffff;">[READY] Waiting for scan execution...</div>
+        <div class="scan-entry" style="color: #888;">Run a scan from the tools above to see real-time output here.</div>
     </div>
 </div>
 
@@ -491,18 +491,36 @@ document.addEventListener('DOMContentLoaded', function() {
     // Update threat intelligence every 10 seconds
     setInterval(updateThreatIntelligence, 10000);
 
-    // Add random scan entries
-    setInterval(() => {
-        const scanMessages = [
-            { msg: '[SCAN] Checking port 443 on target...', type: 'info' },
-            { msg: '[DETECT] Vulnerable service detected', type: 'alert' },
-            { msg: '[INFO] SSL certificate validated', type: 'success' },
-            { msg: '[SCAN] Analyzing HTTP headers...', type: 'info' },
-            { msg: '[WARNING] Missing security headers detected', type: 'warning' }
-        ];
-        const random = scanMessages[Math.floor(Math.random() * scanMessages.length)];
-        addScanEntry(random.msg, random.type);
-    }, 3000);
+    // Connect to SocketIO for real-time scanner output
+    const socket = io();
+
+    // Listen for real scanner output
+    socket.on('script_output', function(data) {
+        const line = data.data;
+
+        // Determine entry type based on content
+        let type = 'info';
+        if (line.includes('[ERROR]') || line.includes('FAIL') || line.includes('Critical')) {
+            type = 'error';
+        } else if (line.includes('[!]') || line.includes('WARNING') || line.includes('High')) {
+            type = 'alert';
+        } else if (line.includes('[+]') || line.includes('SUCCESS') || line.includes('Complete')) {
+            type = 'success';
+        } else if (line.includes('[*]') || line.includes('INFO')) {
+            type = 'info';
+        }
+
+        addScanEntry(line.trim(), type);
+    });
+
+    // Listen for scan completion
+    socket.on('script_complete', function(data) {
+        if (data.status === 'success') {
+            addScanEntry('[COMPLETE] Scan finished successfully', 'success');
+        } else {
+            addScanEntry('[ERROR] Scan failed with exit code ' + data.code, 'error');
+        }
+    });
 });
 </script>
 {% endblock %}
