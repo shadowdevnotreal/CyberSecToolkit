@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  # Main CyberSecToolKit instance
+  cybertoolkit-main:
+    build: .
+    ports:
+      - "5000:5000"
+    networks:
+      - cybertoolkit-net
+      - admin-net
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - DEPLOYMENT_MODE=educational
+      - NODE_NAME=main
+    restart: unless-stopped
+
+  # Node 1 - Educational deployment
+  cybertoolkit-node1:
+    build: .
+    ports:
+      - "5001:5000"
+    networks:
+      - cybertoolkit-net
+    volumes:
+      - ./logs:/app/logs:ro  # Read-only access to logs
+    environment:
+      - DEPLOYMENT_MODE=educational
+      - NODE_NAME=node1
+    restart: unless-stopped
+
+  # Node 2 - Educational deployment
+  cybertoolkit-node2:
+    build: .
+    ports:
+      - "5002:5000"
+    networks:
+      - cybertoolkit-net
+    volumes:
+      - ./logs:/app/logs:ro
+    environment:
+      - DEPLOYMENT_MODE=educational
+      - NODE_NAME=node2
+    restart: unless-stopped
+
+  # Node 3 - Educational deployment
+  cybertoolkit-node3:
+    build: .
+    ports:
+      - "5003:5000"
+    networks:
+      - cybertoolkit-net
+    volumes:
+      - ./logs:/app/logs:ro
+    environment:
+      - DEPLOYMENT_MODE=educational
+      - NODE_NAME=node3
+    restart: unless-stopped
+
+  # Test target - DVWA (Damn Vulnerable Web Application)
+  test-target-dvwa:
+    image: vulnerables/web-dvwa
+    networks:
+      - isolated-targets
+    environment:
+      - MYSQL_ROOT_PASSWORD=dvwa_password
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # Test target - Basic web server
+  test-target-nginx:
+    image: nginx:alpine
+    networks:
+      - isolated-targets
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+networks:
+  cybertoolkit-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+  isolated-targets:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.21.0.0/24
+
+  admin-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.22.0.0/24
+
+volumes:
+  logs:
+  reports:
