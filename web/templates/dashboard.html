@@ -196,17 +196,30 @@
         <a href="{{ url_for('vulnerability_scan') }}" class="action-btn">
             🛡️ Vulnerability Scan
         </a>
+        <a href="{{ url_for('threat_simulations') }}" class="action-btn">
+            ⚔️ Threat Simulations
+        </a>
+        <a href="{{ url_for('stress_tests') }}" class="action-btn">
+            💥 Stress Tests
+        </a>
+        <a href="{{ url_for('reports_page') }}" class="action-btn">
+            📊 Generate Reports
+        </a>
+        <a href="{{ url_for('anomaly_detection_page') }}" class="action-btn">
+            🤖 Anomaly Detection
+        </a>
+        <a href="{{ url_for('threat_classification_page') }}" class="action-btn">
+            🧠 Threat Classification
+        </a>
+        <a href="{{ url_for('data_management_page') }}" class="action-btn">
+            📈 Data Management
+        </a>
+        <a href="{{ url_for('groq_analysis_page') }}" class="action-btn" style="border-color: #cc00ff; color: #cc00ff;">
+            🤖 AI Analysis (Groq)
+        </a>
         <a href="{{ url_for('view_logs') }}" class="action-btn">
             📋 View Logs
         </a>
-        {% if role == 'admin' %}
-        <a href="{{ url_for('threat_simulations') }}" class="action-btn admin-only">
-            ⚔️ Threat Simulations
-        </a>
-        <a href="{{ url_for('stress_tests') }}" class="action-btn admin-only">
-            💥 Stress Tests
-        </a>
-        {% endif %}
     </div>
 </div>
 

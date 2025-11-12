@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Data Management - CyberSecToolKit{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>📊 Data Management & Visualization</h2>
+    <form id="dataForm" style="margin: 2rem 0;">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #00ffff; margin-bottom: 0.5rem;">Operation:</label>
+            <select id="operation" name="operation"
+                    style="width: 100%; padding: 0.5rem; background: #1a1a2e; color: #00ff00; border: 1px solid #00ff00; border-radius: 4px;">
+                <option value="aggregate">Aggregate Existing Logs</option>
+                <option value="generate">Generate Synthetic Training Data</option>
+                <option value="visualize">Create Visualizations from Data</option>
+            </select>
+        </div>
+        <button type="submit" class="btn" style="background: #00cc66; color: white; padding: 0.75rem 1.5rem;">
+            📈 Execute Operation
+        </button>
+        <button type="button" id="clearOutput" class="btn" style="background: #666; color: white; padding: 0.75rem 1.5rem; margin-left: 1rem;">
+            Clear Output
+        </button>
+    </form>
+    <div id="outputSection" style="display: none; margin-top: 2rem;">
+        <h3 style="color: #00ffff;">Output:</h3>
+        <div id="outputConsole" style="background: #000; color: #00ff00; padding: 1rem; border-radius: 4px; font-family: monospace; white-space: pre-wrap; max-height: 500px; overflow-y: auto; border: 1px solid #00ff00;"></div>
+        <div id="statusBar" style="margin-top: 1rem; padding: 0.75rem; border-radius: 4px; display: none;"></div>
+    </div>
+    <p style="margin-top: 2rem;"><a href="{{ url_for('dashboard') }}" class="btn">← Back</a></p>
+</div>
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+const socket = io();
+document.getElementById('dataForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const outputSection = document.getElementById('outputSection');
+    const outputConsole = document.getElementById('outputConsole');
+    const statusBar = document.getElementById('statusBar');
+    outputSection.style.display = 'block';
+    outputConsole.textContent = '[*] Starting data operation...\n';
+    statusBar.style.display = 'block';
+    statusBar.style.background = '#00cc66';
+    statusBar.textContent = '⏳ Processing...';
+    try {
+        const response = await fetch('/api/run_data_management', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({operation: document.getElementById('operation').value})
+        });
+        const result = await response.json();
+        outputConsole.textContent += result.message + '\n';
+    } catch (error) {
+        outputConsole.textContent += `[ERROR] ${error.message}\n`;
+    }
+});
+document.getElementById('clearOutput').addEventListener('click', () => {
+    document.getElementById('outputConsole').textContent = '';
+    document.getElementById('statusBar').style.display = 'none';
+});
+socket.on('script_output', (data) => {
+    const outputConsole = document.getElementById('outputConsole');
+    outputConsole.textContent += data.data;
+    outputConsole.scrollTop = outputConsole.scrollHeight;
+});
+socket.on('script_complete', (data) => {
+    const statusBar = document.getElementById('statusBar');
+    statusBar.style.background = data.status === 'success' ? '#00cc00' : '#cc0000';
+    statusBar.textContent = data.status === 'success' ? '✅ Complete!' : '❌ Failed';
+});
+</script>
+{% endblock %}

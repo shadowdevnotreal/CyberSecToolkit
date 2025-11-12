@@ -4,9 +4,9 @@
 
 {% block content %}
 <div class="card">
-    <h2 style="color: #ff0000;">💥 Stress Tests (Admin Only)</h2>
+    <h2 style="color: #ff0000;">💥 Adaptive Stress Tests</h2>
     <p style="margin: 1rem 0; color: #ff6666;">
-        🔴 ADMIN ACCESS REQUIRED - Performance Testing Tools
+        Performance testing with ML-based anomaly detection
     </p>
 
     <div class="alert alert-error" style="margin: 1.5rem 0;">
@@ -14,40 +14,126 @@
         Always ensure you have explicit permission before running stress tests on any system.
     </div>
 
-    <div class="alert alert-warning" style="margin: 1.5rem 0;">
-        <strong>Note:</strong> This is a web interface placeholder. Use the CLI tool for full capabilities:<br>
-        <code style="color: #00ff00;">./CyberSecToolKit.sh</code> → Admin Options
+    <form id="stressTestForm" style="margin: 2rem 0;">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #00ffff; margin-bottom: 0.5rem;">Target:</label>
+            <input type="text" id="target" name="target" value="localhost"
+                   style="width: 100%; padding: 0.5rem; background: #1a1a2e; color: #00ff00; border: 1px solid #00ff00; border-radius: 4px;"
+                   placeholder="localhost or IP address">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #00ffff; margin-bottom: 0.5rem;">Initial Threads:</label>
+            <input type="number" id="initial_threads" name="initial_threads" value="10" min="1" max="100"
+                   style="width: 100%; padding: 0.5rem; background: #1a1a2e; color: #00ff00; border: 1px solid #00ff00; border-radius: 4px;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #00ffff; margin-bottom: 0.5rem;">Max Threads:</label>
+            <input type="number" id="max_threads" name="max_threads" value="50" min="1" max="200"
+                   style="width: 100%; padding: 0.5rem; background: #1a1a2e; color: #00ff00; border: 1px solid #00ff00; border-radius: 4px;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #00ffff; margin-bottom: 0.5rem;">Duration (seconds):</label>
+            <input type="number" id="duration" name="duration" value="60" min="10" max="600"
+                   style="width: 100%; padding: 0.5rem; background: #1a1a2e; color: #00ff00; border: 1px solid #00ff00; border-radius: 4px;">
+        </div>
+
+        <button type="submit" class="btn" style="background: #ff0000; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer;">
+            🚀 Run Stress Test
+        </button>
+        <button type="button" id="clearOutput" class="btn" style="background: #666; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; margin-left: 1rem;">
+            Clear Output
+        </button>
+    </form>
+
+    <div id="outputSection" style="display: none; margin-top: 2rem;">
+        <h3 style="color: #00ffff; margin-bottom: 1rem;">Test Output:</h3>
+        <div id="outputConsole" style="background: #000; color: #00ff00; padding: 1rem; border-radius: 4px; font-family: monospace; white-space: pre-wrap; max-height: 500px; overflow-y: auto; border: 1px solid #00ff00;">
+        </div>
+        <div id="statusBar" style="margin-top: 1rem; padding: 0.75rem; border-radius: 4px; display: none;"></div>
     </div>
 
-    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Test Types</h3>
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Test Features</h3>
     <ul style="line-height: 2;">
-        <li><strong>Network Stress:</strong> Bandwidth and latency testing</li>
-        <li><strong>CPU Load:</strong> Processor performance under stress</li>
-        <li><strong>Memory Pressure:</strong> RAM allocation testing</li>
-        <li><strong>Disk I/O:</strong> Storage performance analysis</li>
-        <li><strong>Concurrent Connections:</strong> Network socket testing</li>
-    </ul>
-
-    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Metrics Collected</h3>
-    <ul style="line-height: 2;">
-        <li>📊 CPU usage and temperature</li>
-        <li>💾 Memory consumption patterns</li>
-        <li>🌐 Network throughput and latency</li>
-        <li>💽 Disk I/O performance</li>
-        <li>⏱️ Response times and bottlenecks</li>
-    </ul>
-
-    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Safety Features</h3>
-    <ul style="line-height: 2;">
-        <li>✅ Automatic resource limits</li>
-        <li>✅ Emergency stop mechanisms</li>
-        <li>✅ Real-time monitoring</li>
-        <li>✅ Gradual ramp-up/ramp-down</li>
-        <li>✅ Post-test system validation</li>
+        <li><strong>Adaptive Load Testing:</strong> Gradually increases load until anomalies detected</li>
+        <li><strong>ML-Based Detection:</strong> Uses Isolation Forest to identify performance anomalies</li>
+        <li><strong>Real-Time Metrics:</strong> Monitors latency, CPU, and memory usage</li>
+        <li><strong>Safe Thresholds:</strong> Stops automatically when system limits reached</li>
+        <li><strong>JSON Reports:</strong> Saves detailed results to logs/stress_test_*.json</li>
     </ul>
 
     <p style="margin-top: 2rem;">
         <a href="{{ url_for('dashboard') }}" class="btn">← Back to Dashboard</a>
     </p>
 </div>
+
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+const socket = io();
+const form = document.getElementById('stressTestForm');
+const outputSection = document.getElementById('outputSection');
+const outputConsole = document.getElementById('outputConsole');
+const statusBar = document.getElementById('statusBar');
+const clearBtn = document.getElementById('clearOutput');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = {
+        target: document.getElementById('target').value,
+        initial_threads: document.getElementById('initial_threads').value,
+        max_threads: document.getElementById('max_threads').value,
+        duration: document.getElementById('duration').value
+    };
+
+    // Show output section
+    outputSection.style.display = 'block';
+    outputConsole.textContent = '[*] Starting stress test...\n';
+    statusBar.style.display = 'block';
+    statusBar.style.background = '#0066cc';
+    statusBar.style.color = 'white';
+    statusBar.textContent = '⏳ Test in progress...';
+
+    try {
+        const response = await fetch('/api/run_stress_test', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+        outputConsole.textContent += `${result.message}\n`;
+    } catch (error) {
+        outputConsole.textContent += `[ERROR] ${error.message}\n`;
+        statusBar.style.background = '#cc0000';
+        statusBar.textContent = '❌ Error starting test';
+    }
+});
+
+clearBtn.addEventListener('click', () => {
+    outputConsole.textContent = '';
+    statusBar.style.display = 'none';
+});
+
+// Listen for real-time output
+socket.on('script_output', (data) => {
+    outputConsole.textContent += data.data;
+    outputConsole.scrollTop = outputConsole.scrollHeight;
+});
+
+// Listen for completion
+socket.on('script_complete', (data) => {
+    if (data.status === 'success') {
+        statusBar.style.background = '#00cc00';
+        statusBar.textContent = '✅ Test completed successfully!';
+    } else {
+        statusBar.style.background = '#cc0000';
+        statusBar.textContent = '❌ Test failed or encountered errors';
+    }
+});
+</script>
 {% endblock %}

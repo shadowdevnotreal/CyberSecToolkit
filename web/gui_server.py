@@ -12,6 +12,9 @@ import json
 import os
 import time
 import datetime
+import subprocess
+import threading
+import sys
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'cybersec_toolkit_secret_key_change_in_production')
@@ -142,6 +145,31 @@ def threat_simulations():
 def stress_tests():
     return render_template('stress_tests.html', role=current_user.role)
 
+@app.route('/anomaly_detection')
+@login_required
+def anomaly_detection_page():
+    return render_template('anomaly_detection.html', role=current_user.role)
+
+@app.route('/threat_classification')
+@login_required
+def threat_classification_page():
+    return render_template('threat_classification.html', role=current_user.role)
+
+@app.route('/data_management')
+@login_required
+def data_management_page():
+    return render_template('data_management.html', role=current_user.role)
+
+@app.route('/groq_analysis')
+@login_required
+def groq_analysis_page():
+    return render_template('groq_analysis.html', role=current_user.role)
+
+@app.route('/reports')
+@login_required
+def reports_page():
+    return render_template('reports.html', role=current_user.role)
+
 # API endpoints for real-time metrics
 @app.route('/api/metrics')
 @login_required
@@ -153,6 +181,235 @@ def api_metrics():
         "timestamp": datetime.datetime.now().isoformat()
     }
     return jsonify(metrics)
+
+# Helper function to run scripts and stream output
+def run_script_with_output(script_path, args):
+    """Run a Python script and emit output to all connected clients via SocketIO"""
+    try:
+        # Get absolute path relative to project root
+        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        script_full_path = os.path.join(project_root, script_path.lstrip('../'))
+
+        cmd = [sys.executable, script_full_path] + args
+        process = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+            universal_newlines=True,
+            cwd=project_root
+        )
+
+        # Stream output line by line
+        for line in process.stdout:
+            socketio.emit('script_output', {'data': line}, broadcast=True)
+
+        process.wait()
+
+        # Send completion message
+        if process.returncode == 0:
+            socketio.emit('script_complete', {'status': 'success', 'code': process.returncode}, broadcast=True)
+        else:
+            socketio.emit('script_complete', {'status': 'error', 'code': process.returncode}, broadcast=True)
+
+    except Exception as e:
+        socketio.emit('script_output', {'data': f'\n[ERROR] {str(e)}\n'}, broadcast=True)
+        socketio.emit('script_complete', {'status': 'error', 'message': str(e)}, broadcast=True)
+
+# API endpoint for reconnaissance tests
+@app.route('/api/run_reconnaissance', methods=['POST'])
+@login_required
+def api_run_reconnaissance():
+    data = request.json
+    target = data.get('target', '')
+    scan_type = data.get('scan_type', 'quick')
+
+    if not target:
+        return jsonify({'status': 'error', 'message': 'Target is required'}), 400
+
+    log_security_event(current_user.id, 'reconnaissance', target)
+
+    # Run script in background thread
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=('../scripts/reconnaissance_tests.py', ['--target', target, '--scan-type', scan_type])
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': 'Reconnaissance scan started'})
+
+# API endpoint for vulnerability scans
+@app.route('/api/run_vulnerability_scan', methods=['POST'])
+@login_required
+def api_run_vulnerability_scan():
+    data = request.json
+    target = data.get('target', '')
+    scan_type = data.get('scan_type', 'quick')
+
+    if not target:
+        return jsonify({'status': 'error', 'message': 'Target is required'}), 400
+
+    log_security_event(current_user.id, 'vulnerability_scan', target)
+
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=('../scripts/vulnerability_scans.py', [target, scan_type])
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': 'Vulnerability scan started'})
+
+# API endpoint for threat simulations
+@app.route('/api/run_threat_simulation', methods=['POST'])
+@login_required
+def api_run_threat_simulation():
+    data = request.json
+    sim_type = data.get('type', 'sql')
+
+    log_security_event(current_user.id, 'threat_simulation', sim_type)
+
+    script_map = {
+        'sql': '../scripts/sql_injection_test.py',
+        'ddos': '../scripts/ddos_simulation.py'
+    }
+
+    script = script_map.get(sim_type)
+    if not script:
+        return jsonify({'status': 'error', 'message': 'Invalid simulation type'}), 400
+
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=(script, [])
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': f'{sim_type.upper()} simulation started'})
+
+# API endpoint for stress tests
+@app.route('/api/run_stress_test', methods=['POST'])
+@login_required
+def api_run_stress_test():
+    data = request.json
+    target = data.get('target', 'localhost')
+    initial_threads = data.get('initial_threads', '10')
+    max_threads = data.get('max_threads', '50')
+    duration = data.get('duration', '60')
+
+    log_security_event(current_user.id, 'stress_test', target)
+
+    args = [
+        '--target', target,
+        '--initial-threads', str(initial_threads),
+        '--max-threads', str(max_threads),
+        '--duration', str(duration)
+    ]
+
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=('../scripts/distributed_controller.py', args)
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': 'Stress test started'})
+
+# API endpoint for report generation
+@app.route('/api/generate_report', methods=['POST'])
+@login_required
+def api_generate_report():
+    log_security_event(current_user.id, 'generate_report', 'all')
+
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=('../scripts/generate_reports.py', [])
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': 'Report generation started'})
+
+# API endpoint for anomaly detection
+@app.route('/api/run_anomaly_detection', methods=['POST'])
+@login_required
+def api_run_anomaly_detection():
+    data = request.json
+    data_file = data.get('data_file', '')
+
+    log_security_event(current_user.id, 'anomaly_detection', data_file or 'default')
+
+    args = ['--data-file', data_file] if data_file else []
+
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=('../scripts/anomaly_detection.py', args)
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': 'Anomaly detection started'})
+
+# API endpoint for threat classification
+@app.route('/api/run_threat_classification', methods=['POST'])
+@login_required
+def api_run_threat_classification():
+    log_security_event(current_user.id, 'threat_classification', 'ml_model')
+
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=('../scripts/threat_classification.py', [])
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': 'Threat classification started'})
+
+# API endpoint for data management
+@app.route('/api/run_data_management', methods=['POST'])
+@login_required
+def api_run_data_management():
+    data = request.json
+    operation = data.get('operation', 'aggregate')
+
+    log_security_event(current_user.id, 'data_management', operation)
+
+    script_map = {
+        'aggregate': '../scripts/data_aggregator.py',
+        'generate': '../scripts/generate_training_data.py',
+        'visualize': '../scripts/generate_visualizations.py'
+    }
+
+    script = script_map.get(operation)
+    if not script:
+        return jsonify({'status': 'error', 'message': 'Invalid operation'}), 400
+
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=(script, [])
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': f'{operation.capitalize()} operation started'})
+
+# API endpoint for Groq AI analysis
+@app.route('/api/run_groq_analysis', methods=['POST'])
+@login_required
+def api_run_groq_analysis():
+    data = request.json
+    data_file = data.get('data_file', '')
+    analysis_type = data.get('analysis_type', 'network')
+
+    log_security_event(current_user.id, 'groq_analysis', analysis_type)
+
+    args = []
+    if data_file:
+        args.extend(['--data-file', data_file])
+    if analysis_type:
+        args.extend(['--analysis-type', analysis_type])
+
+    thread = threading.Thread(
+        target=run_script_with_output,
+        args=('../scripts/groq_analysis.py', args)
+    )
+    thread.start()
+
+    return jsonify({'status': 'started', 'message': 'Groq AI analysis started'})
 
 # WebSocket handlers for real-time updates
 @socketio.on('connect')

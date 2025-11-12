@@ -4,9 +4,9 @@
 
 {% block content %}
 <div class="card">
-    <h2 style="color: #ff0000;">⚔️ Threat Simulations (Admin Only)</h2>
+    <h2 style="color: #ff0000;">⚔️ Threat Simulations</h2>
     <p style="margin: 1rem 0; color: #ff6666;">
-        🔴 ADMIN ACCESS REQUIRED - Offensive Security Tools
+        ⚠️ AUTHORIZED TESTING ONLY - Educational purposes
     </p>
 
     <div class="alert alert-error" style="margin: 1.5rem 0;">
@@ -14,30 +14,84 @@
         Always ensure you have explicit permission before running any offensive security tests.
     </div>
 
-    <div class="alert alert-warning" style="margin: 1.5rem 0;">
-        <strong>Note:</strong> This is a web interface placeholder. Use the CLI tool for simulations:<br>
-        <code style="color: #00ff00;">./CyberSecToolKit.sh</code> → Admin Options (7-12)
+    <form id="threatSimForm" style="margin: 2rem 0;">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #00ffff; margin-bottom: 0.5rem;">Simulation Type:</label>
+            <select id="sim_type" name="sim_type"
+                    style="width: 100%; padding: 0.5rem; background: #1a1a2e; color: #00ff00; border: 1px solid #00ff00; border-radius: 4px;">
+                <option value="sql">SQL Injection Test</option>
+                <option value="ddos">DDoS Simulation</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn" style="background: #cc0000; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+            ⚔️ Run Simulation
+        </button>
+        <button type="button" id="clearOutput" class="btn" style="background: #666; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; margin-left: 1rem;">
+            Clear Output
+        </button>
+    </form>
+
+    <div id="outputSection" style="display: none; margin-top: 2rem;">
+        <h3 style="color: #00ffff; margin-bottom: 1rem;">Simulation Output:</h3>
+        <div id="outputConsole" style="background: #000; color: #00ff00; padding: 1rem; border-radius: 4px; font-family: monospace; white-space: pre-wrap; max-height: 500px; overflow-y: auto; border: 1px solid #00ff00;">
+        </div>
+        <div id="statusBar" style="margin-top: 1rem; padding: 0.75rem; border-radius: 4px; display: none;"></div>
     </div>
-
-    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Available Simulations</h3>
-    <ul style="line-height: 2;">
-        <li><strong>SQL Injection Tests:</strong> Test web application SQL security</li>
-        <li><strong>DDoS Simulation:</strong> Controlled stress testing</li>
-        <li><strong>Phishing Campaigns:</strong> Social engineering awareness training</li>
-        <li><strong>Malware Simulation:</strong> Controlled threat environment testing</li>
-    </ul>
-
-    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Safety Protocols</h3>
-    <ul style="line-height: 2;">
-        <li>✅ Target authorization verification required</li>
-        <li>✅ Whitelisted targets only</li>
-        <li>✅ Full audit logging enabled</li>
-        <li>✅ Automatic safety limits enforced</li>
-        <li>✅ Educational context required</li>
-    </ul>
 
     <p style="margin-top: 2rem;">
         <a href="{{ url_for('dashboard') }}" class="btn">← Back to Dashboard</a>
     </p>
 </div>
+
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+const socket = io();
+const form = document.getElementById('threatSimForm');
+const outputSection = document.getElementById('outputSection');
+const outputConsole = document.getElementById('outputConsole');
+const statusBar = document.getElementById('statusBar');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = {
+        type: document.getElementById('sim_type').value
+    };
+
+    outputSection.style.display = 'block';
+    outputConsole.textContent = '[*] Starting threat simulation...\n';
+    statusBar.style.display = 'block';
+    statusBar.style.background = '#cc0066';
+    statusBar.textContent = '⏳ Running simulation...';
+
+    try {
+        const response = await fetch('/api/run_threat_simulation', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+        outputConsole.textContent += result.status === 'error' ? `[ERROR] ${result.message}\n` : `${result.message}\n`;
+    } catch (error) {
+        outputConsole.textContent += `[ERROR] ${error.message}\n`;
+    }
+});
+
+document.getElementById('clearOutput').addEventListener('click', () => {
+    outputConsole.textContent = '';
+    statusBar.style.display = 'none';
+});
+
+socket.on('script_output', (data) => {
+    outputConsole.textContent += data.data;
+    outputConsole.scrollTop = outputConsole.scrollHeight;
+});
+
+socket.on('script_complete', (data) => {
+    statusBar.style.background = data.status === 'success' ? '#00cc00' : '#cc0000';
+    statusBar.textContent = data.status === 'success' ? '✅ Simulation completed!' : '❌ Simulation failed';
+});
+</script>
 {% endblock %}
