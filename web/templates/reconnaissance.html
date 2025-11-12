@@ -10,27 +10,123 @@
     </p>
 
     <div class="alert alert-warning" style="margin: 1.5rem 0;">
-        <strong>Note:</strong> This is a web interface placeholder. Use the CLI tool for full reconnaissance capabilities:<br>
-        <code style="color: #00ff00;">./CyberSecToolKit.sh</code> → Option 1: Reconnaissance Tests
+        <strong>Important:</strong> Only whitelisted targets can be scanned. Unauthorized scanning is illegal.
     </div>
 
-    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Whitelisted Targets</h3>
-    <ul style="line-height: 2;">
-        <li>192.168.56.101</li>
-        <li>192.168.56.102</li>
-        <li>10.0.0.100</li>
-        <li>localhost / 127.0.0.1</li>
-    </ul>
+    <form id="reconForm" style="margin: 2rem 0;">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #00ffff; margin-bottom: 0.5rem;">Target IP/Host:</label>
+            <input type="text" id="target" name="target" required
+                   style="width: 100%; padding: 0.5rem; background: #1a1a2e; color: #00ff00; border: 1px solid #00ff00; border-radius: 4px;"
+                   placeholder="e.g., 192.168.56.101 or localhost">
+            <small style="color: #888; display: block; margin-top: 0.5rem;">
+                Whitelisted: 192.168.56.101, 192.168.56.102, 10.0.0.100, localhost
+            </small>
+        </div>
 
-    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Available Scan Types</h3>
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #00ffff; margin-bottom: 0.5rem;">Scan Type:</label>
+            <select id="scan_type" name="scan_type"
+                    style="width: 100%; padding: 0.5rem; background: #1a1a2e; color: #00ff00; border: 1px solid #00ff00; border-radius: 4px;">
+                <option value="quick">Quick Scan - Fast network discovery</option>
+                <option value="aggressive">Aggressive Scan - Detailed port and service detection</option>
+                <option value="full">Full Scan - Comprehensive analysis with OS detection</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn" style="background: #00ff00; color: black; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+            🚀 Start Reconnaissance
+        </button>
+        <button type="button" id="clearOutput" class="btn" style="background: #666; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; margin-left: 1rem;">
+            Clear Output
+        </button>
+    </form>
+
+    <div id="outputSection" style="display: none; margin-top: 2rem;">
+        <h3 style="color: #00ffff; margin-bottom: 1rem;">Scan Output:</h3>
+        <div id="outputConsole" style="background: #000; color: #00ff00; padding: 1rem; border-radius: 4px; font-family: monospace; white-space: pre-wrap; max-height: 500px; overflow-y: auto; border: 1px solid #00ff00;">
+        </div>
+        <div id="statusBar" style="margin-top: 1rem; padding: 0.75rem; border-radius: 4px; display: none;"></div>
+    </div>
+
+    <h3 style="color: #00ffff; margin: 2rem 0 1rem 0;">Scan Information</h3>
     <ul style="line-height: 2;">
-        <li><strong>Quick Scan:</strong> Fast network discovery</li>
-        <li><strong>Aggressive Scan:</strong> Detailed port and service detection</li>
-        <li><strong>Full Scan:</strong> Comprehensive analysis with OS detection</li>
+        <li><strong>Quick Scan:</strong> Fast port scanning and basic host discovery</li>
+        <li><strong>Aggressive Scan:</strong> Service version detection, OS fingerprinting</li>
+        <li><strong>Full Scan:</strong> Comprehensive scan with all NSE scripts</li>
     </ul>
 
     <p style="margin-top: 2rem;">
         <a href="{{ url_for('dashboard') }}" class="btn">← Back to Dashboard</a>
     </p>
 </div>
+
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+const socket = io();
+const form = document.getElementById('reconForm');
+const outputSection = document.getElementById('outputSection');
+const outputConsole = document.getElementById('outputConsole');
+const statusBar = document.getElementById('statusBar');
+const clearBtn = document.getElementById('clearOutput');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = {
+        target: document.getElementById('target').value,
+        scan_type: document.getElementById('scan_type').value
+    };
+
+    outputSection.style.display = 'block';
+    outputConsole.textContent = '[*] Starting reconnaissance scan...\n';
+    statusBar.style.display = 'block';
+    statusBar.style.background = '#0066cc';
+    statusBar.style.color = 'white';
+    statusBar.textContent = '⏳ Scan in progress...';
+
+    try {
+        const response = await fetch('/api/run_reconnaissance', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+        if (result.status === 'error') {
+            outputConsole.textContent += `[ERROR] ${result.message}\n`;
+            statusBar.style.background = '#cc0000';
+            statusBar.textContent = '❌ ' + result.message;
+        } else {
+            outputConsole.textContent += `${result.message}\n`;
+        }
+    } catch (error) {
+        outputConsole.textContent += `[ERROR] ${error.message}\n`;
+        statusBar.style.background = '#cc0000';
+        statusBar.textContent = '❌ Error starting scan';
+    }
+});
+
+clearBtn.addEventListener('click', () => {
+    outputConsole.textContent = '';
+    statusBar.style.display = 'none';
+});
+
+socket.on('script_output', (data) => {
+    outputConsole.textContent += data.data;
+    outputConsole.scrollTop = outputConsole.scrollHeight;
+});
+
+socket.on('script_complete', (data) => {
+    if (data.status === 'success') {
+        statusBar.style.background = '#00cc00';
+        statusBar.textContent = '✅ Scan completed successfully!';
+    } else {
+        statusBar.style.background = '#cc0000';
+        statusBar.textContent = '❌ Scan failed or encountered errors';
+    }
+});
+</script>
 {% endblock %}
