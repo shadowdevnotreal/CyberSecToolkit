@@ -84,9 +84,24 @@ def logout():
     logout_user()
     return redirect(url_for('login'))
 
+@app.route('/soc_dashboard')
+@login_required
+def soc_dashboard():
+    """Security Operations Center Dashboard - Main threat intelligence view"""
+    return render_template('soc_dashboard.html',
+                         username=current_user.id,
+                         role=current_user.role)
+
 @app.route('/dashboard')
 @login_required
 def dashboard():
+    # Redirect to SOC dashboard by default
+    return redirect(url_for('soc_dashboard'))
+
+@app.route('/dashboard/classic')
+@login_required
+def classic_dashboard():
+    """Classic dashboard with system metrics"""
     # Get system metrics
     cpu_usage = psutil.cpu_percent(interval=0.1)
     memory = psutil.virtual_memory()
@@ -181,6 +196,122 @@ def api_metrics():
         "timestamp": datetime.datetime.now().isoformat()
     }
     return jsonify(metrics)
+
+@app.route('/api/threat_intelligence')
+@login_required
+def api_threat_intelligence():
+    """Get threat intelligence data for SOC dashboard"""
+    import glob
+    import re
+
+    threats = {
+        'critical': 0,
+        'high': 0,
+        'medium': 0,
+        'low': 0,
+        'total_scans': 0,
+        'total_vulnerabilities': 0,
+        'recent_scans': []
+    }
+
+    # Parse reconnaissance logs
+    recon_logs = glob.glob('./logs/reconnaissance_*.json')
+    threats['total_scans'] += len(recon_logs)
+
+    for log_file in recon_logs[-5:]:  # Last 5 scans
+        try:
+            with open(log_file, 'r') as f:
+                data = json.load(f)
+                threats['recent_scans'].append({
+                    'type': 'reconnaissance',
+                    'timestamp': data.get('timestamp', 'Unknown'),
+                    'target': data.get('target', 'Unknown')
+                })
+        except:
+            pass
+
+    # Parse vulnerability scan logs
+    vuln_log = './logs/vulnerability_scan_results.log'
+    if os.path.exists(vuln_log):
+        with open(vuln_log, 'r') as f:
+            content = f.read()
+            # Count severity keywords
+            threats['critical'] += len(re.findall(r'critical', content, re.IGNORECASE))
+            threats['high'] += len(re.findall(r'high', content, re.IGNORECASE))
+            threats['medium'] += len(re.findall(r'medium', content, re.IGNORECASE))
+            threats['low'] += len(re.findall(r'low', content, re.IGNORECASE))
+
+    # Parse SQL injection logs
+    sql_logs = glob.glob('./logs/sql_injection_*.json')
+    for log_file in sql_logs:
+        try:
+            with open(log_file, 'r') as f:
+                data = json.load(f)
+                vulns = sum(1 for r in data.get('results', []) if r.get('potential_vulnerability'))
+                if vulns > 0:
+                    threats['high'] += vulns
+        except:
+            pass
+
+    threats['total_vulnerabilities'] = (threats['critical'] + threats['high'] +
+                                       threats['medium'] + threats['low'])
+
+    return jsonify(threats)
+
+@app.route('/api/ai_insights')
+@login_required
+def api_ai_insights():
+    """Get AI-powered security insights using Groq"""
+    insights = []
+
+    # Check if Groq is available
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from config import is_service_enabled, get_api_key
+
+        if is_service_enabled('groq'):
+            from groq import Groq
+            api_key = get_api_key('groq')
+
+            if api_key and api_key != "your_groq_api_key_here":
+                client = Groq(api_key=api_key)
+
+                # Generate AI insights based on current system state
+                response = client.chat.completions.create(
+                    model="mixtral-8x7b-32768",
+                    messages=[{
+                        "role": "system",
+                        "content": "You are a cybersecurity AI assistant. Provide 3-5 brief security recommendations."
+                    }, {
+                        "role": "user",
+                        "content": "Analyze current security posture and provide top priority recommendations."
+                    }],
+                    temperature=0.3,
+                    max_tokens=300
+                )
+
+                analysis = response.choices[0].message.content
+                insights = [line.strip() for line in analysis.split('\n') if line.strip()]
+            else:
+                insights = ["⚠️ Groq API key not configured - Add API key to config.yaml for AI insights"]
+        else:
+            insights = ["⚠️ Groq AI not enabled - Enable in config.yaml for AI-powered analysis"]
+    except ImportError:
+        insights = ["⚠️ Groq library not installed - Run: pip install groq"]
+    except Exception as e:
+        insights = [f"⚠️ AI analysis error: {str(e)}"]
+
+    # Fallback to rule-based insights
+    if not insights or len(insights) == 0:
+        insights = [
+            "⚠️ Regular security scans recommended - Schedule daily vulnerability assessments",
+            "✓ Implement network segmentation to limit lateral movement",
+            "⚠️ Review and update firewall rules quarterly",
+            "✓ Enable multi-factor authentication for all administrative accounts",
+            "⚠️ Monitor for unusual login patterns and failed authentication attempts"
+        ]
+
+    return jsonify({'insights': insights})
 
 # Helper function to run scripts and stream output
 def run_script_with_output(script_path, args):
