@@ -6,8 +6,15 @@ Educational ML-based threat categorization
 import sys
 import os
 
-print("[+] Threat Classification Module")
-print("[!] This module requires scikit-learn")
+# Add scripts to path for logging
+sys.path.insert(0, os.path.dirname(__file__))
+from logging_utils import setup_logger
+
+# Setup logging
+logger = setup_logger(__name__, "threat_classification.log")
+
+logger.info("Threat Classification Module initialized")
+logger.info("This module requires scikit-learn")
 
 try:
     import numpy as np
@@ -16,18 +23,18 @@ try:
     from sklearn.model_selection import train_test_split
     HAS_SKLEARN = True
 except ImportError:
-    print("[-] scikit-learn not installed")
-    print("[!] Install with: pip install scikit-learn numpy")
+    logger.warning("scikit-learn not installed")
+    logger.warning("Install with: pip install scikit-learn numpy")
     HAS_SKLEARN = False
 
 def simulate_threat_classification():
     """Educational simulation when ML libraries unavailable."""
-    print("\n[*] Running threat classification simulation...")
-    print("[*] In production, this would:")
-    print("    1. Load labeled security event dataset")
-    print("    2. Train Random Forest classifier")
-    print("    3. Classify threats into categories")
-    print("    4. Provide threat intelligence")
+    logger.info("Running threat classification simulation...")
+    logger.info("In production, this would:")
+    logger.info("    1. Load labeled security event dataset")
+    logger.info("    2. Train Random Forest classifier")
+    logger.info("    3. Classify threats into categories")
+    logger.info("    4. Provide threat intelligence")
 
     results = {
         "timestamp": "2025-01-01 00:00:00",
