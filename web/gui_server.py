@@ -66,8 +66,8 @@ def check_session_timeout():
     Check session timeout and enforce inactivity limits.
     Updates last_activity timestamp on each request.
     """
-    # Skip timeout check for login/logout/static routes
-    if request.endpoint in ['login', 'logout', 'static']:
+    # Skip timeout check for login/logout/static routes and health checks
+    if request.endpoint in ['login', 'logout', 'static', 'health_check', 'readiness_check']:
         return
 
     # Only check timeout for authenticated users
@@ -165,6 +165,70 @@ def logout():
     log_auth_event(username, 'logout')
     logout_user()
     return redirect(url_for('login'))
+
+# Health Check Endpoints (OPS-002)
+@app.route('/health')
+def health_check():
+    """
+    Basic health check endpoint for monitoring.
+    Returns 200 OK if the application is running.
+    No authentication required - used by load balancers and monitoring systems.
+    """
+    return jsonify({
+        'status': 'healthy',
+        'service': 'CyberSecToolKit',
+        'version': '1.0.0',
+        'timestamp': datetime.datetime.now().isoformat()
+    }), 200
+
+@app.route('/ready')
+def readiness_check():
+    """
+    Readiness check endpoint for container orchestration.
+    Returns 200 OK if the application is ready to serve traffic.
+    Checks critical dependencies and configuration.
+    """
+    checks = {
+        'config_loaded': False,
+        'secret_key_configured': False,
+        'auth_service_available': False
+    }
+
+    try:
+        # Check if configuration is loaded
+        checks['config_loaded'] = config is not None
+
+        # Check if secret key is configured
+        checks['secret_key_configured'] = app.secret_key is not None and len(app.secret_key) > 0
+
+        # Check if authorization service is available
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+            from authorization_service import get_auth_service
+            auth = get_auth_service()
+            checks['auth_service_available'] = auth is not None
+        except:
+            checks['auth_service_available'] = False
+
+        # Determine overall readiness
+        all_ready = all(checks.values())
+
+        response = {
+            'status': 'ready' if all_ready else 'not_ready',
+            'service': 'CyberSecToolKit',
+            'checks': checks,
+            'timestamp': datetime.datetime.now().isoformat()
+        }
+
+        return jsonify(response), 200 if all_ready else 503
+
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'service': 'CyberSecToolKit',
+            'error': str(e),
+            'timestamp': datetime.datetime.now().isoformat()
+        }), 503
 
 @app.route('/soc_dashboard')
 @login_required
