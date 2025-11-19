@@ -40,6 +40,7 @@ CyberSecToolKit is a **professional-grade cyber range platform** designed for se
 🔍 Real-Time Scanning      📊 Threat Intelligence    ☁️  Cloud Deployment
 🌐 Network Reconnaissance  📈 Advanced Analytics     🐳 Docker Ready
 💥 Stress Testing          🧠 ML Threat Detection    ⚡ Real-Time Results
+🦅 Cyber Hawk Assistant    📊 3D Visualizations      🔒 Enterprise Security
 ```
 
 ---

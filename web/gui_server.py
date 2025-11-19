@@ -66,8 +66,8 @@ def check_session_timeout():
     Check session timeout and enforce inactivity limits.
     Updates last_activity timestamp on each request.
     """
-    # Skip timeout check for login/logout/static routes
-    if request.endpoint in ['login', 'logout', 'static']:
+    # Skip timeout check for login/logout/static routes and health checks
+    if request.endpoint in ['login', 'logout', 'static', 'health_check', 'readiness_check']:
         return
 
     # Only check timeout for authenticated users
@@ -165,6 +165,70 @@ def logout():
     log_auth_event(username, 'logout')
     logout_user()
     return redirect(url_for('login'))
+
+# Health Check Endpoints (OPS-002)
+@app.route('/health')
+def health_check():
+    """
+    Basic health check endpoint for monitoring.
+    Returns 200 OK if the application is running.
+    No authentication required - used by load balancers and monitoring systems.
+    """
+    return jsonify({
+        'status': 'healthy',
+        'service': 'CyberSecToolKit',
+        'version': '1.0.0',
+        'timestamp': datetime.datetime.now().isoformat()
+    }), 200
+
+@app.route('/ready')
+def readiness_check():
+    """
+    Readiness check endpoint for container orchestration.
+    Returns 200 OK if the application is ready to serve traffic.
+    Checks critical dependencies and configuration.
+    """
+    checks = {
+        'config_loaded': False,
+        'secret_key_configured': False,
+        'auth_service_available': False
+    }
+
+    try:
+        # Check if configuration is loaded
+        checks['config_loaded'] = config is not None
+
+        # Check if secret key is configured
+        checks['secret_key_configured'] = app.secret_key is not None and len(app.secret_key) > 0
+
+        # Check if authorization service is available
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+            from authorization_service import get_auth_service
+            auth = get_auth_service()
+            checks['auth_service_available'] = auth is not None
+        except:
+            checks['auth_service_available'] = False
+
+        # Determine overall readiness
+        all_ready = all(checks.values())
+
+        response = {
+            'status': 'ready' if all_ready else 'not_ready',
+            'service': 'CyberSecToolKit',
+            'checks': checks,
+            'timestamp': datetime.datetime.now().isoformat()
+        }
+
+        return jsonify(response), 200 if all_ready else 503
+
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'service': 'CyberSecToolKit',
+            'error': str(e),
+            'timestamp': datetime.datetime.now().isoformat()
+        }), 503
 
 @app.route('/soc_dashboard')
 @login_required
@@ -666,6 +730,333 @@ def handle_live_metrics_request():
     except Exception as e:
         print(f"[-] Error in live metrics: {e}")
         emit('error', {'message': 'Failed to retrieve metrics'})
+
+# AI Assistant Endpoints (Batch B5 Enhancement - Cyber Hawk)
+@app.route('/api/chat', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def chat_with_ai():
+    """
+    AI chatbot endpoint - Cyber Hawk assistant
+    Provides natural language interface to all toolkit features
+    """
+    try:
+        data = request.get_json()
+        user_message = data.get('message', '').strip()
+
+        if not user_message:
+            return jsonify({'success': False, 'error': 'Message required'}), 400
+
+        # Import AI assistant
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from ai_assistant import get_assistant
+
+        assistant = get_assistant()
+        response = assistant.chat(user_message, user_id=current_user.id)
+
+        return jsonify(response), 200 if response['success'] else 500
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'AI assistant error: {str(e)}'
+        }), 500
+
+@app.route('/api/explain_report', methods=['POST'])
+@login_required
+@limiter.limit("10 per minute")
+def explain_report():
+    """
+    Explain a security report using AI
+    """
+    try:
+        data = request.get_json()
+        report_data = data.get('report')
+
+        if not report_data:
+            return jsonify({'success': False, 'error': 'Report data required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from ai_assistant import get_assistant
+
+        assistant = get_assistant()
+        response = assistant.explain_report(report_data)
+
+        return jsonify(response), 200 if response['success'] else 500
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Report explanation error: {str(e)}'
+        }), 500
+
+@app.route('/api/execute_command', methods=['POST'])
+@login_required
+@limiter.limit("10 per minute")
+def execute_command():
+    """
+    Execute toolkit command via AI assistant
+    Requires proper authorization
+    """
+    try:
+        data = request.get_json()
+        command = data.get('command', '').strip()
+
+        if not command:
+            return jsonify({'success': False, 'error': 'Command required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from ai_assistant import get_assistant
+
+        assistant = get_assistant()
+        response = assistant.execute_command(command, user_id=current_user.id)
+
+        # Log command execution attempt
+        log_security_event(current_user.id, 'ai_command_execution', command)
+
+        return jsonify(response), 200 if response['success'] else 400
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Command execution error: {str(e)}'
+        }), 500
+
+
+# ============================================================================
+# VISUALIZATION API ENDPOINTS (Batch B6)
+# ============================================================================
+
+@app.route('/api/visualize/network', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_network():
+    """
+    Create interactive 3D network topology visualization
+
+    Request JSON:
+    {
+        "nodes": [{"id": "node1", "label": "Server", "type": "server", "status": "active"}, ...],
+        "edges": [{"source": "node1", "target": "node2", "weight": 10}, ...],
+        "title": "Network Topology"
+    }
+    """
+    try:
+        data = request.get_json()
+        nodes = data.get('nodes', [])
+        edges = data.get('edges', [])
+        title = data.get('title', 'Network Topology')
+
+        if not nodes:
+            return jsonify({'success': False, 'error': 'Nodes required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_3d_network_topology(nodes, edges, title)
+
+        log_security_event(current_user.id, 'visualization_created', 'network_topology')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Network visualization error: {str(e)}'
+        }), 500
+
+
+@app.route('/api/visualize/threats', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_threats():
+    """
+    Create threat intelligence heatmap
+
+    Request JSON:
+    {
+        "threat_data": {...},  # DataFrame-compatible dict or values
+        "title": "Threat Heatmap"
+    }
+    """
+    try:
+        data = request.get_json()
+        threat_data = data.get('threat_data', {})
+        title = data.get('title', 'Threat Intelligence Heatmap')
+
+        if not threat_data:
+            return jsonify({'success': False, 'error': 'Threat data required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_threat_heatmap(threat_data, title)
+
+        log_security_event(current_user.id, 'visualization_created', 'threat_heatmap')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Threat visualization error: {str(e)}'
+        }), 500
+
+
+@app.route('/api/visualize/metrics', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_metrics():
+    """
+    Create real-time SOC/NOC metrics dashboard
+
+    Request JSON:
+    {
+        "metrics_history": [
+            {
+                "timestamp": "2025-11-19T10:00:00",
+                "cpu_usage": 45.2,
+                "memory_usage": 62.1,
+                "network_traffic": 150.3,
+                "threat_events": 3
+            },
+            ...
+        ]
+    }
+    """
+    try:
+        data = request.get_json()
+        metrics_history = data.get('metrics_history', [])
+
+        if not metrics_history:
+            return jsonify({'success': False, 'error': 'Metrics history required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_realtime_metrics_dashboard(metrics_history)
+
+        log_security_event(current_user.id, 'visualization_created', 'metrics_dashboard')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Metrics visualization error: {str(e)}'
+        }), 500
+
+
+@app.route('/api/visualize/attacks', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_attacks():
+    """
+    Create 3D attack pattern visualization
+
+    Request JSON:
+    {
+        "attack_data": [
+            {"x": 1, "y": 2, "z": 3, "type": "SQL Injection", "severity": "high", "size": 15},
+            ...
+        ]
+    }
+    """
+    try:
+        data = request.get_json()
+        attack_data = data.get('attack_data', [])
+
+        if not attack_data:
+            return jsonify({'success': False, 'error': 'Attack data required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_attack_pattern_3d(attack_data)
+
+        log_security_event(current_user.id, 'visualization_created', 'attack_pattern')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Attack visualization error: {str(e)}'
+        }), 500
+
+
+@app.route('/api/visualize/timeline', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_timeline():
+    """
+    Create interactive security events timeline
+
+    Request JSON:
+    {
+        "events": [
+            {
+                "timestamp": "2025-11-19T10:00:00",
+                "event_type": "Login Attempt",
+                "severity": "info",
+                "description": "Failed login from 192.168.1.100"
+            },
+            ...
+        ]
+    }
+    """
+    try:
+        data = request.get_json()
+        events = data.get('events', [])
+
+        if not events:
+            return jsonify({'success': False, 'error': 'Events required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_security_timeline(events)
+
+        log_security_event(current_user.id, 'visualization_created', 'security_timeline')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Timeline visualization error: {str(e)}'
+        }), 500
+
 
 if __name__ == '__main__':
     # Ensure necessary directories exist
