@@ -15,6 +15,10 @@ from functools import wraps
 # Add scripts to path
 sys.path.insert(0, str(Path(__file__).parent))
 from config import config
+from logging_utils import setup_logger
+
+# Setup logging
+logger = setup_logger(__name__, 'authorization.log')
 
 class AuthorizationService:
     """Centralized authorization for offensive security operations"""
@@ -41,10 +45,13 @@ class AuthorizationService:
                         network = ipaddress.ip_network(allowed, strict=False)
                         if target_ip in network:
                             return True
-                except:
+                except (ValueError, TypeError) as e:
+                    # Invalid CIDR notation or IP format - skip this entry
+                    logger.debug(f"Invalid CIDR/IP format '{allowed}': {e}")
                     continue
-        except:
-            pass
+        except (ValueError, TypeError) as e:
+            # Target is not a valid IP address - might be hostname
+            logger.debug(f"Target '{target}' is not a valid IP address: {e}")
 
         return False
 

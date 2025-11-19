@@ -190,8 +190,8 @@ try:
                 for entry in entries[:3]:  # Check first 3 entries
                     json.loads(entry)
                 print(f"  ✓ Audit log format is valid JSON")
-            except:
-                print(f"  ✗ Audit log format is invalid")
+            except (json.JSONDecodeError, ValueError) as e:
+                print(f"  ✗ Audit log format is invalid: {e}")
                 all_tests_passed = False
         else:
             print(f"  ⚠ No audit entries yet (run tests to generate)")

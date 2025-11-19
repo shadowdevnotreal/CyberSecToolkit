@@ -23,6 +23,10 @@ from groq import Groq
 sys.path.insert(0, os.path.dirname(__file__))
 from config import config
 from authorization_service import get_auth_service
+from logging_utils import setup_logger
+
+# Setup logging
+logger = setup_logger(__name__, 'ai_assistant.log')
 
 
 class AIAssistant:
@@ -164,8 +168,12 @@ When users ask about executing commands, provide the exact command syntax and re
         if isinstance(report_data, str):
             try:
                 report_data = json.loads(report_data)
-            except:
-                return {'success': False, 'message': 'Invalid report format'}
+            except json.JSONDecodeError as e:
+                logger.error(f"Failed to parse report data as JSON: {e}")
+                return {'success': False, 'message': f'Invalid report format: {str(e)}'}
+            except Exception as e:
+                logger.error(f"Unexpected error parsing report: {e}")
+                return {'success': False, 'message': 'Report parsing failed'}
 
         report_summary = json.dumps(report_data, indent=2)[:3000]  # Limit size
 
