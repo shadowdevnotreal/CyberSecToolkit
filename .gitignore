@@ -27,3 +27,7 @@ models/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Generated visualizations (outputs, not source)
+static/visualizations/*.html
+static/logs/reports/*.html
