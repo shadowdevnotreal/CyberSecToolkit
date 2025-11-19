@@ -14,35 +14,39 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from config import config, is_service_enabled, get_api_key
+from logging_utils import setup_logger
 
-print("[*] Checking Groq API availability...")
+# Setup logging
+logger = setup_logger(__name__, 'groq_analysis.log')
+
+logger.info("Checking Groq API availability...")
 
 try:
     from groq import Groq
     HAS_GROQ = True
-    print("[+] Groq library available")
+    logger.info("Groq library available")
 except ImportError:
     HAS_GROQ = False
-    print("[-] Groq library not installed")
-    print("[!] Install with: pip install groq")
+    logger.warning("Groq library not installed")
+    logger.warning("Install with: pip install groq")
 
 def analyze_network_traffic(data_file):
     """Analyze network traffic data using Groq AI"""
     if not HAS_GROQ:
-        print("[-] Groq library required")
+        logger.warning(" Groq library required")
         return None
 
     if not is_service_enabled('groq'):
-        print("[-] Groq API not enabled in config.yaml")
+        logger.warning(" Groq API not enabled in config.yaml")
         return None
 
     api_key = get_api_key('groq')
     if not api_key or api_key == "your_groq_api_key_here":
-        print("[-] Groq API key not configured")
-        print("[!] Add your API key to config.yaml")
+        logger.warning(" Groq API key not configured")
+        logger.warning(" Add your API key to config.yaml")
         return None
 
-    print(f"[*] Analyzing network traffic from {data_file}...")
+    logger.info(f" Analyzing network traffic from {data_file}...")
 
     try:
         # Load data
@@ -108,7 +112,7 @@ Network Traffic Analysis Summary:
             f.write(analysis)
             f.write("\n")
 
-        print(f"[+] Analysis saved to {output_file}")
+        logger.info(f" Analysis saved to {output_file}")
         print("\n" + "=" * 70)
         print("  AI Analysis Summary")
         print("=" * 70)
@@ -118,7 +122,7 @@ Network Traffic Analysis Summary:
         return output_file
 
     except Exception as e:
-        print(f"[-] Error during analysis: {e}")
+        logger.warning(f" Error during analysis: {e}")
         return None
 
 def analyze_threat_events(data_file):
@@ -130,7 +134,7 @@ def analyze_threat_events(data_file):
     if not api_key or api_key == "your_groq_api_key_here":
         return None
 
-    print(f"[*] Analyzing threat events from {data_file}...")
+    logger.info(f" Analyzing threat events from {data_file}...")
 
     try:
         # Load data
@@ -202,7 +206,7 @@ Threat Events Analysis Summary:
             f.write(analysis)
             f.write("\n")
 
-        print(f"[+] Analysis saved to {output_file}")
+        logger.info(f" Analysis saved to {output_file}")
         print("\n" + "=" * 70)
         print("  AI Analysis Summary")
         print("=" * 70)
@@ -212,21 +216,21 @@ Threat Events Analysis Summary:
         return output_file
 
     except Exception as e:
-        print(f"[-] Error during analysis: {e}")
+        logger.warning(f" Error during analysis: {e}")
         return None
 
 def analyze_logs_with_ai(log_file):
     """Analyze any log file using Groq AI"""
     if not HAS_GROQ or not is_service_enabled('groq'):
-        print("[-] Groq AI not available or not enabled")
+        logger.warning(" Groq AI not available or not enabled")
         return None
 
     api_key = get_api_key('groq')
     if not api_key or api_key == "your_groq_api_key_here":
-        print("[-] Groq API key not configured")
+        logger.warning(" Groq API key not configured")
         return None
 
-    print(f"[*] Analyzing log file: {log_file}...")
+    logger.info(f" Analyzing log file: {log_file}...")
 
     try:
         # Read log file (last 100 lines)
@@ -273,7 +277,7 @@ def analyze_logs_with_ai(log_file):
             f.write(analysis)
             f.write("\n")
 
-        print(f"[+] Analysis saved to {output_file}")
+        logger.info(f" Analysis saved to {output_file}")
         print("\n" + "=" * 70)
         print("  AI Analysis")
         print("=" * 70)
@@ -283,7 +287,7 @@ def analyze_logs_with_ai(log_file):
         return output_file
 
     except Exception as e:
-        print(f"[-] Error during analysis: {e}")
+        logger.warning(f" Error during analysis: {e}")
         return None
 
 def main():
@@ -293,23 +297,23 @@ def main():
     print()
 
     if not HAS_GROQ:
-        print("[-] Groq library not installed")
-        print("[!] Install with: pip install groq")
+        logger.warning(" Groq library not installed")
+        logger.warning(" Install with: pip install groq")
         return 1
 
     if not is_service_enabled('groq'):
-        print("[-] Groq API not enabled in config.yaml")
-        print("[!] Set groq.enabled to true in config.yaml")
+        logger.warning(" Groq API not enabled in config.yaml")
+        logger.warning(" Set groq.enabled to true in config.yaml")
         return 1
 
     api_key = get_api_key('groq')
     if not api_key or api_key == "your_groq_api_key_here":
-        print("[-] Groq API key not configured")
-        print("[!] Add your API key to config.yaml")
-        print("[*] Get API key from: https://console.groq.com/")
+        logger.warning(" Groq API key not configured")
+        logger.warning(" Add your API key to config.yaml")
+        logger.info(" Get API key from: https://console.groq.com/")
         return 1
 
-    print("[+] Groq AI configured and ready")
+    logger.info(" Groq AI configured and ready")
     print()
 
     # Check for available data
@@ -345,10 +349,10 @@ def main():
 
     if analyses_done == 0:
         print("\n[!] No data files found to analyze")
-        print("[!] Run training data generation first (option 8 → 2)")
+        logger.warning(" Run training data generation first (option 8 → 2)")
     else:
         print(f"\n[+] Completed {analyses_done} AI analysis tasks")
-        print("[+] Results saved to ./logs/ai_analysis/")
+        logger.info(" Results saved to ./logs/ai_analysis/")
 
     return 0
 

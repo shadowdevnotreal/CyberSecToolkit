@@ -24,6 +24,10 @@ import html
 # Load configuration
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
 from config import config
+from logging_utils import setup_logger
+
+# Setup logging
+logger = setup_logger(__name__, 'web_dashboard.log')
 
 app = Flask(__name__)
 # Use secure secret key from config.yaml
@@ -96,6 +100,21 @@ login_manager.init_app(app)
 login_manager.login_view = 'login'
 
 class User(UserMixin):
+    """
+    User model for Flask-Login authentication.
+
+    Represents an authenticated user in the CyberSecToolKit web dashboard.
+    All users are vetted security professionals with admin access to offensive tools.
+
+    Attributes:
+        id (str): Unique user identifier (username from config.yaml)
+        role (str): User role, defaults to 'admin' for all authorized users
+
+    Note:
+        This is a security-focused application where all authenticated users
+        have full administrative access to penetration testing tools.
+        Implement granular RBAC if multiple access levels are needed.
+    """
     def __init__(self, id, role='admin'):
         self.id = id
         self.role = role
@@ -696,17 +715,17 @@ def handle_connect():
     Rejects unauthenticated connections for security.
     """
     if not current_user.is_authenticated:
-        print(f"[-] Unauthorized SocketIO connection attempt from {request.sid}")
+        logger.warning(f"Unauthorized SocketIO connection attempt from {request.sid}")
         return False  # Reject connection
 
-    print(f"[+] Authenticated client connected: {request.sid} (user: {current_user.id})")
+    logger.info(f"Authenticated client connected: {request.sid} (user: {current_user.id})")
     return True
 
 @socketio.on('disconnect')
 def handle_disconnect():
     """Handle client disconnection"""
     user_info = current_user.id if current_user.is_authenticated else 'unauthenticated'
-    print(f"[+] Client disconnected: {request.sid} (user: {user_info})")
+    logger.info(f"Client disconnected: {request.sid} (user: {user_info})")
 
 @socketio.on('request_live_metrics')
 def handle_live_metrics_request():
@@ -715,7 +734,7 @@ def handle_live_metrics_request():
     Requires authentication - only authenticated users can request metrics.
     """
     if not current_user.is_authenticated:
-        print(f"[-] Unauthorized metrics request from {request.sid}")
+        logger.warning(f"Unauthorized metrics request from {request.sid}")
         emit('error', {'message': 'Authentication required'})
         return
 
@@ -728,7 +747,7 @@ def handle_live_metrics_request():
         }
         emit('update_metrics', metrics)
     except Exception as e:
-        print(f"[-] Error in live metrics: {e}")
+        logger.error(f"Error in live metrics: {e}")
         emit('error', {'message': 'Failed to retrieve metrics'})
 
 # AI Assistant Endpoints (Batch B5 Enhancement - Cyber Hawk)
