@@ -9,6 +9,18 @@
 [![Python](https://img.shields.io/badge/python-3.9+-yellow.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
 
+---
+
+### ⚠️ **CRITICAL WARNING - AUTHORIZED USE ONLY** ⚠️
+
+**This is a professional offensive security toolkit containing real penetration testing tools.**
+
+**YOU MUST have written authorization before conducting ANY security testing.**
+
+**Unauthorized access to computer systems is ILLEGAL and punishable by law.**
+
+---
+
 **🚀 Red Team | Blue Team | Purple Team - We Don't Discriminate! 🚀**
 
 *A comprehensive penetration testing and security operations platform for security professionals and researchers. Fire up your own cyber range and conduct real offensive security operations on authorized infrastructure.*

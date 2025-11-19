@@ -29,14 +29,16 @@ resource "google_compute_instance" "cybertoolkit" {
 }
 
 resource "google_compute_firewall" "cybertoolkit_firewall" {
-  name    = "${var.project_name}-firewall"
-  network = "default"
+  name        = "${var.project_name}-firewall"
+  network     = "default"
+  description = "Firewall rules for CyberSecToolKit - Offensive Security Platform"
 
   allow {
     protocol = "tcp"
     ports    = ["22", "80", "443", "5000"]
   }
 
-  source_ranges = ["0.0.0.0/0"]
+  # IMPORTANT: Customize allowed_source_ranges to restrict to your IP
+  source_ranges = var.allowed_source_ranges
   target_tags   = ["cybertoolkit"]
 }
