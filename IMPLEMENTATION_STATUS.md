@@ -218,24 +218,38 @@
   - Export to HTML and JSON formats
   - Cyberpunk-themed professional design
   - Integration with all existing security tools
+- ✅ Intrusion Detection/Prevention System (`scripts/ids_ips_system.py`)
+  - Signature-based detection (15 default signatures)
+  - Anomaly-based detection (rate limiting, statistical analysis)
+  - Real-time log monitoring
+  - Automated threat response (alert, block)
+  - Multi-category threat coverage (SQL injection, XSS, command injection, path traversal, XXE, LDAP injection)
+  - IP blocking with persistence
+  - Alert generation and escalation
+  - Comprehensive reporting
 
 **Deliverables**:
 - `scripts/password_cracking.py` - 319 lines, comprehensive password testing
 - `scripts/packet_analyzer.py` - 328 lines, network traffic analysis
 - `scripts/enhanced_reporting.py` - 900+ lines, professional reporting engine
 - `scripts/web_app_security.py` - 700+ lines, web application vulnerability scanner
+- `scripts/ids_ips_system.py` - 700+ lines, IDS/IPS with 15 threat signatures
 - Interactive HTML reports with Plotly charts
 - JSON data export for external analysis
 - AI-generated executive summaries
 - Comprehensive web app testing (XSS, CSRF, file upload, directory traversal, command injection)
+- Real-time threat detection and automated response
 
 **Impact**:
 - Red Team rating improved: 3/5 → 4.5/5 (VERY STRONG)
+- Blue Team rating improved: 2/5 → 3.5/5 (IDS/IPS automation added)
 - Professional-grade reporting suitable for stakeholder presentations
 - Comprehensive password security assessment capability
 - Network traffic visibility and analysis
 - Web application penetration testing capability (OWASP Top 10 coverage)
-- README roadmap features implemented (4 major features in Batch B7.2)
+- Real-time intrusion detection and prevention
+- Automated threat response and IP blocking
+- README roadmap features implemented (5 major features in Batch B7.2)
 
 ---
 
@@ -322,6 +336,7 @@
 - ✅ `scripts/generate_visualizations.py` - Data visualization
 - ✅ `scripts/monitoring.py` - System monitoring
 - ✅ `scripts/performance_monitor.py` - Performance tracking
+- ✅ `scripts/ids_ips_system.py` - Intrusion Detection/Prevention System (NEW - Batch B7.2)
 
 ### Infrastructure
 - ✅ `scripts/distributed_controller.py` - Distributed testing coordinator
@@ -457,8 +472,9 @@
 - **In Progress**: 0
 - **Pending**: 1.8 (B7.3, B8)
 - **Completion**: 90%
-- **Scripts Implemented**: 29 total
+- **Scripts Implemented**: 30 total
   - Offensive Tools: 8
+  - Blue Team/Defense: 1 (IDS/IPS)
   - Security & Auth: 3
   - Analytics & ML: 3
   - AI & Automation: 1

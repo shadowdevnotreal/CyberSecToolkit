@@ -119,6 +119,7 @@ CyberSecToolKit is a **professional-grade cyber range platform** designed for se
 | **ai_assistant.py** | Cyber Hawk conversational AI | Natural language security guidance |
 | **monitoring.py** | Security event logging | Audit trails and compliance |
 | **performance_monitor.py** | Resource utilization tracking | Performance optimization |
+| **ids_ips_system.py** | Intrusion Detection/Prevention System | Real-time threat detection & automated response |
 
 ---
 
