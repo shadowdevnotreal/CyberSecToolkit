@@ -731,6 +731,97 @@ def handle_live_metrics_request():
         print(f"[-] Error in live metrics: {e}")
         emit('error', {'message': 'Failed to retrieve metrics'})
 
+# AI Assistant Endpoints (Batch B5 Enhancement - Cyber Hawk)
+@app.route('/api/chat', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def chat_with_ai():
+    """
+    AI chatbot endpoint - Cyber Hawk assistant
+    Provides natural language interface to all toolkit features
+    """
+    try:
+        data = request.get_json()
+        user_message = data.get('message', '').strip()
+
+        if not user_message:
+            return jsonify({'success': False, 'error': 'Message required'}), 400
+
+        # Import AI assistant
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from ai_assistant import get_assistant
+
+        assistant = get_assistant()
+        response = assistant.chat(user_message, user_id=current_user.id)
+
+        return jsonify(response), 200 if response['success'] else 500
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'AI assistant error: {str(e)}'
+        }), 500
+
+@app.route('/api/explain_report', methods=['POST'])
+@login_required
+@limiter.limit("10 per minute")
+def explain_report():
+    """
+    Explain a security report using AI
+    """
+    try:
+        data = request.get_json()
+        report_data = data.get('report')
+
+        if not report_data:
+            return jsonify({'success': False, 'error': 'Report data required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from ai_assistant import get_assistant
+
+        assistant = get_assistant()
+        response = assistant.explain_report(report_data)
+
+        return jsonify(response), 200 if response['success'] else 500
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Report explanation error: {str(e)}'
+        }), 500
+
+@app.route('/api/execute_command', methods=['POST'])
+@login_required
+@limiter.limit("10 per minute")
+def execute_command():
+    """
+    Execute toolkit command via AI assistant
+    Requires proper authorization
+    """
+    try:
+        data = request.get_json()
+        command = data.get('command', '').strip()
+
+        if not command:
+            return jsonify({'success': False, 'error': 'Command required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from ai_assistant import get_assistant
+
+        assistant = get_assistant()
+        response = assistant.execute_command(command, user_id=current_user.id)
+
+        # Log command execution attempt
+        log_security_event(current_user.id, 'ai_command_execution', command)
+
+        return jsonify(response), 200 if response['success'] else 400
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Command execution error: {str(e)}'
+        }), 500
+
 if __name__ == '__main__':
     # Ensure necessary directories exist
     os.makedirs('./logs', exist_ok=True)
