@@ -1,0 +1,201 @@
+{
+  "title": "Backup & Restore",
+  "banner": "",
+  "theme": "dracula",
+  "box_style": "bold",
+  "items": [
+    {
+      "label": "Quick Backup",
+      "command": "read -p 'Enter directory to backup: ' dir && tar -czf \"backup-$(basename $dir)-$(date +%Y%m%d-%H%M%S).tar.gz\" \"$dir\" && echo 'Backup created successfully'",
+      "description": "Create timestamped compressed backup"
+    },
+    {
+      "label": "List Backups",
+      "command": "ls -lht *.tar.gz 2>/dev/null | head -20 || echo 'No .tar.gz files found'",
+      "description": "Show all backup archives in current directory"
+    },
+    {
+      "label": "Restore Backup",
+      "command": "read -p 'Enter backup file: ' backup && tar -xzf \"$backup\" && echo 'Backup restored successfully'",
+      "description": "Extract backup archive"
+    },
+    {
+      "label": "Verify Backup",
+      "command": "read -p 'Enter backup file: ' backup && tar -tzf \"$backup\" | head -30",
+      "description": "List contents of backup without extracting"
+    },
+    {
+      "label": "Backup Size",
+      "command": "du -sh *.tar.gz 2>/dev/null || echo 'No backup files found'",
+      "description": "Show size of all backup files"
+    },
+    {
+      "label": "Directory Backup",
+      "submenu": {
+        "title": "Directory Backup Tools",
+        "items": [
+          {
+            "label": "Backup Home Directory",
+            "command": "tar -czf \"home-backup-$(date +%Y%m%d).tar.gz\" --exclude='.cache' --exclude='*.tmp' \"$HOME\" && echo 'Home directory backed up'",
+            "description": "Backup entire home directory (excludes cache)"
+          },
+          {
+            "label": "Backup Current Directory",
+            "command": "tar -czf \"../$(basename $(pwd))-backup-$(date +%Y%m%d).tar.gz\" . && echo 'Current directory backed up to parent folder'",
+            "description": "Backup current working directory"
+          },
+          {
+            "label": "Incremental Backup",
+            "command": "read -p 'Enter directory: ' dir && tar -czf \"incremental-$(date +%Y%m%d).tar.gz\" --newer-mtime='1 day ago' \"$dir\" && echo 'Incremental backup created'",
+            "description": "Backup only files modified in last 24 hours"
+          },
+          {
+            "label": "Sync to Remote",
+            "command": "read -p 'Source dir: ' src && read -p 'Remote (user@host:/path): ' dst && rsync -avz --progress \"$src\" \"$dst\"",
+            "description": "Sync directory to remote server via rsync"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Database Backup",
+      "submenu": {
+        "title": "Database Backup",
+        "items": [
+          {
+            "label": "MySQL Dump",
+            "command": "read -p 'Database name: ' db && mysqldump -u root -p \"$db\" > \"${db}-$(date +%Y%m%d).sql\" && echo 'MySQL dump created'",
+            "description": "Backup MySQL database to SQL file"
+          },
+          {
+            "label": "PostgreSQL Dump",
+            "command": "read -p 'Database name: ' db && pg_dump \"$db\" > \"${db}-$(date +%Y%m%d).sql\" && echo 'PostgreSQL dump created'",
+            "description": "Backup PostgreSQL database"
+          },
+          {
+            "label": "MongoDB Dump",
+            "command": "read -p 'Database name: ' db && mongodump --db=\"$db\" --out=\"mongodb-backup-$(date +%Y%m%d)\" && echo 'MongoDB dump created'",
+            "description": "Backup MongoDB database"
+          },
+          {
+            "label": "SQLite Backup",
+            "command": "read -p 'SQLite file: ' db && sqlite3 \"$db\" \".backup '${db}-$(date +%Y%m%d).bak'\" && echo 'SQLite backup created'",
+            "description": "Backup SQLite database file"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Cloud Backup",
+      "submenu": {
+        "title": "Cloud Storage",
+        "items": [
+          {
+            "label": "Upload to S3",
+            "command": "read -p 'File to upload: ' file && read -p 'S3 bucket: ' bucket && aws s3 cp \"$file\" \"s3://$bucket/\" 2>/dev/null || echo 'AWS CLI not configured'",
+            "description": "Upload file to AWS S3 bucket"
+          },
+          {
+            "label": "Download from S3",
+            "command": "read -p 'S3 path (s3://bucket/file): ' s3path && aws s3 cp \"$s3path\" . 2>/dev/null || echo 'AWS CLI not configured'",
+            "description": "Download file from S3"
+          },
+          {
+            "label": "Sync to S3",
+            "command": "read -p 'Local directory: ' dir && read -p 'S3 bucket: ' bucket && aws s3 sync \"$dir\" \"s3://$bucket/\" 2>/dev/null || echo 'AWS CLI not configured'",
+            "description": "Sync directory to S3 bucket"
+          },
+          {
+            "label": "Google Drive (rclone)",
+            "command": "read -p 'Local path: ' src && read -p 'Remote name:path: ' dst && rclone copy \"$src\" \"$dst\" 2>/dev/null || echo 'rclone not installed'",
+            "description": "Copy to Google Drive using rclone"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Restore Operations",
+      "submenu": {
+        "title": "Restore Tools",
+        "items": [
+          {
+            "label": "Extract to Current Dir",
+            "command": "read -p 'Backup file: ' backup && tar -xzf \"$backup\" -C . && echo 'Extracted to current directory'",
+            "description": "Extract backup to current location"
+          },
+          {
+            "label": "Extract to Specific Dir",
+            "command": "read -p 'Backup file: ' backup && read -p 'Target dir: ' target && mkdir -p \"$target\" && tar -xzf \"$backup\" -C \"$target\" && echo 'Extracted to '$target",
+            "description": "Extract backup to custom directory"
+          },
+          {
+            "label": "Restore MySQL Database",
+            "command": "read -p 'SQL file: ' sql && read -p 'Database name: ' db && mysql -u root -p \"$db\" < \"$sql\" && echo 'Database restored'",
+            "description": "Restore MySQL from SQL dump"
+          },
+          {
+            "label": "Restore PostgreSQL",
+            "command": "read -p 'SQL file: ' sql && read -p 'Database name: ' db && psql \"$db\" < \"$sql\" && echo 'Database restored'",
+            "description": "Restore PostgreSQL from dump"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Automated Backup",
+      "submenu": {
+        "title": "Scheduled Backups",
+        "items": [
+          {
+            "label": "Create Backup Script",
+            "command": "cat > backup-script.sh << 'SCRIPT'\n#!/bin/bash\ntar -czf \"backup-$(date +%Y%m%d).tar.gz\" /path/to/backup\nfind . -name 'backup-*.tar.gz' -mtime +7 -delete\nSCRIPT\nchmod +x backup-script.sh && echo 'Backup script created'",
+            "description": "Generate automated backup script"
+          },
+          {
+            "label": "Add Daily Cron Job",
+            "command": "echo \"0 2 * * * /path/to/backup-script.sh\" | crontab - && echo 'Cron job added (2 AM daily)'",
+            "description": "Schedule daily backup at 2 AM"
+          },
+          {
+            "label": "List Cron Jobs",
+            "command": "crontab -l 2>/dev/null || echo 'No cron jobs configured'",
+            "description": "Show all scheduled cron jobs"
+          },
+          {
+            "label": "Remove Cron Job",
+            "command": "crontab -r && echo 'All cron jobs removed'",
+            "description": "Clear all cron jobs for current user"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Cleanup",
+      "submenu": {
+        "title": "Backup Cleanup",
+        "items": [
+          {
+            "label": "Delete Old Backups (7+ days)",
+            "command": "find . -name '*.tar.gz' -mtime +7 -ls -delete && echo 'Old backups deleted'",
+            "description": "Remove backup files older than 7 days"
+          },
+          {
+            "label": "Delete Old Backups (30+ days)",
+            "command": "find . -name '*backup*.tar.gz' -mtime +30 -ls -delete && echo 'Old backups deleted'",
+            "description": "Remove backup files older than 30 days"
+          },
+          {
+            "label": "Compress Old Backups",
+            "command": "find . -name '*.tar' -mtime +7 -exec gzip {} \; && echo 'Old backups compressed'",
+            "description": "Compress uncompressed backup files"
+          },
+          {
+            "label": "Show Disk Usage",
+            "command": "du -sh */backup* 2>/dev/null && du -sh *.tar.gz 2>/dev/null || echo 'No backups found'",
+            "description": "Calculate total backup storage used"
+          }
+        ]
+      }
+    }
+  ]
+}

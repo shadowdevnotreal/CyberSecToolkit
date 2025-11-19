@@ -1,0 +1,89 @@
+{
+  "title": "Git Workflow",
+  "banner": "",
+  "theme": "default",
+  "box_style": "rounded",
+  "items": [
+    {
+      "label": "Quick Status",
+      "command": "git status -sb",
+      "description": "Show branch and file status in short format"
+    },
+    {
+      "label": "View Changes",
+      "command": "git diff",
+      "description": "See unstaged changes in your files"
+    },
+    {
+      "label": "Stage All Changes",
+      "command": "git add -A && git status",
+      "description": "Stage all modified and new files"
+    },
+    {
+      "label": "Commit Changes",
+      "command": "read -p 'Commit message: ' msg && git commit -m \"$msg\"",
+      "description": "Commit staged changes with a message"
+    },
+    {
+      "label": "Push to Remote",
+      "command": "git push",
+      "description": "Push commits to remote repository"
+    },
+    {
+      "label": "Pull Latest",
+      "command": "git pull --rebase",
+      "description": "Pull and rebase on remote changes"
+    },
+    {
+      "label": "View Logs",
+      "submenu": {
+        "title": "Git Logs",
+        "items": [
+          {
+            "label": "Recent Commits (10)",
+            "command": "git log --oneline --graph -10",
+            "description": "Show last 10 commits with graph"
+          },
+          {
+            "label": "Today's Commits",
+            "command": "git log --since='midnight' --oneline --author=\"$(git config user.name)\"",
+            "description": "Show your commits from today"
+          },
+          {
+            "label": "All Branches Graph",
+            "command": "git log --all --graph --oneline -20",
+            "description": "Visual branch history"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Branch Management",
+      "submenu": {
+        "title": "Branch Operations",
+        "items": [
+          {
+            "label": "List Branches",
+            "command": "git branch -a",
+            "description": "Show all local and remote branches"
+          },
+          {
+            "label": "Create Branch",
+            "command": "read -p 'Branch name: ' branch && git checkout -b $branch",
+            "description": "Create and switch to new branch"
+          },
+          {
+            "label": "Switch Branch",
+            "command": "git branch && read -p 'Switch to: ' branch && git checkout $branch",
+            "description": "Switch to existing branch"
+          },
+          {
+            "label": "Delete Branch",
+            "command": "git branch && read -p 'Delete branch: ' branch && git branch -d $branch",
+            "description": "Delete a local branch (safe)"
+          }
+        ]
+      }
+    }
+  ]
+}

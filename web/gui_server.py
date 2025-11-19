@@ -2,11 +2,15 @@
 """
 CyberSecToolKit Web Dashboard
 Flask-based web interface with role-based access control
+Enhanced with CSRF protection, rate limiting, and XSS prevention
 """
 
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify
 from flask_socketio import SocketIO, emit
 from flask_login import LoginManager, UserMixin, login_required, login_user, logout_user, current_user
+from flask_wtf.csrf import CSRFProtect
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 import psutil
 import json
 import os
@@ -15,6 +19,7 @@ import datetime
 import subprocess
 import threading
 import sys
+import html
 
 # Load configuration
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
@@ -25,6 +30,31 @@ app = Flask(__name__)
 app.secret_key = config.get('web.secret_key', os.urandom(64).hex())
 # Set session timeout from config
 app.config['PERMANENT_SESSION_LIFETIME'] = datetime.timedelta(minutes=config.get('auth.session_timeout', 60))
+
+# Enable CSRF protection
+csrf = CSRFProtect(app)
+app.config['WTF_CSRF_TIME_LIMIT'] = None  # CSRF tokens don't expire
+app.config['WTF_CSRF_SSL_STRICT'] = False  # Allow non-HTTPS in development
+
+# Configure rate limiting
+limiter = Limiter(
+    app=app,
+    key_func=get_remote_address,
+    default_limits=[f"{config.get('security.rate_limit', 100)} per minute"],
+    storage_uri="memory://"
+)
+
+# Configure security headers
+@app.after_request
+def add_security_headers(response):
+    """Add security headers to all responses"""
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.socket.io; style-src 'self' 'unsafe-inline'"
+    return response
+
 socketio = SocketIO(app)
 login_manager = LoginManager()
 login_manager.init_app(app)

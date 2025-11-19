@@ -1,0 +1,145 @@
+{
+  "title": "System Administration",
+  "banner": "",
+  "theme": "gruvbox",
+  "box_style": "bold",
+  "items": [
+    {
+      "label": "System Status",
+      "command": "uptime && echo '' && free -h && echo '' && df -h /",
+      "description": "Show uptime, memory, and disk usage"
+    },
+    {
+      "label": "Active Users",
+      "command": "who && echo '' && last -n 10",
+      "description": "Display currently logged in users and recent logins"
+    },
+    {
+      "label": "Service Status",
+      "command": "systemctl list-units --type=service --state=running | head -20",
+      "description": "Show running system services"
+    },
+    {
+      "label": "View System Logs",
+      "command": "journalctl -n 50 --no-pager",
+      "description": "Display last 50 system log entries"
+    },
+    {
+      "label": "Network Status",
+      "command": "ip addr show && echo '' && ss -tuln | grep LISTEN",
+      "description": "Show network interfaces and listening ports"
+    },
+    {
+      "label": "User Management",
+      "submenu": {
+        "title": "User Management",
+        "items": [
+          {
+            "label": "List All Users",
+            "command": "cat /etc/passwd | cut -d: -f1,3,6 | column -t -s:",
+            "description": "Display all system users"
+          },
+          {
+            "label": "List Sudo Users",
+            "command": "getent group sudo",
+            "description": "Show users with sudo privileges"
+          },
+          {
+            "label": "Create New User",
+            "command": "read -p 'Enter username: ' user && sudo useradd -m -s /bin/bash $user && echo 'User created successfully'",
+            "description": "Interactively create a new user"
+          },
+          {
+            "label": "Delete User",
+            "command": "read -p 'Enter username to delete: ' user && sudo userdel -r $user && echo 'User deleted'",
+            "description": "Remove a user and their home directory"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Process Management",
+      "submenu": {
+        "title": "Process Management",
+        "items": [
+          {
+            "label": "Top Processes (CPU)",
+            "command": "ps aux --sort=-%cpu | head -15",
+            "description": "Show top CPU-consuming processes"
+          },
+          {
+            "label": "Top Processes (Memory)",
+            "command": "ps aux --sort=-%mem | head -15",
+            "description": "Show top memory-consuming processes"
+          },
+          {
+            "label": "Kill Process by Name",
+            "command": "read -p 'Enter process name: ' proc && pkill $proc && echo 'Process killed'",
+            "description": "Kill all processes matching name"
+          },
+          {
+            "label": "Kill Process by PID",
+            "command": "read -p 'Enter PID: ' pid && kill $pid && echo 'Process killed'",
+            "description": "Kill process by ID"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Backup & Maintenance",
+      "submenu": {
+        "title": "Backup & Maintenance",
+        "items": [
+          {
+            "label": "Backup /etc Directory",
+            "command": "sudo tar -czf /backup/etc-$(date +%Y%m%d).tar.gz /etc && echo 'Backup created'",
+            "description": "Create compressed backup of /etc"
+          },
+          {
+            "label": "Clean Package Cache",
+            "command": "sudo apt-get clean && sudo apt-get autoclean && echo 'Cache cleaned'",
+            "description": "Remove old package files"
+          },
+          {
+            "label": "Check Disk Health",
+            "command": "sudo smartctl -H /dev/sda 2>/dev/null || echo 'smartctl not installed'",
+            "description": "Check SMART status of primary disk"
+          },
+          {
+            "label": "Find Large Files",
+            "command": "sudo find / -type f -size +100M 2>/dev/null | head -20",
+            "description": "Locate files larger than 100MB"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Security",
+      "submenu": {
+        "title": "Security Tools",
+        "items": [
+          {
+            "label": "Failed Login Attempts",
+            "command": "sudo lastb | head -20",
+            "description": "Show recent failed login attempts"
+          },
+          {
+            "label": "Open Ports",
+            "command": "sudo netstat -tuln | grep LISTEN",
+            "description": "Display all listening ports"
+          },
+          {
+            "label": "Firewall Status",
+            "command": "sudo ufw status verbose 2>/dev/null || sudo iptables -L -n",
+            "description": "Show firewall configuration"
+          },
+          {
+            "label": "SSH Connection Log",
+            "command": "sudo grep 'sshd' /var/log/auth.log | tail -30",
+            "description": "View recent SSH connection attempts"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "My First Menu",
+  "banner": "",
+  "theme": "default",
+  "box_style": "rounded",
+  "items": [
+    {
+      "label": "Show Date & Time",
+      "command": "date",
+      "description": "Display current date and time"
+    },
+    {
+      "label": "List Files",
+      "command": "ls -lah",
+      "description": "Show all files in current directory"
+    },
+    {
+      "label": "Disk Usage",
+      "command": "df -h",
+      "description": "Show available disk space"
+    },
+    {
+      "label": "System Info",
+      "command": "uname -a",
+      "description": "Display system information"
+    },
+    {
+      "label": "Who Am I?",
+      "command": "whoami && pwd",
+      "description": "Show current user and directory"
+    }
+  ]
+}

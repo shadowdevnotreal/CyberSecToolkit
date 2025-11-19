@@ -1,0 +1,117 @@
+{
+  "title": "Web Dev Server",
+  "banner": "",
+  "theme": "sunset",
+  "box_style": "double",
+  "items": [
+    {
+      "label": "Start Dev Server",
+      "command": "npm run dev",
+      "description": "Start development server (Vite/Next.js)"
+    },
+    {
+      "label": "Build for Production",
+      "command": "npm run build",
+      "description": "Create optimized production build"
+    },
+    {
+      "label": "Run Tests",
+      "command": "npm test",
+      "description": "Execute test suite"
+    },
+    {
+      "label": "Lint Code",
+      "command": "npm run lint",
+      "description": "Check code quality and style"
+    },
+    {
+      "label": "Format Code",
+      "command": "npm run format",
+      "description": "Auto-format all code files"
+    },
+    {
+      "label": "Install Dependencies",
+      "command": "npm install",
+      "description": "Install all package dependencies"
+    },
+    {
+      "label": "Update Packages",
+      "command": "npm update && npm outdated",
+      "description": "Update dependencies and show outdated"
+    },
+    {
+      "label": "Server Management",
+      "submenu": {
+        "title": "Server Tools",
+        "items": [
+          {
+            "label": "Check Port 3000",
+            "command": "lsof -i :3000 || echo 'Port 3000 is available'",
+            "description": "See what's running on port 3000"
+          },
+          {
+            "label": "Kill Port 3000",
+            "command": "lsof -ti :3000 | xargs kill -9 && echo 'Port 3000 freed'",
+            "description": "Force kill process on port 3000"
+          },
+          {
+            "label": "View Running Servers",
+            "command": "lsof -i -P | grep LISTEN",
+            "description": "Show all listening servers"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Database",
+      "submenu": {
+        "title": "Database Tools",
+        "items": [
+          {
+            "label": "Migrate Database",
+            "command": "npm run db:migrate",
+            "description": "Run database migrations"
+          },
+          {
+            "label": "Seed Database",
+            "command": "npm run db:seed",
+            "description": "Populate database with test data"
+          },
+          {
+            "label": "Reset Database",
+            "command": "npm run db:reset",
+            "description": "Reset database to clean state"
+          },
+          {
+            "label": "Open DB Studio",
+            "command": "npm run db:studio",
+            "description": "Launch database GUI (Prisma Studio)"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Logs & Debug",
+      "submenu": {
+        "title": "Debugging Tools",
+        "items": [
+          {
+            "label": "View Build Logs",
+            "command": "tail -f .next/build.log 2>/dev/null || echo 'No build log found'",
+            "description": "Monitor build output"
+          },
+          {
+            "label": "Clear Cache",
+            "command": "rm -rf .next node_modules/.cache && echo 'Cache cleared'",
+            "description": "Remove build cache"
+          },
+          {
+            "label": "Bundle Analyzer",
+            "command": "npm run analyze",
+            "description": "Analyze bundle size and composition"
+          }
+        ]
+      }
+    }
+  ]
+}

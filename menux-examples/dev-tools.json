@@ -1,0 +1,50 @@
+{
+  "version": "2.1.0",
+  "title": "Developer Tools",
+  "banner": "🚀 Development Workflow Menu",
+  "theme": "ocean",
+  "box_style": "rounded",
+  "items": [
+    {
+      "label": "\u001b[32mRun Tests\u001b[0m",
+      "command": "pytest tests/ -v",
+      "description": "Run all unit tests with verbose output"
+    },
+    {
+      "label": "\u001b[33mFormat Code\u001b[0m",
+      "command": "black . && isort .",
+      "description": "Auto-format Python code with Black and sort imports"
+    },
+    {
+      "label": "\u001b[36mLint Code\u001b[0m",
+      "command": "flake8 . && pylint *.py",
+      "description": "Check code quality with flake8 and pylint"
+    },
+    {
+      "label": "\u001b[34mBuild Project\u001b[0m",
+      "command": "./build.sh",
+      "description": "Build the project for distribution"
+    },
+    {
+      "label": "\u001b[35mGit Status\u001b[0m",
+      "submenu": {
+        "title": "Git Operations",
+        "items": [
+          {
+            "label": "Show Status",
+            "command": "git status"
+          },
+          {
+            "label": "Show Log",
+            "command": "git log --oneline -10"
+          },
+          {
+            "label": "Show Diff",
+            "command": "git diff"
+          }
+        ]
+      },
+      "description": "Git repository operations"
+    }
+  ]
+}

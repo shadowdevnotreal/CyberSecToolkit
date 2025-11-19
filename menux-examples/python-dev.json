@@ -1,0 +1,297 @@
+{
+  "title": "Python Development",
+  "banner": "",
+  "theme": "monokai",
+  "box_style": "rounded",
+  "items": [
+    {
+      "label": "Run Python File",
+      "command": "read -p 'Enter Python file: ' file && python \"$file\"",
+      "description": "Execute a Python script"
+    },
+    {
+      "label": "Python Interactive Shell",
+      "command": "python",
+      "description": "Start Python REPL"
+    },
+    {
+      "label": "IPython Shell",
+      "command": "ipython 2>/dev/null || echo 'IPython not installed. Install with: pip install ipython'",
+      "description": "Start enhanced interactive Python shell"
+    },
+    {
+      "label": "Check Syntax",
+      "command": "read -p 'Enter Python file: ' file && python -m py_compile \"$file\" && echo 'Syntax OK' || echo 'Syntax Error'",
+      "description": "Verify Python file syntax without running"
+    },
+    {
+      "label": "Python Version Info",
+      "command": "python --version && which python && echo '' && python -c \"import sys; print(f'Path: {sys.executable}'); print(f'Version: {sys.version}')\"",
+      "description": "Display Python version and path"
+    },
+    {
+      "label": "Testing",
+      "submenu": {
+        "title": "Testing Tools",
+        "items": [
+          {
+            "label": "Run pytest",
+            "command": "pytest -v 2>/dev/null || echo 'pytest not installed. Install with: pip install pytest'",
+            "description": "Run all tests with pytest"
+          },
+          {
+            "label": "Run pytest with coverage",
+            "command": "pytest --cov=. --cov-report=html 2>/dev/null || echo 'pytest-cov not installed'",
+            "description": "Run tests with coverage report"
+          },
+          {
+            "label": "Run unittest",
+            "command": "python -m unittest discover -v",
+            "description": "Run tests using built-in unittest"
+          },
+          {
+            "label": "Run specific test file",
+            "command": "read -p 'Test file: ' file && pytest \"$file\" -v",
+            "description": "Execute specific test file"
+          },
+          {
+            "label": "Run doctest",
+            "command": "read -p 'Python file: ' file && python -m doctest -v \"$file\"",
+            "description": "Run doctests in Python file"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Code Quality",
+      "submenu": {
+        "title": "Linting & Formatting",
+        "items": [
+          {
+            "label": "Black Format",
+            "command": "black . 2>/dev/null || echo 'black not installed. Install with: pip install black'",
+            "description": "Auto-format code with Black"
+          },
+          {
+            "label": "Flake8 Lint",
+            "command": "flake8 . 2>/dev/null || echo 'flake8 not installed. Install with: pip install flake8'",
+            "description": "Check code style with flake8"
+          },
+          {
+            "label": "Pylint Check",
+            "command": "pylint **/*.py 2>/dev/null || echo 'pylint not installed. Install with: pip install pylint'",
+            "description": "Run pylint code analysis"
+          },
+          {
+            "label": "isort Imports",
+            "command": "isort . 2>/dev/null || echo 'isort not installed. Install with: pip install isort'",
+            "description": "Sort and organize imports"
+          },
+          {
+            "label": "mypy Type Check",
+            "command": "mypy . 2>/dev/null || echo 'mypy not installed. Install with: pip install mypy'",
+            "description": "Check type hints with mypy"
+          },
+          {
+            "label": "autopep8 Format",
+            "command": "autopep8 --in-place --recursive . 2>/dev/null || echo 'autopep8 not installed'",
+            "description": "Auto-format to PEP 8 standards"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Package Management",
+      "submenu": {
+        "title": "Pip & Packages",
+        "items": [
+          {
+            "label": "Install Package",
+            "command": "read -p 'Package name: ' pkg && pip install \"$pkg\"",
+            "description": "Install Python package via pip"
+          },
+          {
+            "label": "Uninstall Package",
+            "command": "read -p 'Package name: ' pkg && pip uninstall -y \"$pkg\"",
+            "description": "Remove installed package"
+          },
+          {
+            "label": "List Installed",
+            "command": "pip list",
+            "description": "Show all installed packages"
+          },
+          {
+            "label": "Show Package Info",
+            "command": "read -p 'Package name: ' pkg && pip show \"$pkg\"",
+            "description": "Display package details and location"
+          },
+          {
+            "label": "Outdated Packages",
+            "command": "pip list --outdated",
+            "description": "Check for package updates"
+          },
+          {
+            "label": "Upgrade Package",
+            "command": "read -p 'Package name: ' pkg && pip install --upgrade \"$pkg\"",
+            "description": "Update package to latest version"
+          },
+          {
+            "label": "Freeze Requirements",
+            "command": "pip freeze > requirements.txt && echo 'Saved to requirements.txt' && wc -l requirements.txt",
+            "description": "Export packages to requirements.txt"
+          },
+          {
+            "label": "Install from Requirements",
+            "command": "pip install -r requirements.txt",
+            "description": "Install all packages from requirements.txt"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Virtual Environments",
+      "submenu": {
+        "title": "Venv Management",
+        "items": [
+          {
+            "label": "Create Venv",
+            "command": "read -p 'Env name: ' env && python -m venv \"$env\" && echo 'Virtual environment created: '$env",
+            "description": "Create new virtual environment"
+          },
+          {
+            "label": "Activate Venv",
+            "command": "read -p 'Env name: ' env && source \"$env/bin/activate\" && echo 'Activated: '$env",
+            "description": "Activate virtual environment (bash)"
+          },
+          {
+            "label": "Deactivate Venv",
+            "command": "deactivate 2>/dev/null && echo 'Deactivated' || echo 'No active environment'",
+            "description": "Deactivate current environment"
+          },
+          {
+            "label": "List Venvs",
+            "command": "find . -maxdepth 2 -name 'pyvenv.cfg' -exec dirname {} \;",
+            "description": "Find all virtual environments"
+          },
+          {
+            "label": "Delete Venv",
+            "command": "read -p 'Env name to delete: ' env && rm -rf \"$env\" && echo 'Deleted: '$env",
+            "description": "Remove virtual environment"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Project Setup",
+      "submenu": {
+        "title": "Project Initialization",
+        "items": [
+          {
+            "label": "Create setup.py",
+            "command": "cat > setup.py << 'SETUP'\nfrom setuptools import setup, find_packages\n\nsetup(\n    name='myproject',\n    version='0.1.0',\n    packages=find_packages(),\n    install_requires=[],\n)\nSETUP\necho 'setup.py created'",
+            "description": "Generate basic setup.py file"
+          },
+          {
+            "label": "Create .gitignore",
+            "command": "curl -sL https://raw.githubusercontent.com/github/gitignore/main/Python.gitignore > .gitignore && echo '.gitignore created'",
+            "description": "Download Python .gitignore template"
+          },
+          {
+            "label": "Create README.md",
+            "command": "cat > README.md << 'README'\n# Project Title\n\n## Description\n\n## Installation\n```bash\npip install -r requirements.txt\n```\n\n## Usage\n\nREADME\necho 'README.md created'",
+            "description": "Generate README template"
+          },
+          {
+            "label": "Create Project Structure",
+            "command": "mkdir -p src tests docs && touch src/__init__.py tests/__init__.py README.md requirements.txt && echo 'Project structure created'",
+            "description": "Set up standard Python project layout"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Debugging",
+      "submenu": {
+        "title": "Debug Tools",
+        "items": [
+          {
+            "label": "Run with Debugger",
+            "command": "read -p 'Python file: ' file && python -m pdb \"$file\"",
+            "description": "Run script in Python debugger"
+          },
+          {
+            "label": "Profile Performance",
+            "command": "read -p 'Python file: ' file && python -m cProfile -s cumulative \"$file\"",
+            "description": "Profile script performance"
+          },
+          {
+            "label": "Memory Profile",
+            "command": "read -p 'Python file: ' file && python -m memory_profiler \"$file\" 2>/dev/null || echo 'memory_profiler not installed'",
+            "description": "Profile memory usage"
+          },
+          {
+            "label": "Trace Execution",
+            "command": "read -p 'Python file: ' file && python -m trace -t \"$file\" 2>&1 | head -100",
+            "description": "Trace code execution line by line"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Documentation",
+      "submenu": {
+        "title": "Docs Generation",
+        "items": [
+          {
+            "label": "Generate Sphinx Docs",
+            "command": "sphinx-quickstart docs 2>/dev/null || echo 'sphinx not installed. Install with: pip install sphinx'",
+            "description": "Initialize Sphinx documentation"
+          },
+          {
+            "label": "Build Sphinx HTML",
+            "command": "cd docs && make html 2>/dev/null && echo 'Docs built in docs/_build/html' || echo 'No docs/Makefile found'",
+            "description": "Build HTML documentation"
+          },
+          {
+            "label": "View Docstrings",
+            "command": "read -p 'Module name: ' mod && python -c \"import $mod; help($mod)\"",
+            "description": "Display module documentation"
+          },
+          {
+            "label": "Generate pdoc",
+            "command": "pdoc --html --output-dir docs . 2>/dev/null || echo 'pdoc not installed'",
+            "description": "Auto-generate API docs with pdoc"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Build & Deploy",
+      "submenu": {
+        "title": "Build Tools",
+        "items": [
+          {
+            "label": "Build Package",
+            "command": "python setup.py sdist bdist_wheel 2>/dev/null || echo 'setup.py not found or wheel not installed'",
+            "description": "Build distribution packages"
+          },
+          {
+            "label": "Install Locally",
+            "command": "pip install -e . && echo 'Package installed in editable mode'",
+            "description": "Install package in development mode"
+          },
+          {
+            "label": "Check Package",
+            "command": "twine check dist/* 2>/dev/null || echo 'twine not installed or no dist/ folder'",
+            "description": "Validate distribution packages"
+          },
+          {
+            "label": "Upload to PyPI (Test)",
+            "command": "twine upload --repository testpypi dist/* 2>/dev/null || echo 'twine not installed'",
+            "description": "Upload to PyPI test server"
+          }
+        ]
+      }
+    }
+  ]
+}
