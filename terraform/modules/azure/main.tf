@@ -27,6 +27,70 @@ resource "azurerm_public_ip" "cybertoolkit_public_ip" {
   allocation_method   = "Static"
 }
 
+# Network Security Group for Offensive Security Toolkit
+resource "azurerm_network_security_group" "cybertoolkit_nsg" {
+  name                = "${var.project_name}-nsg"
+  location            = azurerm_resource_group.cybertoolkit_rg.location
+  resource_group_name = azurerm_resource_group.cybertoolkit_rg.name
+
+  # SSH access - IMPORTANT: Customize allowed_source_addresses to restrict to your IP
+  security_rule {
+    name                       = "SSH"
+    priority                   = 1001
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "22"
+    source_address_prefixes    = var.allowed_source_addresses
+    destination_address_prefix = "*"
+  }
+
+  # Web Dashboard (Port 5000)
+  security_rule {
+    name                       = "WebDashboard"
+    priority                   = 1002
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "5000"
+    source_address_prefixes    = var.allowed_source_addresses
+    destination_address_prefix = "*"
+  }
+
+  # HTTP
+  security_rule {
+    name                       = "HTTP"
+    priority                   = 1003
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "80"
+    source_address_prefixes    = var.allowed_source_addresses
+    destination_address_prefix = "*"
+  }
+
+  # HTTPS
+  security_rule {
+    name                       = "HTTPS"
+    priority                   = 1004
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "443"
+    source_address_prefixes    = var.allowed_source_addresses
+    destination_address_prefix = "*"
+  }
+
+  tags = {
+    Project = var.project_name
+    Purpose = "Offensive Security Toolkit"
+  }
+}
+
 resource "azurerm_network_interface" "cybertoolkit_nic" {
   name                = "${var.project_name}-nic"
   location            = azurerm_resource_group.cybertoolkit_rg.location
@@ -38,6 +102,12 @@ resource "azurerm_network_interface" "cybertoolkit_nic" {
     private_ip_address_allocation = "Dynamic"
     public_ip_address_id          = azurerm_public_ip.cybertoolkit_public_ip.id
   }
+}
+
+# Associate NSG with network interface
+resource "azurerm_network_interface_security_group_association" "cybertoolkit_nsg_assoc" {
+  network_interface_id      = azurerm_network_interface.cybertoolkit_nic.id
+  network_security_group_id = azurerm_network_security_group.cybertoolkit_nsg.id
 }
 
 resource "azurerm_linux_virtual_machine" "cybertoolkit_vm" {

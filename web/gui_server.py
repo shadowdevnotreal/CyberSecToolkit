@@ -16,8 +16,15 @@ import subprocess
 import threading
 import sys
 
+# Load configuration
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+from config import config
+
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'cybersec_toolkit_secret_key_change_in_production')
+# Use secure secret key from config.yaml
+app.secret_key = config.get('web.secret_key', os.urandom(64).hex())
+# Set session timeout from config
+app.config['PERMANENT_SESSION_LIFETIME'] = datetime.timedelta(minutes=config.get('auth.session_timeout', 60))
 socketio = SocketIO(app)
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -28,9 +35,13 @@ class User(UserMixin):
         self.id = id
         self.role = role
 
+# Load admin credentials from config.yaml
+_admin_username = config.get('auth.admin.username', 'admin')
+_admin_password = config.get('auth.admin.password', 'password')
+
 # Admin-only authentication (all users are vetted)
 users = {
-    'admin': {'password': 'admin_password', 'role': 'admin'}
+    _admin_username: {'password': _admin_password, 'role': 'admin'}
 }
 
 @login_manager.user_loader
@@ -570,10 +581,19 @@ if __name__ == '__main__':
     os.makedirs('./logs', exist_ok=True)
     os.makedirs('./static/logs/reports', exist_ok=True)
 
-    print("[+] Starting CyberSecToolKit Web Dashboard...")
-    print("[*] Access at: http://localhost:5000")
-    print("[*] Default credentials:")
-    print("    Admin: admin/admin_password")
-    print("    Student: student/student_password")
+    # Get host and port from config
+    host = config.get('web.host', '0.0.0.0')
+    port = config.get('web.port', 5000)
+    debug = config.get('web.debug', False)
 
-    socketio.run(app, host='0.0.0.0', port=5000, debug=False)
+    print("=" * 70)
+    print("  CyberSecToolKit - Offensive Security Platform")
+    print("=" * 70)
+    print(f"[+] Web Dashboard starting...")
+    print(f"[*] Access at: http://localhost:{port}")
+    print(f"[*] Admin credentials configured in config.yaml")
+    print("[!] WARNING: For authorized penetration testing only")
+    print("[!] Ensure you have written authorization before using offensive tools")
+    print("=" * 70)
+
+    socketio.run(app, host=host, port=port, debug=debug)
