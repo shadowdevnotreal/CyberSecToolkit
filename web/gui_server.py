@@ -28,8 +28,13 @@ from config import config
 app = Flask(__name__)
 # Use secure secret key from config.yaml
 app.secret_key = config.get('web.secret_key', os.urandom(64).hex())
-# Set session timeout from config
+
+# Session management configuration
 app.config['PERMANENT_SESSION_LIFETIME'] = datetime.timedelta(minutes=config.get('auth.session_timeout', 60))
+app.config['SESSION_COOKIE_SECURE'] = False  # Set to True in production with HTTPS
+app.config['SESSION_COOKIE_HTTPONLY'] = True  # Prevent JavaScript access to session cookie
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'  # CSRF protection
+app.config['SESSION_REFRESH_EACH_REQUEST'] = True  # Refresh session on each request
 
 # Enable CSRF protection
 csrf = CSRFProtect(app)
@@ -54,6 +59,36 @@ def add_security_headers(response):
     response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
     response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.socket.io; style-src 'self' 'unsafe-inline'"
     return response
+
+@app.before_request
+def check_session_timeout():
+    """
+    Check session timeout and enforce inactivity limits.
+    Updates last_activity timestamp on each request.
+    """
+    # Skip timeout check for login/logout/static routes
+    if request.endpoint in ['login', 'logout', 'static']:
+        return
+
+    # Only check timeout for authenticated users
+    if current_user.is_authenticated:
+        last_activity = session.get('last_activity')
+
+        if last_activity:
+            last_activity_time = datetime.datetime.fromisoformat(last_activity)
+            session_timeout = datetime.timedelta(minutes=config.get('auth.session_timeout', 60))
+
+            # Check if session has expired
+            if datetime.datetime.now() - last_activity_time > session_timeout:
+                username = current_user.id
+                log_auth_event(username, 'session_timeout')
+                logout_user()
+                session.clear()
+                flash('Your session has expired. Please login again.', 'warning')
+                return redirect(url_for('login'))
+
+        # Update last activity timestamp
+        session['last_activity'] = datetime.datetime.now().isoformat()
 
 socketio = SocketIO(app)
 login_manager = LoginManager()
@@ -109,6 +144,12 @@ def login():
         if username in users and users[username]['password'] == password:
             user = User(username, users[username]['role'])
             login_user(user)
+
+            # Enable session management with configured timeout
+            session.permanent = True
+            session['last_activity'] = datetime.datetime.now().isoformat()
+            session['login_time'] = datetime.datetime.now().isoformat()
+
             log_auth_event(username, 'login_success')
             return redirect(url_for('dashboard'))
         else:
@@ -583,18 +624,37 @@ def api_run_groq_analysis():
 
     return jsonify({'status': 'started', 'message': 'Groq AI analysis started'})
 
-# WebSocket handlers for real-time updates
+# WebSocket handlers for real-time updates with authentication
 @socketio.on('connect')
 def handle_connect():
-    print(f"[+] Client connected: {request.sid}")
+    """
+    Handle SocketIO connection with authentication check.
+    Rejects unauthenticated connections for security.
+    """
+    if not current_user.is_authenticated:
+        print(f"[-] Unauthorized SocketIO connection attempt from {request.sid}")
+        return False  # Reject connection
+
+    print(f"[+] Authenticated client connected: {request.sid} (user: {current_user.id})")
+    return True
 
 @socketio.on('disconnect')
 def handle_disconnect():
-    print(f"[+] Client disconnected: {request.sid}")
+    """Handle client disconnection"""
+    user_info = current_user.id if current_user.is_authenticated else 'unauthenticated'
+    print(f"[+] Client disconnected: {request.sid} (user: {user_info})")
 
 @socketio.on('request_live_metrics')
 def handle_live_metrics_request():
-    """Stream live metrics to connected clients"""
+    """
+    Stream live metrics to connected clients.
+    Requires authentication - only authenticated users can request metrics.
+    """
+    if not current_user.is_authenticated:
+        print(f"[-] Unauthorized metrics request from {request.sid}")
+        emit('error', {'message': 'Authentication required'})
+        return
+
     try:
         metrics = {
             "cpu_usage": psutil.cpu_percent(interval=None),
@@ -605,6 +665,7 @@ def handle_live_metrics_request():
         emit('update_metrics', metrics)
     except Exception as e:
         print(f"[-] Error in live metrics: {e}")
+        emit('error', {'message': 'Failed to retrieve metrics'})
 
 if __name__ == '__main__':
     # Ensure necessary directories exist
