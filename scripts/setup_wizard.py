@@ -14,6 +14,13 @@ import requests
 from pathlib import Path
 from datetime import datetime
 
+# Add scripts to path for logging
+sys.path.insert(0, os.path.dirname(__file__))
+from logging_utils import setup_logger
+
+# Setup logging
+logger = setup_logger(__name__, 'setup_wizard.log')
+
 # Color codes for terminal output
 class Colors:
     HEADER = '\033[95m'
@@ -51,11 +58,13 @@ def get_public_ip():
     try:
         response = requests.get('https://api.ipify.org?format=json', timeout=5)
         return response.json()['ip']
-    except:
+    except (requests.RequestException, KeyError, ValueError) as e:
+        logger.debug(f"Failed to get IP from ipify.org: {e}")
         try:
             response = requests.get('https://ifconfig.me/ip', timeout=5)
             return response.text.strip()
-        except:
+        except (requests.RequestException, ValueError) as e:
+            logger.warning(f"Failed to detect public IP address: {e}")
             return None
 
 def get_local_ip():
@@ -66,7 +75,8 @@ def get_local_ip():
         local_ip = s.getsockname()[0]
         s.close()
         return local_ip
-    except:
+    except (socket.error, OSError) as e:
+        logger.debug(f"Failed to detect local IP via socket: {e}")
         return "127.0.0.1"
 
 def check_port_available(port):
@@ -76,7 +86,8 @@ def check_port_available(port):
         result = sock.connect_ex(('localhost', port))
         sock.close()
         return result != 0  # True if available (connection failed)
-    except:
+    except (socket.error, OSError) as e:
+        logger.debug(f"Error checking port {port} availability: {e}")
         return False
 
 def validate_api_key(service, api_key):

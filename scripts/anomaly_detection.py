@@ -6,8 +6,15 @@ Educational ML-based threat detection
 import sys
 import os
 
-print("[+] Anomaly Detection Module")
-print("[!] This module requires scikit-learn")
+# Add scripts to path for logging
+sys.path.insert(0, os.path.dirname(__file__))
+from logging_utils import setup_logger
+
+# Setup logging
+logger = setup_logger(__name__, 'anomaly_detection.log')
+
+logger.info("Anomaly Detection Module initialized")
+logger.info("This module requires scikit-learn")
 
 try:
     import numpy as np
@@ -15,18 +22,18 @@ try:
     import json
     HAS_SKLEARN = True
 except ImportError:
-    print("[-] scikit-learn not installed")
-    print("[!] Install with: pip install scikit-learn numpy")
+    logger.warning("scikit-learn not installed")
+    logger.warning("Install with: pip install scikit-learn numpy")
     HAS_SKLEARN = False
 
 def simulate_anomaly_detection():
     """Educational simulation when ML libraries unavailable."""
-    print("\n[*] Running anomaly detection simulation...")
-    print("[*] In production, this would:")
-    print("    1. Load historical security event data")
-    print("    2. Train Isolation Forest model")
-    print("    3. Detect anomalous patterns")
-    print("    4. Generate alerts for suspicious activity")
+    logger.info("Running anomaly detection simulation...")
+    logger.info("In production, this would:")
+    logger.info("    1. Load historical security event data")
+    logger.info("    2. Train Isolation Forest model")
+    logger.info("    3. Detect anomalous patterns")
+    logger.info("    4. Generate alerts for suspicious activity")
 
     # Simulate results
     results = {
@@ -45,8 +52,8 @@ def simulate_anomaly_detection():
     with open("./logs/anomaly_results.json", "w") as f:
         json.dump(results, f, indent=2)
 
-    print("[+] Simulation complete")
-    print("[+] Results saved to ./logs/anomaly_results.json")
+    logger.info("Simulation complete")
+    logger.info("Results saved to ./logs/anomaly_results.json")
 
 def run_anomaly_detection():
     """Runs ML-based anomaly detection."""
@@ -54,7 +61,7 @@ def run_anomaly_detection():
         simulate_anomaly_detection()
         return
 
-    print("[+] Training anomaly detection model...")
+    logger.info("Training anomaly detection model...")
 
     # Educational sample data
     training_data = np.array([
@@ -65,7 +72,7 @@ def run_anomaly_detection():
     # Train model
     model = IsolationForest(n_estimators=100, contamination=0.1, random_state=42)
     model.fit(training_data)
-    print("[+] Model training complete")
+    logger.info("Model training complete")
 
     # Test data
     test_data = np.array([
@@ -91,8 +98,8 @@ def run_anomaly_detection():
     with open("./logs/anomaly_results.json", "w") as f:
         json.dump(results, f, indent=2)
 
-    print(f"[+] Detected {results['anomalies']} anomalies out of {results['test_samples']} samples")
-    print("[+] Results saved to ./logs/anomaly_results.json")
+    logger.info(f"Detected {results['anomalies']} anomalies out of {results['test_samples']} samples")
+    logger.info("Results saved to ./logs/anomaly_results.json")
 
 if __name__ == "__main__":
     run_anomaly_detection()
