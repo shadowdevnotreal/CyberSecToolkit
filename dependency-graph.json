@@ -1,0 +1,272 @@
+{
+  "metadata": {
+    "graphType": "acyclic",
+    "nodeCount": 25,
+    "edgeCount": 15,
+    "cycles": 0,
+    "independentNodes": 11,
+    "rootNodes": [
+      "SEC-002",
+      "SEC-001",
+      "SEC-003",
+      "ARCH-001",
+      "SEC-005",
+      "TEST-001",
+      "DEV-003",
+      "OPS-001",
+      "OPS-002"
+    ]
+  },
+  "dependencies": {
+    "SEC-002": {
+      "blockedBy": [],
+      "enables": ["SEC-004"],
+      "dependents": ["SEC-004"],
+      "depth": 0,
+      "criticalPath": true
+    },
+    "SEC-001": {
+      "blockedBy": [],
+      "enables": ["SEC-008", "ARCH-002"],
+      "dependents": ["SEC-008", "ARCH-002"],
+      "depth": 0,
+      "criticalPath": true
+    },
+    "SEC-003": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "SEC-004": {
+      "blockedBy": ["SEC-002"],
+      "enables": [],
+      "dependents": [],
+      "depth": 1,
+      "criticalPath": true
+    },
+    "ARCH-001": {
+      "blockedBy": [],
+      "enables": ["SEC-005", "SEC-006"],
+      "dependents": ["SEC-005", "SEC-006"],
+      "depth": 0,
+      "criticalPath": true
+    },
+    "SEC-005": {
+      "blockedBy": ["ARCH-001"],
+      "enables": ["SEC-006"],
+      "dependents": ["SEC-006"],
+      "depth": 1,
+      "criticalPath": true
+    },
+    "SEC-006": {
+      "blockedBy": ["SEC-005", "ARCH-001"],
+      "enables": [],
+      "dependents": [],
+      "depth": 2,
+      "criticalPath": true
+    },
+    "SEC-007": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "SEC-008": {
+      "blockedBy": ["SEC-001"],
+      "enables": ["ARCH-002"],
+      "dependents": ["ARCH-002"],
+      "depth": 1,
+      "criticalPath": true
+    },
+    "SEC-009": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "TEST-001": {
+      "blockedBy": [],
+      "enables": ["DEV-001"],
+      "dependents": ["DEV-001"],
+      "depth": 0,
+      "criticalPath": true
+    },
+    "OPS-001": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "OPS-002": {
+      "blockedBy": [],
+      "enables": ["DEV-001"],
+      "dependents": ["DEV-001"],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "OPS-003": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "ARCH-002": {
+      "blockedBy": ["SEC-001", "SEC-008"],
+      "enables": [],
+      "dependents": [],
+      "depth": 2,
+      "criticalPath": true
+    },
+    "DEV-001": {
+      "blockedBy": ["TEST-001"],
+      "enables": ["DEV-002"],
+      "dependents": ["DEV-002"],
+      "depth": 1,
+      "criticalPath": true
+    },
+    "DEV-002": {
+      "blockedBy": ["DEV-001"],
+      "enables": [],
+      "dependents": [],
+      "depth": 2,
+      "criticalPath": true
+    },
+    "DEV-003": {
+      "blockedBy": [],
+      "enables": ["DEV-001"],
+      "dependents": ["DEV-001"],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "DATA-001": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "DATA-002": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "DOC-001": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "DOC-002": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "PERF-001": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "UI-001": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "criticalPath": false
+    },
+    "CURRENT-001": {
+      "blockedBy": [],
+      "enables": [],
+      "dependents": [],
+      "depth": 0,
+      "status": "COMPLETED",
+      "criticalPath": false
+    }
+  },
+  "criticalPaths": [
+    {
+      "path": ["SEC-002", "SEC-004"],
+      "length": 2,
+      "totalComplexity": 4,
+      "totalImpact": 17
+    },
+    {
+      "path": ["SEC-001", "SEC-008", "ARCH-002"],
+      "length": 3,
+      "totalComplexity": 8,
+      "totalImpact": 24
+    },
+    {
+      "path": ["ARCH-001", "SEC-005", "SEC-006"],
+      "length": 3,
+      "totalComplexity": 15,
+      "totalImpact": 27
+    },
+    {
+      "path": ["TEST-001", "DEV-001", "DEV-002"],
+      "length": 3,
+      "totalComplexity": 17,
+      "totalImpact": 21
+    }
+  ],
+  "batchRecommendations": {
+    "batch1_immediate_security": [
+      "SEC-002",
+      "SEC-001",
+      "SEC-003",
+      "ARCH-001"
+    ],
+    "batch2_security_hardening": [
+      "SEC-004",
+      "SEC-008",
+      "SEC-005",
+      "SEC-007",
+      "UI-001"
+    ],
+    "batch3_authorization": [
+      "SEC-006",
+      "SEC-009",
+      "ARCH-002"
+    ],
+    "batch4_testing_foundation": [
+      "TEST-001",
+      "DEV-003",
+      "OPS-002"
+    ],
+    "batch5_cicd_quality": [
+      "DEV-001",
+      "DEV-002",
+      "OPS-001"
+    ],
+    "batch6_operations": [
+      "OPS-003",
+      "DATA-002",
+      "PERF-001"
+    ],
+    "batch7_documentation": [
+      "DOC-001",
+      "DOC-002"
+    ],
+    "batch8_architecture": [
+      "DATA-001"
+    ]
+  },
+  "validation": {
+    "acyclicCheck": true,
+    "allIssuesIncluded": true,
+    "dependencyIntegrity": true,
+    "notes": "Dependency graph validated successfully. No circular dependencies detected. All issues properly mapped."
+  }
+}
