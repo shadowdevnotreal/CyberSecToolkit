@@ -102,6 +102,9 @@ CyberSecToolKit is a **professional-grade cyber range platform** designed for se
 | **sql_injection_test.py** | 12-payload SQL injection tester | Web application testing |
 | **ddos_simulation.py** | Multi-threaded DDoS simulator | Infrastructure stress testing |
 | **distributed_controller.py** | ML-powered adaptive stress testing | Advanced load testing |
+| **password_cracking.py** | Password security testing & hash analysis | Password auditing, weakness detection |
+| **packet_analyzer.py** | Network packet capture & protocol analysis | Traffic monitoring, security analysis |
+| **web_app_security.py** | Web app vulnerability scanner (XSS, CSRF, file upload, etc.) | Web application penetration testing |
 
 ### Defensive & Analysis Tools
 
@@ -110,7 +113,10 @@ CyberSecToolKit is a **professional-grade cyber range platform** designed for se
 | **anomaly_detection.py** | Isolation Forest ML model | Network anomaly detection |
 | **threat_classification.py** | Random Forest classifier | Threat categorization |
 | **groq_analysis.py** | AI-powered security analysis | Automated threat intelligence |
-| **generate_reports.py** | Comprehensive HTML reports | Penetration test documentation |
+| **generate_reports.py** | Basic HTML reports | Quick penetration test documentation |
+| **enhanced_reporting.py** | Interactive reports with AI insights | Executive presentations, stakeholder reports |
+| **visualization_engine.py** | 3D network topology & threat heatmaps | Visual security analysis |
+| **ai_assistant.py** | Cyber Hawk conversational AI | Natural language security guidance |
 | **monitoring.py** | Security event logging | Audit trails and compliance |
 | **performance_monitor.py** | Resource utilization tracking | Performance optimization |
 
@@ -359,11 +365,14 @@ git push origin feature/your-feature
 - ✅ Real-time scanner output
 
 ### Upcoming (v2.1)
+- [x] ✅ Enhanced reporting capabilities (Batch B7.2)
+- [x] ✅ Password cracking & hash analysis (Batch B7.2)
+- [x] ✅ Network packet analysis (Batch B7.2)
+- [x] ✅ Web application attack suite - XSS, CSRF, file upload, directory traversal, command injection (Batch B7.2)
 - [ ] Additional exploit modules
 - [ ] Advanced evasion techniques
 - [ ] Metasploit integration
 - [ ] Custom payload generation
-- [ ] Enhanced reporting capabilities
 
 ### Future (v3.0)
 - [ ] Distributed scanning infrastructure
