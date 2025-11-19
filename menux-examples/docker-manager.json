@@ -1,0 +1,89 @@
+{
+  "title": "Docker Manager",
+  "banner": "",
+  "theme": "ocean",
+  "box_style": "bold",
+  "items": [
+    {
+      "label": "List Containers",
+      "command": "docker ps -a",
+      "description": "Show all containers (running and stopped)"
+    },
+    {
+      "label": "List Images",
+      "command": "docker images",
+      "description": "Show all Docker images on system"
+    },
+    {
+      "label": "Running Containers",
+      "command": "docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'",
+      "description": "Show only running containers with details"
+    },
+    {
+      "label": "Container Logs",
+      "command": "docker ps --format '{{.Names}}' && read -p 'Container name: ' name && docker logs --tail 50 -f $name",
+      "description": "View real-time logs from a container"
+    },
+    {
+      "label": "System Info",
+      "command": "docker system df",
+      "description": "Show Docker disk usage"
+    },
+    {
+      "label": "Start/Stop",
+      "submenu": {
+        "title": "Container Control",
+        "items": [
+          {
+            "label": "Start Container",
+            "command": "docker ps -a --format '{{.Names}}' && read -p 'Start container: ' name && docker start $name",
+            "description": "Start a stopped container"
+          },
+          {
+            "label": "Stop Container",
+            "command": "docker ps --format '{{.Names}}' && read -p 'Stop container: ' name && docker stop $name",
+            "description": "Stop a running container"
+          },
+          {
+            "label": "Restart Container",
+            "command": "docker ps --format '{{.Names}}' && read -p 'Restart container: ' name && docker restart $name",
+            "description": "Restart a container"
+          },
+          {
+            "label": "Remove Container",
+            "command": "docker ps -a --format '{{.Names}}' && read -p 'Remove container: ' name && docker rm $name",
+            "description": "Delete a stopped container"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Cleanup",
+      "submenu": {
+        "title": "Docker Cleanup",
+        "items": [
+          {
+            "label": "Remove Unused Images",
+            "command": "docker image prune -a",
+            "description": "Remove all unused images"
+          },
+          {
+            "label": "Remove Unused Volumes",
+            "command": "docker volume prune",
+            "description": "Remove all unused volumes"
+          },
+          {
+            "label": "Full System Cleanup",
+            "command": "docker system prune -a --volumes",
+            "description": "Remove all unused containers, images, volumes"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Quick Stats",
+      "command": "docker stats --no-stream",
+      "description": "Show resource usage for running containers"
+    }
+  ]
+}

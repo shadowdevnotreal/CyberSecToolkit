@@ -1,0 +1,173 @@
+{
+  "title": "Data Science Workflow",
+  "banner": "",
+  "theme": "ocean",
+  "box_style": "rounded",
+  "items": [
+    {
+      "label": "Start Jupyter Lab",
+      "command": "jupyter lab --no-browser --port=8888",
+      "description": "Launch Jupyter Lab server"
+    },
+    {
+      "label": "Start Jupyter Notebook",
+      "command": "jupyter notebook --no-browser --port=8889",
+      "description": "Launch classic Jupyter Notebook"
+    },
+    {
+      "label": "Run Python Script",
+      "command": "read -p 'Enter script path: ' script && python \"$script\"",
+      "description": "Execute a Python script interactively"
+    },
+    {
+      "label": "Install Packages",
+      "command": "read -p 'Enter package name: ' pkg && pip install \"$pkg\"",
+      "description": "Install Python package via pip"
+    },
+    {
+      "label": "List Installed Packages",
+      "command": "pip list",
+      "description": "Show all installed Python packages"
+    },
+    {
+      "label": "Data Processing",
+      "submenu": {
+        "title": "Data Processing Tools",
+        "items": [
+          {
+            "label": "View CSV (first 20 rows)",
+            "command": "read -p 'Enter CSV file path: ' file && head -20 \"$file\" | column -t -s,",
+            "description": "Display formatted CSV preview"
+          },
+          {
+            "label": "CSV Stats",
+            "command": "read -p 'Enter CSV file path: ' file && wc -l \"$file\" && head -1 \"$file\" | awk -F, '{print NF \" columns\"}'",
+            "description": "Show row count and column count"
+          },
+          {
+            "label": "Convert CSV to JSON",
+            "command": "read -p 'Enter CSV file: ' csv && python -c \"import pandas as pd; df=pd.read_csv('$csv'); df.to_json('output.json', orient='records')\" && echo 'Saved to output.json'",
+            "description": "Convert CSV file to JSON format"
+          },
+          {
+            "label": "Split Large CSV",
+            "command": "read -p 'Enter CSV file: ' file && read -p 'Lines per file: ' lines && split -l \"$lines\" \"$file\" split_",
+            "description": "Split CSV into smaller files"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Visualization",
+      "submenu": {
+        "title": "Visualization Tools",
+        "items": [
+          {
+            "label": "Generate Plot",
+            "command": "python -c \"import matplotlib.pyplot as plt; import numpy as np; x=np.linspace(0,10,100); plt.plot(x, np.sin(x)); plt.savefig('plot.png'); print('Saved to plot.png')\"",
+            "description": "Create sample matplotlib plot"
+          },
+          {
+            "label": "Open Plot Viewer",
+            "command": "python -m matplotlib.pyplot",
+            "description": "Launch matplotlib interactive viewer"
+          },
+          {
+            "label": "View Image",
+            "command": "read -p 'Enter image path: ' img && python -c \"from PIL import Image; Image.open('$img').show()\"",
+            "description": "Display image file"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Machine Learning",
+      "submenu": {
+        "title": "ML Tools",
+        "items": [
+          {
+            "label": "Check ML Libraries",
+            "command": "python -c \"import sys; libs=['numpy','pandas','sklearn','tensorflow','torch']; [print(f'{l}: ✓') if __import__(l) else print(f'{l}: ✗') for l in libs]\" 2>/dev/null",
+            "description": "Verify ML library installations"
+          },
+          {
+            "label": "Train Simple Model",
+            "command": "python -c \"from sklearn.datasets import load_iris; from sklearn.tree import DecisionTreeClassifier; X,y=load_iris(return_X_y=True); clf=DecisionTreeClassifier().fit(X,y); print(f'Accuracy: {clf.score(X,y):.2f}')\"",
+            "description": "Train quick decision tree on iris dataset"
+          },
+          {
+            "label": "GPU Check (CUDA)",
+            "command": "python -c \"import torch; print(f'CUDA Available: {torch.cuda.is_available()}'); print(f'Device: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"CPU\"}')\" 2>/dev/null || echo 'PyTorch not installed'",
+            "description": "Check GPU availability for PyTorch"
+          },
+          {
+            "label": "TensorFlow GPU Check",
+            "command": "python -c \"import tensorflow as tf; print(f'GPUs: {len(tf.config.list_physical_devices(\\\"GPU\\\"))}')\" 2>/dev/null || echo 'TensorFlow not installed'",
+            "description": "Check GPU availability for TensorFlow"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Environment",
+      "submenu": {
+        "title": "Environment Management",
+        "items": [
+          {
+            "label": "Create Virtual Env",
+            "command": "read -p 'Enter env name: ' env && python -m venv \"$env\" && echo 'Created venv: '$env",
+            "description": "Create new Python virtual environment"
+          },
+          {
+            "label": "Activate Env (bash)",
+            "command": "read -p 'Enter env name: ' env && source \"$env/bin/activate\" && echo 'Activated: '$env",
+            "description": "Activate virtual environment"
+          },
+          {
+            "label": "Requirements Export",
+            "command": "pip freeze > requirements.txt && echo 'Saved to requirements.txt' && wc -l requirements.txt",
+            "description": "Export installed packages to file"
+          },
+          {
+            "label": "Requirements Install",
+            "command": "pip install -r requirements.txt",
+            "description": "Install packages from requirements.txt"
+          },
+          {
+            "label": "Conda Environments",
+            "command": "conda env list 2>/dev/null || echo 'Conda not installed'",
+            "description": "List all conda environments"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Utilities",
+      "submenu": {
+        "title": "Data Science Utilities",
+        "items": [
+          {
+            "label": "Python Version",
+            "command": "python --version && which python",
+            "description": "Show Python version and path"
+          },
+          {
+            "label": "System Info",
+            "command": "python -c \"import platform, psutil; print(f'OS: {platform.system()} {platform.release()}'); print(f'CPU Cores: {psutil.cpu_count()}'); print(f'RAM: {psutil.virtual_memory().total/1e9:.1f}GB')\" 2>/dev/null || echo 'psutil not installed'",
+            "description": "Display system resources"
+          },
+          {
+            "label": "Disk Space",
+            "command": "df -h . | tail -1",
+            "description": "Show available disk space"
+          },
+          {
+            "label": "Clear Cache",
+            "command": "find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null; find . -name '*.pyc' -delete 2>/dev/null; echo 'Python cache cleared'",
+            "description": "Remove Python cache files"
+          }
+        ]
+      }
+    }
+  ]
+}

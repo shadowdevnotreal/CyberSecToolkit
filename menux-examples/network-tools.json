@@ -1,0 +1,219 @@
+{
+  "title": "Network Diagnostics",
+  "banner": "",
+  "theme": "nord",
+  "box_style": "double",
+  "items": [
+    {
+      "label": "Network Interfaces",
+      "command": "ip addr show",
+      "description": "Display all network interfaces and IP addresses"
+    },
+    {
+      "label": "Active Connections",
+      "command": "ss -tunapl | grep ESTAB",
+      "description": "Show established network connections"
+    },
+    {
+      "label": "Listening Ports",
+      "command": "ss -tuln | grep LISTEN",
+      "description": "Display all listening ports and services"
+    },
+    {
+      "label": "Routing Table",
+      "command": "ip route show",
+      "description": "Show routing table configuration"
+    },
+    {
+      "label": "DNS Lookup",
+      "command": "read -p 'Enter domain: ' domain && nslookup \"$domain\"",
+      "description": "Perform DNS query for domain"
+    },
+    {
+      "label": "Ping Test",
+      "submenu": {
+        "title": "Ping Tools",
+        "items": [
+          {
+            "label": "Ping Google",
+            "command": "ping -c 4 8.8.8.8",
+            "description": "Test connectivity to Google DNS"
+          },
+          {
+            "label": "Ping Custom Host",
+            "command": "read -p 'Enter host: ' host && ping -c 4 \"$host\"",
+            "description": "Ping specific hostname or IP"
+          },
+          {
+            "label": "Continuous Ping",
+            "command": "read -p 'Enter host: ' host && ping \"$host\"",
+            "description": "Continuous ping (Ctrl+C to stop)"
+          },
+          {
+            "label": "Ping IPv6",
+            "command": "ping6 -c 4 2001:4860:4860::8888",
+            "description": "Test IPv6 connectivity"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Traceroute",
+      "submenu": {
+        "title": "Traceroute Tools",
+        "items": [
+          {
+            "label": "Trace to Google",
+            "command": "traceroute 8.8.8.8 2>/dev/null || tracepath 8.8.8.8",
+            "description": "Trace route to Google DNS"
+          },
+          {
+            "label": "Trace Custom Host",
+            "command": "read -p 'Enter host: ' host && (traceroute \"$host\" 2>/dev/null || tracepath \"$host\")",
+            "description": "Trace route to specific host"
+          },
+          {
+            "label": "MTR (Live Trace)",
+            "command": "read -p 'Enter host: ' host && mtr -c 10 \"$host\" 2>/dev/null || echo 'mtr not installed'",
+            "description": "Interactive traceroute with statistics"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Port Scanning",
+      "submenu": {
+        "title": "Port Scanner",
+        "items": [
+          {
+            "label": "Scan Common Ports",
+            "command": "read -p 'Enter host: ' host && nmap -F \"$host\" 2>/dev/null || echo 'nmap not installed'",
+            "description": "Quick scan of common ports"
+          },
+          {
+            "label": "Scan All Ports",
+            "command": "read -p 'Enter host: ' host && nmap -p- \"$host\" 2>/dev/null || echo 'nmap not installed'",
+            "description": "Comprehensive port scan (slow)"
+          },
+          {
+            "label": "Service Detection",
+            "command": "read -p 'Enter host: ' host && nmap -sV \"$host\" 2>/dev/null || echo 'nmap not installed'",
+            "description": "Detect services and versions"
+          },
+          {
+            "label": "Check Single Port",
+            "command": "read -p 'Enter host: ' host && read -p 'Enter port: ' port && nc -zv \"$host\" \"$port\" 2>&1",
+            "description": "Test if specific port is open"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Bandwidth & Speed",
+      "submenu": {
+        "title": "Network Performance",
+        "items": [
+          {
+            "label": "Speed Test",
+            "command": "speedtest-cli 2>/dev/null || curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python -",
+            "description": "Test internet download/upload speed"
+          },
+          {
+            "label": "Network Statistics",
+            "command": "netstat -s | head -50",
+            "description": "Display network protocol statistics"
+          },
+          {
+            "label": "Interface Traffic",
+            "command": "ip -s link",
+            "description": "Show traffic stats per interface"
+          },
+          {
+            "label": "Monitor Traffic (iftop)",
+            "command": "sudo iftop -n -P 2>/dev/null || echo 'iftop not installed (requires sudo)'",
+            "description": "Real-time bandwidth monitoring"
+          }
+        ]
+      }
+    },
+    {
+      "label": "DNS Tools",
+      "submenu": {
+        "title": "DNS Utilities",
+        "items": [
+          {
+            "label": "DNS Servers",
+            "command": "cat /etc/resolv.conf",
+            "description": "Show configured DNS servers"
+          },
+          {
+            "label": "Reverse DNS",
+            "command": "read -p 'Enter IP: ' ip && dig -x \"$ip\" +short 2>/dev/null || nslookup \"$ip\"",
+            "description": "Lookup hostname from IP address"
+          },
+          {
+            "label": "MX Records",
+            "command": "read -p 'Enter domain: ' domain && dig \"$domain\" MX +short 2>/dev/null || nslookup -type=MX \"$domain\"",
+            "description": "Query mail server records"
+          },
+          {
+            "label": "All DNS Records",
+            "command": "read -p 'Enter domain: ' domain && dig \"$domain\" ANY 2>/dev/null || nslookup -type=ANY \"$domain\"",
+            "description": "Retrieve all DNS record types"
+          },
+          {
+            "label": "Flush DNS Cache",
+            "command": "sudo systemd-resolve --flush-caches 2>/dev/null && echo 'DNS cache flushed' || sudo killall -HUP mDNSResponder 2>/dev/null && echo 'DNS cache flushed'",
+            "description": "Clear system DNS cache"
+          }
+        ]
+      }
+    },
+    {
+      "label": "WiFi Tools",
+      "submenu": {
+        "title": "WiFi Diagnostics",
+        "items": [
+          {
+            "label": "WiFi Status",
+            "command": "nmcli dev wifi list 2>/dev/null || iwconfig 2>/dev/null || echo 'No WiFi tools found'",
+            "description": "List available WiFi networks"
+          },
+          {
+            "label": "WiFi Signal Strength",
+            "command": "iwconfig 2>/dev/null | grep -i quality || nmcli dev wifi | head -5",
+            "description": "Show current WiFi signal quality"
+          },
+          {
+            "label": "Network Manager Status",
+            "command": "nmcli general status && echo '' && nmcli connection show",
+            "description": "Display NetworkManager status"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Firewall",
+      "submenu": {
+        "title": "Firewall Status",
+        "items": [
+          {
+            "label": "UFW Status",
+            "command": "sudo ufw status verbose 2>/dev/null || echo 'UFW not installed'",
+            "description": "Show UFW firewall rules"
+          },
+          {
+            "label": "iptables Rules",
+            "command": "sudo iptables -L -n -v",
+            "description": "Display iptables firewall rules"
+          },
+          {
+            "label": "Open Firewall Ports",
+            "command": "sudo ufw status | grep ALLOW 2>/dev/null || sudo iptables -L -n | grep ACCEPT",
+            "description": "List allowed ports"
+          }
+        ]
+      }
+    }
+  ]
+}

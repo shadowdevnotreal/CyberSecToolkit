@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Reconnaissance Testing Module
-Educational cybersecurity tool for network discovery
+Offensive cybersecurity tool for network discovery
+REQUIRES AUTHORIZATION - All operations are logged
 """
 import subprocess
 import sys
@@ -9,16 +10,14 @@ import os
 import json
 from datetime import datetime
 
-# Educational deployment: Restrict to authorized targets
-ALLOWED_TARGETS = ["192.168.56.101", "192.168.56.102", "10.0.0.100", "localhost", "127.0.0.1"]
+# Import centralized authorization service
+sys.path.insert(0, os.path.dirname(__file__))
+from authorization_service import require_authorization, get_auth_service
 
-def run_nmap_scan(target_ip, scan_type='quick'):
-    """Runs an Nmap scan based on the specified scan type."""
-
-    if target_ip not in ALLOWED_TARGETS:
-        print(f"[-] Target IP {target_ip} not authorized for reconnaissance.")
-        print("[!] Contact administrator to add target to whitelist.")
-        return None
+@require_authorization('reconnaissance')
+def run_nmap_scan(target_ip, scan_type='quick', user='system'):
+    """Runs an Nmap scan based on the specified scan type.
+    Authorization is checked via decorator - all attempts are logged."""
 
     scans = {
         'quick': ['nmap', '-F', target_ip],
@@ -85,6 +84,17 @@ def save_results(output, scan_type, target_ip):
         json.dump(json_data, jf, indent=2)
 
 def main():
+    # Display authorization header
+    auth_service = get_auth_service()
+    print("\n" + "="*70)
+    print("  CyberSecToolKit - Reconnaissance Module")
+    print("  OFFENSIVE TOOL - Authorization Required")
+    print("="*70)
+    print(f"Authorization Enforcement: {'ENABLED' if auth_service.authorization_required else 'DISABLED'}")
+    print(f"Authorized Targets: {len(auth_service.allowed_targets)} configured")
+    print(f"Audit Logging: ENABLED")
+    print("="*70 + "\n")
+
     if len(sys.argv) < 2:
         print("Usage: python3 reconnaissance_tests.py <target_ip> [scan_type]")
         print("Scan types: quick (default), aggressive, full")
@@ -94,12 +104,14 @@ def main():
         target_ip = sys.argv[1]
         scan_type = sys.argv[2] if len(sys.argv) > 2 else 'quick'
 
-    output = run_nmap_scan(target_ip, scan_type)
+    user = os.getenv('USER', 'system')
+    output = run_nmap_scan(target_ip, scan_type, user=user)
     if output:
         save_results(output, scan_type, target_ip)
         print("[+] Reconnaissance test completed successfully")
+        print(f"[+] Authorization log: {auth_service.audit_log}")
     else:
-        print("[-] Reconnaissance test failed")
+        print("[-] Reconnaissance test failed or unauthorized")
         sys.exit(1)
 
 if __name__ == "__main__":
