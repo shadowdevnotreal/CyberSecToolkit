@@ -1,0 +1,487 @@
+{
+  "metadata": {
+    "planVersion": "1.0",
+    "createdDate": "2025-11-19",
+    "totalBatches": 8,
+    "totalIssues": 24,
+    "completedIssues": 1,
+    "estimatedEffort": "120-160 hours",
+    "currentPhase": "cot - Planning Complete"
+  },
+  "executionStrategy": {
+    "approach": "Dependency-first, priority-weighted batch execution",
+    "principles": [
+      "Security vulnerabilities addressed first",
+      "Foundation before features",
+      "Independent batches can run in parallel where possible",
+      "Each batch must be tested and validated before next batch begins"
+    ],
+    "testingGates": [
+      "All security vulnerabilities resolved in batch",
+      "No new P0/P1 issues introduced",
+      "Existing functionality not broken",
+      "Documentation updated"
+    ]
+  },
+  "batches": [
+    {
+      "batchId": "B1",
+      "name": "Immediate Security Fixes",
+      "priority": "CRITICAL",
+      "status": "pending",
+      "estimatedHours": "8-12",
+      "dependencies": [],
+      "issues": [
+        {
+          "id": "SEC-002",
+          "title": "Flask secret key - weak default",
+          "effort": "2h",
+          "owner": "Security Team",
+          "status": "pending"
+        },
+        {
+          "id": "SEC-001",
+          "title": "Hardcoded admin credentials",
+          "effort": "3h",
+          "owner": "Security Team",
+          "status": "pending"
+        },
+        {
+          "id": "SEC-003",
+          "title": "Terraform security groups too permissive",
+          "effort": "2h",
+          "owner": "Infrastructure Team",
+          "status": "pending"
+        },
+        {
+          "id": "ARCH-001",
+          "title": "Clarify project purpose and legal implications",
+          "effort": "4h",
+          "owner": "Architecture Team",
+          "status": "pending"
+        }
+      ],
+      "testingRequirements": [
+        "Verify no credentials in source code",
+        "Test authentication with new credential system",
+        "Validate secret key generation and storage",
+        "Confirm terraform security group restrictions",
+        "Review updated documentation and disclaimers"
+      ],
+      "deliverables": [
+        "Environment-based secrets management",
+        "Hashed password storage",
+        "Restricted security group rules",
+        "Updated README with clear purpose statement",
+        "Legal disclaimer and authorization requirements"
+      ]
+    },
+    {
+      "batchId": "B2",
+      "name": "Security Hardening",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimatedHours": "12-16",
+      "dependencies": ["B1"],
+      "issues": [
+        {
+          "id": "SEC-004",
+          "title": "Add CSRF protection",
+          "effort": "4h",
+          "owner": "Web Team",
+          "status": "pending",
+          "blockedBy": ["SEC-002"]
+        },
+        {
+          "id": "SEC-008",
+          "title": "Hash passwords with bcrypt",
+          "effort": "3h",
+          "owner": "Security Team",
+          "status": "pending",
+          "blockedBy": ["SEC-001"]
+        },
+        {
+          "id": "SEC-005",
+          "title": "Authorization for offensive tools",
+          "effort": "5h",
+          "owner": "Security Team",
+          "status": "pending",
+          "blockedBy": ["ARCH-001"]
+        },
+        {
+          "id": "SEC-007",
+          "title": "Implement rate limiting",
+          "effort": "3h",
+          "owner": "Web Team",
+          "status": "pending"
+        },
+        {
+          "id": "UI-001",
+          "title": "Input sanitization and XSS protection",
+          "effort": "4h",
+          "owner": "Web Team",
+          "status": "pending"
+        }
+      ],
+      "testingRequirements": [
+        "Verify CSRF tokens on all forms",
+        "Test password hashing and verification",
+        "Validate authorization workflows",
+        "Confirm rate limiting with load testing",
+        "Test XSS prevention with common payloads"
+      ],
+      "deliverables": [
+        "Flask-WTF CSRF protection enabled",
+        "Bcrypt password hashing implemented",
+        "Authorization service for security tools",
+        "Flask-Limiter configured",
+        "Jinja2 autoescaping verified"
+      ]
+    },
+    {
+      "batchId": "B3",
+      "name": "Authorization & Access Control",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimatedHours": "14-18",
+      "dependencies": ["B2"],
+      "issues": [
+        {
+          "id": "SEC-006",
+          "title": "Centralized target whitelist validation",
+          "effort": "6h",
+          "owner": "Security Team",
+          "status": "pending",
+          "blockedBy": ["SEC-005", "ARCH-001"]
+        },
+        {
+          "id": "SEC-009",
+          "title": "SocketIO authentication",
+          "effort": "5h",
+          "owner": "Web Team",
+          "status": "pending"
+        },
+        {
+          "id": "ARCH-002",
+          "title": "Session management with expiration",
+          "effort": "4h",
+          "owner": "Web Team",
+          "status": "pending",
+          "blockedBy": ["SEC-001", "SEC-008"]
+        }
+      ],
+      "testingRequirements": [
+        "Test target validation across all scripts",
+        "Verify unauthorized targets are blocked",
+        "Test SocketIO room-based messaging",
+        "Validate session expiration timing",
+        "Test session regeneration on login"
+      ],
+      "deliverables": [
+        "Centralized authorization service",
+        "All scripts integrated with authorization",
+        "Authenticated SocketIO rooms",
+        "Flask session management configured",
+        "Session timeout enforcement"
+      ]
+    },
+    {
+      "batchId": "B4",
+      "name": "Testing Foundation",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimatedHours": "16-24",
+      "dependencies": [],
+      "canRunInParallel": true,
+      "issues": [
+        {
+          "id": "TEST-001",
+          "title": "Setup automated testing framework",
+          "effort": "16h",
+          "owner": "Quality Team",
+          "status": "pending"
+        },
+        {
+          "id": "DEV-003",
+          "title": "Pin dependency versions",
+          "effort": "2h",
+          "owner": "DevOps Team",
+          "status": "pending"
+        },
+        {
+          "id": "OPS-002",
+          "title": "Add health check endpoints",
+          "effort": "3h",
+          "owner": "Operations Team",
+          "status": "pending"
+        }
+      ],
+      "testingRequirements": [
+        "pytest configured and running",
+        "Unit tests for config.py pass",
+        "Unit tests for cli.py pass",
+        "Integration tests for API endpoints pass",
+        "Health checks return correct status",
+        "Pinned dependencies install successfully"
+      ],
+      "deliverables": [
+        "pytest framework installed and configured",
+        "Test coverage > 60% for core modules",
+        "requirements.txt with pinned versions",
+        "requirements-dev.txt for development tools",
+        "/health and /ready endpoints",
+        "Docker healthcheck configuration"
+      ]
+    },
+    {
+      "batchId": "B5",
+      "name": "CI/CD & Code Quality",
+      "priority": "MEDIUM",
+      "status": "pending",
+      "estimatedHours": "18-24",
+      "dependencies": ["B4"],
+      "issues": [
+        {
+          "id": "DEV-001",
+          "title": "Setup CI/CD pipeline",
+          "effort": "12h",
+          "owner": "DevOps Team",
+          "status": "pending",
+          "blockedBy": ["TEST-001"]
+        },
+        {
+          "id": "DEV-002",
+          "title": "Configure code quality tools",
+          "effort": "6h",
+          "owner": "Quality Team",
+          "status": "pending",
+          "blockedBy": ["DEV-001"]
+        },
+        {
+          "id": "OPS-001",
+          "title": "Docker non-root user",
+          "effort": "3h",
+          "owner": "Operations Team",
+          "status": "pending"
+        }
+      ],
+      "testingRequirements": [
+        "GitHub Actions workflow runs successfully",
+        "All tests pass in CI",
+        "Security scanning completes",
+        "Linters run without errors",
+        "Docker container runs as non-root",
+        "All functionality works with non-root user"
+      ],
+      "deliverables": [
+        "GitHub Actions CI/CD workflows",
+        "Automated testing on PR",
+        "Security scanning (Bandit, Safety)",
+        "pylint, black, mypy configurations",
+        "pre-commit hooks setup",
+        "Dockerfile with non-root user"
+      ]
+    },
+    {
+      "batchId": "B6",
+      "name": "Operations & Performance",
+      "priority": "MEDIUM",
+      "status": "pending",
+      "estimatedHours": "14-18",
+      "dependencies": [],
+      "canRunInParallel": true,
+      "issues": [
+        {
+          "id": "OPS-003",
+          "title": "Structured logging",
+          "effort": "6h",
+          "owner": "Operations Team",
+          "status": "pending"
+        },
+        {
+          "id": "DATA-002",
+          "title": "Data retention and cleanup",
+          "effort": "4h",
+          "owner": "Operations Team",
+          "status": "pending"
+        },
+        {
+          "id": "PERF-001",
+          "title": "Async task processing",
+          "effort": "8h",
+          "owner": "Web Team",
+          "status": "pending"
+        }
+      ],
+      "testingRequirements": [
+        "Logs are valid JSON format",
+        "Log aggregation works with ELK/Splunk",
+        "Retention policy deletes old files correctly",
+        "Async tasks execute without blocking",
+        "Performance improvement measured"
+      ],
+      "deliverables": [
+        "python-json-logger or structlog integrated",
+        "All logging statements converted",
+        "Automated cleanup cron/task",
+        "Celery or async/await implementation",
+        "Performance benchmarks documented"
+      ]
+    },
+    {
+      "batchId": "B7",
+      "name": "Documentation",
+      "priority": "LOW",
+      "status": "pending",
+      "estimatedHours": "8-12",
+      "dependencies": [],
+      "canRunInParallel": true,
+      "issues": [
+        {
+          "id": "DOC-001",
+          "title": "API documentation",
+          "effort": "6h",
+          "owner": "Documentation Team",
+          "status": "pending"
+        },
+        {
+          "id": "DOC-002",
+          "title": "Terraform documentation",
+          "effort": "4h",
+          "owner": "Infrastructure Team",
+          "status": "pending"
+        }
+      ],
+      "testingRequirements": [
+        "OpenAPI spec validates",
+        "Swagger UI accessible",
+        "Terraform docs include all required variables",
+        "Deployment steps tested and verified"
+      ],
+      "deliverables": [
+        "Flask-RESTX or Swagger integration",
+        "Interactive API documentation",
+        "terraform/README.md with examples",
+        "Variable documentation",
+        "Deployment runbook"
+      ]
+    },
+    {
+      "batchId": "B8",
+      "name": "Architecture Evolution",
+      "priority": "LOW",
+      "status": "pending",
+      "estimatedHours": "24-32",
+      "dependencies": ["B1", "B2", "B3"],
+      "issues": [
+        {
+          "id": "DATA-001",
+          "title": "Database migration",
+          "effort": "24h",
+          "owner": "Backend Team",
+          "status": "pending"
+        }
+      ],
+      "testingRequirements": [
+        "Database schema created",
+        "Migration scripts work",
+        "Data persists correctly",
+        "Performance is acceptable",
+        "Backup and restore procedures tested"
+      ],
+      "deliverables": [
+        "SQLite or PostgreSQL integration",
+        "ORM setup (SQLAlchemy)",
+        "Migration from flat files",
+        "Database connection pooling",
+        "Backup procedures"
+      ]
+    }
+  ],
+  "completedWork": [
+    {
+      "id": "CURRENT-001",
+      "title": "includeCoAuthoredBy setting configured",
+      "completedDate": "2025-11-19",
+      "status": "COMPLETED"
+    }
+  ],
+  "milestones": [
+    {
+      "milestone": "M1 - Security Hardened",
+      "description": "All P0 and critical security issues resolved",
+      "targetBatches": ["B1", "B2", "B3"],
+      "estimatedCompletion": "Week 2"
+    },
+    {
+      "milestone": "M2 - Quality Foundation",
+      "description": "Testing and CI/CD infrastructure in place",
+      "targetBatches": ["B4", "B5"],
+      "estimatedCompletion": "Week 4"
+    },
+    {
+      "milestone": "M3 - Production Ready",
+      "description": "Operations, monitoring, and documentation complete",
+      "targetBatches": ["B6", "B7"],
+      "estimatedCompletion": "Week 6"
+    },
+    {
+      "milestone": "M4 - Scalable Architecture",
+      "description": "Database and architectural improvements",
+      "targetBatches": ["B8"],
+      "estimatedCompletion": "Week 8"
+    }
+  ],
+  "riskAssessment": [
+    {
+      "risk": "Offensive security tools may need removal",
+      "impact": "HIGH",
+      "mitigation": "ARCH-001 addresses this early in B1",
+      "affectedBatches": ["B1", "B2", "B3"]
+    },
+    {
+      "risk": "Testing infrastructure requires significant effort",
+      "impact": "MEDIUM",
+      "mitigation": "B4 dedicated to testing foundation, can run in parallel",
+      "affectedBatches": ["B4", "B5"]
+    },
+    {
+      "risk": "Database migration may break existing integrations",
+      "impact": "HIGH",
+      "mitigation": "Scheduled last (B8) after all other work stabilizes",
+      "affectedBatches": ["B8"]
+    },
+    {
+      "risk": "Security fixes may break existing functionality",
+      "impact": "MEDIUM",
+      "mitigation": "Comprehensive testing required after each security batch",
+      "affectedBatches": ["B1", "B2", "B3"]
+    }
+  ],
+  "recommendations": {
+    "immediateActions": [
+      "Start with Batch B1 immediately - critical security issues",
+      "Begin Batch B4 in parallel - independent work",
+      "Assign teams to batches based on expertise",
+      "Set up communication channels for coordination"
+    ],
+    "tooling": [
+      "GitHub Projects for issue tracking",
+      "Slack channels per batch",
+      "Daily standups for active batches",
+      "Weekly reviews of overall progress"
+    ],
+    "qualityGates": [
+      "Each batch requires code review",
+      "Security changes require security team approval",
+      "All tests must pass before batch completion",
+      "Documentation must be updated with code changes"
+    ]
+  },
+  "nextSteps": {
+    "phase": "Transition to cot+ (Implementation)",
+    "readyBatches": ["B1", "B4"],
+    "requiredApprovals": ["Security Lead", "Tech Lead", "Product Owner"],
+    "estimatedStartDate": "Upon approval"
+  }
+}
