@@ -51,5 +51,33 @@ fi
 echo ""
 echo "✅ Installation complete!"
 echo ""
-echo "Usage: source .venv/bin/activate && python -m toolkit --help"
-echo "   Or: ./CyberSecToolKit.sh (for interactive menu)"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "  NEXT STEPS:"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+
+# Check if config.yaml exists
+if [ ! -f "config.yaml" ]; then
+    echo "⚠️  Configuration not found!"
+    echo ""
+    echo "Run the interactive setup wizard to configure the toolkit:"
+    echo "  👉 python3 scripts/setup_wizard.py"
+    echo ""
+    echo "Or copy the example configuration:"
+    echo "  cp config.yaml.example config.yaml"
+    echo "  # Then edit config.yaml with your API keys and settings"
+    echo ""
+else
+    echo "✅ Configuration file found: config.yaml"
+    echo ""
+fi
+
+echo "Quick Start:"
+echo "  • Run setup wizard:   python3 scripts/setup_wizard.py"
+echo "  • Start web dashboard: python3 web/gui_server.py"
+echo "  • Test safe targets:   python3 scripts/test_safe_targets.py"
+echo "  • Interactive menu:    ./CyberSecToolKit.sh"
+echo ""
+echo "⚠️  LEGAL WARNING: Only test authorized targets!"
+echo ""
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
