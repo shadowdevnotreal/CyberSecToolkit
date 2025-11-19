@@ -822,6 +822,242 @@ def execute_command():
             'error': f'Command execution error: {str(e)}'
         }), 500
 
+
+# ============================================================================
+# VISUALIZATION API ENDPOINTS (Batch B6)
+# ============================================================================
+
+@app.route('/api/visualize/network', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_network():
+    """
+    Create interactive 3D network topology visualization
+
+    Request JSON:
+    {
+        "nodes": [{"id": "node1", "label": "Server", "type": "server", "status": "active"}, ...],
+        "edges": [{"source": "node1", "target": "node2", "weight": 10}, ...],
+        "title": "Network Topology"
+    }
+    """
+    try:
+        data = request.get_json()
+        nodes = data.get('nodes', [])
+        edges = data.get('edges', [])
+        title = data.get('title', 'Network Topology')
+
+        if not nodes:
+            return jsonify({'success': False, 'error': 'Nodes required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_3d_network_topology(nodes, edges, title)
+
+        log_security_event(current_user.id, 'visualization_created', 'network_topology')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Network visualization error: {str(e)}'
+        }), 500
+
+
+@app.route('/api/visualize/threats', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_threats():
+    """
+    Create threat intelligence heatmap
+
+    Request JSON:
+    {
+        "threat_data": {...},  # DataFrame-compatible dict or values
+        "title": "Threat Heatmap"
+    }
+    """
+    try:
+        data = request.get_json()
+        threat_data = data.get('threat_data', {})
+        title = data.get('title', 'Threat Intelligence Heatmap')
+
+        if not threat_data:
+            return jsonify({'success': False, 'error': 'Threat data required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_threat_heatmap(threat_data, title)
+
+        log_security_event(current_user.id, 'visualization_created', 'threat_heatmap')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Threat visualization error: {str(e)}'
+        }), 500
+
+
+@app.route('/api/visualize/metrics', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_metrics():
+    """
+    Create real-time SOC/NOC metrics dashboard
+
+    Request JSON:
+    {
+        "metrics_history": [
+            {
+                "timestamp": "2025-11-19T10:00:00",
+                "cpu_usage": 45.2,
+                "memory_usage": 62.1,
+                "network_traffic": 150.3,
+                "threat_events": 3
+            },
+            ...
+        ]
+    }
+    """
+    try:
+        data = request.get_json()
+        metrics_history = data.get('metrics_history', [])
+
+        if not metrics_history:
+            return jsonify({'success': False, 'error': 'Metrics history required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_realtime_metrics_dashboard(metrics_history)
+
+        log_security_event(current_user.id, 'visualization_created', 'metrics_dashboard')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Metrics visualization error: {str(e)}'
+        }), 500
+
+
+@app.route('/api/visualize/attacks', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_attacks():
+    """
+    Create 3D attack pattern visualization
+
+    Request JSON:
+    {
+        "attack_data": [
+            {"x": 1, "y": 2, "z": 3, "type": "SQL Injection", "severity": "high", "size": 15},
+            ...
+        ]
+    }
+    """
+    try:
+        data = request.get_json()
+        attack_data = data.get('attack_data', [])
+
+        if not attack_data:
+            return jsonify({'success': False, 'error': 'Attack data required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_attack_pattern_3d(attack_data)
+
+        log_security_event(current_user.id, 'visualization_created', 'attack_pattern')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Attack visualization error: {str(e)}'
+        }), 500
+
+
+@app.route('/api/visualize/timeline', methods=['POST'])
+@login_required
+@limiter.limit("20 per minute")
+def visualize_timeline():
+    """
+    Create interactive security events timeline
+
+    Request JSON:
+    {
+        "events": [
+            {
+                "timestamp": "2025-11-19T10:00:00",
+                "event_type": "Login Attempt",
+                "severity": "info",
+                "description": "Failed login from 192.168.1.100"
+            },
+            ...
+        ]
+    }
+    """
+    try:
+        data = request.get_json()
+        events = data.get('events', [])
+
+        if not events:
+            return jsonify({'success': False, 'error': 'Events required'}), 400
+
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        from visualization_engine import get_visualization_engine
+
+        viz = get_visualization_engine()
+        result = viz.create_security_timeline(events)
+
+        log_security_event(current_user.id, 'visualization_created', 'security_timeline')
+
+        return jsonify({
+            'success': True,
+            'html': result['html'],
+            'filename': result['filename'],
+            'filepath': result['filepath']
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Timeline visualization error: {str(e)}'
+        }), 500
+
+
 if __name__ == '__main__':
     # Ensure necessary directories exist
     os.makedirs('./logs', exist_ok=True)
